@@ -27,6 +27,12 @@ KAN-10 starts when a manager requests a report. Check store permissions and date
 
 ## KAN-16 walkthrough
 
+**Draft 02.** The counter starts in an authorised store. Staff enter the customer ID, the system checks registration and staff compare the returned details. Only the matched path enters item selection. The customer message summarises the visit. Staff request DOB evidence only when the item rule requires it.
+
+The item check includes a correction step on screen 03. Unknown items, non-positive or fractional units and insufficient availability keep the request on that screen until corrected or cancelled. Only valid input reaches the ID gateway. Staff can still cancel before confirmation. A shortage at the later save means availability changed since the check. It ends this confirmation attempt without a deduction. Staff may revise the uncompleted request and revalidate it.
+
+The save result is the system's decision. A lost response is a separate problem for the user. Follow [screen 08](../wireframes/KAN-22-HCI-Recovery.png) until a definitive result is known. A failed save and a missing reply require different actions.
+
 The supply page has ten paths to six outcomes. Failed customer matching and failed ID each end once. After the ID branches rejoin, either branch can lead to cancellation, shortage, a failed save or supply. Only the two saved paths reach handover. The counter team owns the ID decision and handover. The system checks the rule and commits the records.
 
 Reporting has its own start and four outcomes. Denial stops before the query. Invalid filters stop before a search, whereas a valid empty search displays zero. Neither route should leave old results visible. Only a successful search with rows reaches reconciliation.

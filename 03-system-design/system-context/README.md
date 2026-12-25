@@ -1,6 +1,6 @@
 # KAN-17 · System context
 
-**Draft 01 · Awaiting team review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-17) · [Editable draw.io source](KAN-17-System-Context.drawio) · [Full-size PNG](KAN-17-System-Context.png)
+**Draft 02 · Awaiting team review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-17) · [Editable draw.io source](KAN-17-System-Context.drawio) · [Full-size PNG](KAN-17-System-Context.png)
 
 ![The customer deals with counter staff. Counter staff, inventory staff and managers exchange information with one Prescription Management System.](KAN-17-System-Context.png)
 
@@ -13,7 +13,9 @@ The dark box represents the entire Drugs 4U system. Its four entries are busines
 | Registered customer | Requests medicine from counter staff and presents ID when needed. Staff communicate supply or refusal. No direct customer login is assumed. | KAN-4, KAN-7 |
 | Counter staff | Select a customer and item, record verification and confirm supply. Review relevant history, prompts, the outcome and warnings. | KAN-4, KAN-5, KAN-7, KAN-8, KAN-9 |
 | Inventory staff | Select a store and medicine. Review batches, quantities, expiry dates and warnings. | KAN-6, KAN-9 |
-| Manager | Select a date range, customer or medicine and reconcile completed records for permitted stores. | KAN-10 |
+| Manager | Select permitted stores, dates, customer or medicine and reconcile completed records. | KAN-10 |
+
+The counter provides the quantity as well as the item. The system returns a receipt only after a successful save. A refused, cancelled or blocked request has no receipt. The account determines permitted stores even when a user selects a wider filter. The stock role in the paper model is a proposed handoff. The proposed system lets counter staff check availability, while inventory staff retain a separate batch view.
 
 ## Boundary decisions for review
 

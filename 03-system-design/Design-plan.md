@@ -1,5 +1,7 @@
 # System analysis and design plan
 
+[Consistency review of the first six designs](Consistency-review.md) · [Story and acceptance coverage](Consistency-review.md#story-coverage)
+
 **KAN-17** · [Review the system context diagram](system-context/README.md) · [Edit the draw.io source](system-context/KAN-17-System-Context.drawio)
 
 **KAN-18** · [Review the paper process and assumptions](as-is/README.md) · [Editable BPMN](as-is/KAN-18-AS-IS.drawio) · [View PNG](as-is/KAN-18-AS-IS.png)

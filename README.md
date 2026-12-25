@@ -6,6 +6,8 @@ Drugs 4U wants to replace paper prescription records across its stores. This rep
 
 ## Reading guide
 
+Start with the [six-design consistency review](03-system-design/Consistency-review.md) for the assignment evidence, all 24 acceptance criteria, changes made and decisions still needed.
+
 | Review area | Documents |
 | --- | --- |
 | 01 · Project management | [Assignment guide and source register](01-project-management/COMP70047-Assignment-Guide.md) · [Scrum workflow, sprint estimates and Gantt chart](01-project-management/Scrum-and-release-plan.md) |

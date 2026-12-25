@@ -22,6 +22,10 @@
 
 ## Interaction decisions
 
+**Revised screens 03, 05 and 07.** Failed or unavailable evidence now leads to the refusal example on 09 before staff clear the customer. A receipt stays in the counter workspace. An interrupted handover needs escalation, and the screen makes no claim that a handover status exists. The manager can choose from permitted stores before running the report.
+
+For an unknown item, display “Choose a listed medicine”. For fractional, negative or zero units, display “Enter a positive whole number”. When the requested amount exceeds usable stock, show the available quantity for this item and store. Clear previous approval when an edit starts. On returning to 03 from 04, repeat the match using the 02 details panel with the action “Reconfirm customer” for the current revision. Only the initial match opens a request. A different customer requires a new request.
+
 - **Prevent wrong-customer actions.** Keep store context visible. Match the customer before opening a request. Clear details on mismatch, failed lookup or session expiry. Inventory and reporting roles see only permitted information.
 - **Make the commitment visible.** The ID decision leads to a separate review screen. This adds a step but gives staff one place to catch a wrong item or quantity. Only the API can authorise a save. Check the current request before retrying. Escalate an interrupted handover using the receipt. The team has yet to agree a correction process.
 - **Design for keyboard use.** Start focus in the ID field. Move through labelled fields in reading order, then the action group. Put focus on the invalid field after rejection and on the new heading after navigation. Keep a visible focus outline. Skip disabled controls and show the reason beside them. Announce warnings and recovery results in text. Keyboard operation and announcements require testing in the eventual interface.

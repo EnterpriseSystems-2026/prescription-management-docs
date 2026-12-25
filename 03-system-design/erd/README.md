@@ -49,6 +49,14 @@ The independent [report fixture](../../02-system-analysis/Business-Requirements-
 
 ## KAN-21 review
 
+### State and reporting decisions
+
+The latest customer match belongs to the request created after successful lookup. Unknown identifiers create no request or customer history. A failed product check on an existing request records a refusal. In the reporting fixture, P01–P03 are receipt labels. P04 labels a refused attempt for comparison and has no Completion row. It cannot contribute a receipt or units.
+
+The sample uses separate revision and receipt identifiers. A quantity or medicine change increments the revision and invalidates earlier approvals. A fresh customer match and any required product check must refer to that revision before confirmation. Starting over for another customer or store requires a different request. Keep earlier verification outcomes for audit. The earlier line values cannot be recovered from a revision number alone.
+
+**Consistency check.** The completed state and the existence of a receipt express the same fact. Derive report inclusion from Completion. If Request.state is persisted, change both together and flag either mismatch during reconciliation. Check for movements on an incomplete request, missing movements on completed lines and any difference between line units and the sum of its movements. Preserve assignment identifiers after access ends.
+
 The two diagram pages agree with the dictionary across 14 entities, 65 fields and 17 relationships. The [wireframes](../wireframes/README.md) use the following distinctions.
 
 | Review case | Decision for the screens |
