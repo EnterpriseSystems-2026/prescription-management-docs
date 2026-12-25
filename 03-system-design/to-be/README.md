@@ -1,0 +1,34 @@
+# KAN-16 · Proposed prescription process
+
+[Editable two-page draw.io file](KAN-16-TO-BE.drawio) · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-16) · [Paper process review](../as-is/README.md#kan-18-walkthrough)
+
+## 1 · Counter request
+
+![Supply process with separate exits for a failed match, refused ID, cancellation, shortage, failed save and successful handover.](KAN-16-TO-BE-Supply.png)
+
+The paper example has two entries that can disagree. The proposed system saves a completed supply and its stock deduction together. Staff check the returned reference before handing over the medicine. A separate stock clerk is unnecessary for the balance check in this model. Staff still need to confirm that the recorded quantity matches the shelf.
+
+| Walkthrough | Expected result |
+| --- | --- |
+| KAN-4 · The customer record is inactive or details differ. | Clear previous details and block the request. No stock changes. |
+| KAN-7 · M101 needs an ID check. M102 does not. | Prompt for M101 and record the outcome only. Missing or failed evidence ends the attempt. M102 skips the prompt. Changing customer, store, item or quantity invalidates prior approval. |
+| KAN-8 · The customer withdraws before confirmation. | Cancel without a completion or deduction. The page shows cancellation at the final decision. Earlier withdrawal during entry or pending ID has the same effect. |
+| KAN-8 · Two requests compete for the last usable unit. | Recheck eligible batches at confirmation. Only one request can succeed. Explain the shortage to the other customer without a partial deduction. |
+| KAN-8 · Saving fails or the reply is lost. | A known failure leaves neither entry. An unknown outcome requires a status check using the same request reference. Never hand over on an uncertain result. |
+| KAN-9 · Store A supplies one unit from ten. Store B has 24. | Show nine and a text warning at A. B stays at 24. A warning below ten still allows supply if enough usable units remain. Show the same rule on lookup. |
+
+**Open decision** — If the customer leaves after the system saves the transaction but before handover, who authorises a correction? The team needs to agree how to reconcile the reference, physical count and audit record. Pre-confirmation cancellation cannot resolve this case.
+
+## 2 · Manager enquiry
+
+![Manager starts an independent report. Access denial, invalid filters, no rows and reviewed results have separate endpoints.](KAN-16-TO-BE-Reporting.png)
+
+KAN-10 starts when a manager requests a report. Check store permissions and date order before searching. Clear old rows on denial or invalid input. A valid search with no results shows zero. For a successful search, compare unique completion references and quantities using the active date, customer and item filters. Exclude unrelated clinical details. Running a report cannot alter stock.
+
+## Evidence and review
+
+- **Assignment.docx, images 7–8 and 12/18** give the working case, product-specific ID rule, warning below ten, report filters and BPMN requirement. Check these older extracts against the current brief.
+- **bizagi-Model.docx, images 3, 6–10 and 12–13** guide the pools, lanes, exclusive decisions, directed flows and terminal events. The customer is a separate participant. Solid arrows stay inside the store. Each page has its own start.
+- **[Project requirements, BR1–BR5 and US01–US07](../../02-system-analysis/Business-Requirements-and-User-Stories.md)** supply the proposed transaction, retry and access rules. These examples describe intended behaviour. Implementation tests and peer review remain pending.
+
+Download the raw draw.io file and choose **File → Open From → Device**. Use the **01 Supply** and **02 Reporting** tabs. Export both pages individually after edits. Record the team's response on KAN-16 before acceptance.
