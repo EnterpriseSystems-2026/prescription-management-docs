@@ -1,0 +1,110 @@
+# System analysis and design plan
+
+[Consistency review of the first six designs](Consistency-review.md) · [Story and acceptance coverage](Consistency-review.md#story-coverage)
+
+**KAN-17** · [Review the system context diagram](system-context/README.md) · [Edit the draw.io source](system-context/KAN-17-System-Context.drawio)
+
+**KAN-18** · [Review the paper process and assumptions](as-is/README.md) · [Editable BPMN](as-is/KAN-18-AS-IS.drawio) · [View PNG](as-is/KAN-18-AS-IS.png)
+
+**KAN-16** · [Proposed supply and reporting processes](to-be/README.md) · [Editable two-page BPMN](to-be/KAN-16-TO-BE.drawio)
+
+**KAN-19** · [Architecture and decision record](architecture/README.md) · [Editable architecture](architecture/KAN-19-System-Architecture.drawio) · [View PNG](architecture/KAN-19-System-Architecture.png)
+
+**KAN-21** · [Logical model and reconciliation](erd/README.md) · [Data dictionary](erd/Data-dictionary.md) · [Editable ERD](erd/KAN-21-ERD.drawio)
+
+**KAN-22** · [Staff wireframes and walkthrough](wireframes/README.md) · [Editable screens](wireframes/KAN-22-HCI.drawio) · [Navigation map](wireframes/KAN-22-HCI-Navigation.png)
+
+**Design backlog.** [KAN-15 · System Analysis and Design](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) coordinates work shared across the four product epics. The [KAN-17 walkthrough](system-context/README.md#kan-17-walkthrough), [KAN-18 walkthrough](as-is/README.md#kan-18-walkthrough), [KAN-16 walkthrough](to-be/README.md#kan-16-walkthrough), [KAN-19 review](architecture/README.md#kan-19-review), [KAN-21 review](erd/README.md#kan-21-review) and KAN-22 draft await team review. Review the current coursework brief before committing to the full list.
+
+## Design work by sprint
+
+The [Scrum plan and Gantt chart](../01-project-management/Scrum-and-release-plan.md) include these 22 points alongside 24 points for the seven stories. Both sprints are future plans. Suggested leads coordinate review and do not imply Jira assignments.
+
+| Sprint | Task | Deliverable | Scope | Points | Suggested lead |
+| --- | --- | --- | --- | ---: | --- |
+| 1 | [KAN-16](https://enterprisesystems-2026.atlassian.net/browse/KAN-16) | TO-BE BPMN model | Core | 2 | Project lead |
+| 1 | [KAN-17](https://enterprisesystems-2026.atlassian.net/browse/KAN-17) | System context diagram | Stretch | 1 | Project lead |
+| 1 | [KAN-18](https://enterprisesystems-2026.atlassian.net/browse/KAN-18) | AS-IS BPMN model | Core | 1 | Project lead |
+| 1 | [KAN-19](https://enterprisesystems-2026.atlassian.net/browse/KAN-19) | High-level architecture diagram | Stretch | 1 | Backend lead |
+| 1 | [KAN-21](https://enterprisesystems-2026.atlassian.net/browse/KAN-21) | Entity relationship diagram and data dictionary | Core | 3 | Backend lead |
+| 1 | [KAN-22](https://enterprisesystems-2026.atlassian.net/browse/KAN-22) | HCI wireframes and navigation flow | Core | 3 | Frontend lead |
+| 2 | [KAN-20](https://enterprisesystems-2026.atlassian.net/browse/KAN-20) | UML use case diagram and descriptions | Stretch | 2 | Project lead |
+| 2 | [KAN-23](https://enterprisesystems-2026.atlassian.net/browse/KAN-23) | Prescription lifecycle state machine | Core | 2 | Backend lead |
+| 2 | [KAN-24](https://enterprisesystems-2026.atlassian.net/browse/KAN-24) | UML domain class diagram | Stretch | 2 | Backend lead |
+| 2 | [KAN-25](https://enterprisesystems-2026.atlassian.net/browse/KAN-25) | Azure deployment diagram | Stretch | 1 | Frontend lead |
+| 2 | [KAN-26](https://enterprisesystems-2026.atlassian.net/browse/KAN-26) | CI/CD pipeline diagram | Stretch | 1 | Frontend lead |
+| 2 | [KAN-27](https://enterprisesystems-2026.atlassian.net/browse/KAN-27) | Component diagram | Stretch | 1 | Backend lead |
+| 2 | [KAN-30](https://enterprisesystems-2026.atlassian.net/browse/KAN-30) | Data flow diagram | Stretch | 2 | Project lead |
+
+**Sprint 1 · 28 December–10 January.** Prioritise the paper and digital processes, data relationships and staff screens. The four core tasks total 9 points. Context and architecture add 2 stretch points.
+
+**Sprint 2 · 11–24 January.** Review the 2-point lifecycle task alongside confirmation and retry. The six stretch views total 9 points. Review use cases, classes and hosting first. Defer pipeline, component or data flow diagrams if they duplicate evidence.
+
+A one-point view answers a bounded question. Two points cover several rules or interactions. Three points allow for reconciling data or screens across multiple stories. Revisit the estimates after the first review.
+
+## How to decide where a ticket belongs
+
+- **One story needs the work.** Create a Subtask under that Story. For example, [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) remains under Fulfilment and owns its confirmation sequence diagram. Include that effort in the story estimate when refining. Do not add the same points again.
+- **Several stories need one artefact.** Create one Task under KAN-15 and list the stories it covers. The ERD is shared across customer records, stock, fulfilment and reporting. Maintain one model and review it incrementally.
+- **An existing story needs a shared model.** Use the epic's “relates to” links and the mapping below. A link is not a blocker. Use a blocking relationship only when progress actually depends on an unresolved decision.
+- **A future change affects an existing diagram.** Update its source as part of the story. Create another task only for a distinct deliverable or independently planned revision.
+
+Jira places Tasks and Stories at the same level in its [default hierarchy](https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy). A story has one parent epic. Keep customer outcomes in their existing epics so design work does not replace the product backlog.
+
+## Scope and priority
+
+The earlier Assignment.docx images 12, 13 and 18 identify BPMN, an ERD and HCI wireframes. Producing separate current and future BPMN views is a team recommendation. COMP70047.pdf pages 2–3 support retaining models, phased feedback and a reproducible handover. The November 2026 assessment sheet confirms dates and weights. It does not confirm a mandatory diagram count.
+
+### First priority · Earlier brief
+
+| Jira | Planned view | Stories | Review question or scope |
+| --- | --- | --- | --- |
+| [KAN-18](https://enterprisesystems-2026.atlassian.net/browse/KAN-18) | AS-IS BPMN model | [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4), [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) | Show the current paper process, participants, handoffs and exceptions. Label inferred steps and record the questions needed to validate them. |
+| [KAN-16](https://enterprisesystems-2026.atlassian.net/browse/KAN-16) | TO-BE BPMN model | [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7), [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8), [KAN-9](https://enterprisesystems-2026.atlassian.net/browse/KAN-9), [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) | Cover successful supply, refusal, cancellation and shortage. Check gateway labels, lane ownership and all end events. Keep reporting independently triggered. |
+| [KAN-21](https://enterprisesystems-2026.atlassian.net/browse/KAN-21) | Entity relationship diagram and data dictionary | [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5), [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6), [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8), [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) | Show identifiers, cardinalities, required fields and integrity rules. Validate the existing-prescription versus new-request assumption and reconcile multi-batch supply. |
+| [KAN-22](https://enterprisesystems-2026.atlassian.net/browse/KAN-22) | HCI wireframes and navigation flow | [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4), [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5), [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6), [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7), [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8), [KAN-9](https://enterprisesystems-2026.atlassian.net/browse/KAN-9), [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) | Cover lookup, customer details, verification, inventory, confirmation, warnings and reports. Include error, empty, permission and recovery states. Walk through the flow with a teammate. |
+
+### Recommended shared views
+
+| Jira | Planned view | Stories | Review question or scope |
+| --- | --- | --- | --- |
+| [KAN-17](https://enterprisesystems-2026.atlassian.net/browse/KAN-17) | System context diagram | [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4), [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8), [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) | Identify the system boundary, external participants and information exchanged. Distinguish confirmed interactions from assumptions. |
+| [KAN-20](https://enterprisesystems-2026.atlassian.net/browse/KAN-20) | UML use case diagram and descriptions | [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4), [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5), [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6), [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7), [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8), [KAN-9](https://enterprisesystems-2026.atlassian.net/browse/KAN-9), [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) | Identify actors and their permitted goals. Include preconditions, main paths, alternatives and outcomes. Map all seven stories to use cases. |
+| [KAN-19](https://enterprisesystems-2026.atlassian.net/browse/KAN-19) | High-level architecture diagram | [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4), [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8), [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) | Identify responsibilities, interfaces and trust boundaries. Explain one architectural alternative and record any outstanding technology approvals. |
+| [KAN-24](https://enterprisesystems-2026.atlassian.net/browse/KAN-24) | UML domain class diagram | [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5), [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6), [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) | Show domain responsibilities, associations, multiplicities and business invariants. Explain where the domain model differs from the ERD. |
+| [KAN-23](https://enterprisesystems-2026.atlassian.net/browse/KAN-23) | Prescription lifecycle state machine | [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7), [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) | Identify permitted transitions, guards, failure paths and terminal states. Check verification changes and repeated confirmation against the sequence diagrams. |
+| [KAN-25](https://enterprisesystems-2026.atlassian.net/browse/KAN-25) | Azure deployment diagram | [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) | Map intended environments, runtime boundaries, network access and configuration ownership. Record the local fallback, student quota assumptions and unverified dependencies. No provisioning. |
+
+### Conditional views
+
+Review these only if they answer a question the other models leave open. Record any decision to omit them. The separate data flow view is optional.
+
+| Jira | Planned view | Stories | Review question or scope |
+| --- | --- | --- | --- |
+| [KAN-27](https://enterprisesystems-2026.atlassian.net/browse/KAN-27) | Component diagram | [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) | Add only if component interfaces or dependency direction are unclear in the architecture view. Record the specific question answered or agree to omit. |
+| [KAN-26](https://enterprisesystems-2026.atlassian.net/browse/KAN-26) | CI/CD pipeline diagram | [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) | Describe proposed checks, release approval, environment promotion and recovery. Distinguish planned automation from operational workflows. Do not implement a pipeline. |
+| [KAN-30](https://enterprisesystems-2026.atlassian.net/browse/KAN-30) | Data flow diagram | [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5), [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) | Use only if the team needs a separate view of sensitive information flows. Identify data stores, permissions and boundaries, or record why the context diagram suffices. |
+
+### Story-level interactions
+
+Sprint 1 includes KAN-28, KAN-29, KAN-32 and KAN-33 through their parent stories. Sprint 2 includes KAN-31, KAN-34 and KAN-35. Each ticket below is a Subtask of the story in the third column. Start with the most consequential interaction, confirmation and retry. Keep routine interactions concise. A single reviewed source may cover multiple interactions if each ticket points to its own section.
+
+| Jira | Planned view | Stories | Review question or scope |
+| --- | --- | --- | --- |
+| [KAN-28](https://enterprisesystems-2026.atlassian.net/browse/KAN-28) | Sequence diagram · Verify a registered customer | [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) | Show a matching customer, unknown ID and failed verification. Check that prior details clear and ineligible requests cannot proceed. |
+| [KAN-29](https://enterprisesystems-2026.atlassian.net/browse/KAN-29) | Sequence diagram · Review the customer record | [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) | Show authorised lookup and a denied request. Distinguish same-name customers and unknown history from a confirmed empty record. |
+| [KAN-32](https://enterprisesystems-2026.atlassian.net/browse/KAN-32) | Sequence diagram · Inspect store and batch stock | [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6) | Show store selection, batch availability and expiry handling. Cover unauthorised access and zero usable units. |
+| [KAN-33](https://enterprisesystems-2026.atlassian.net/browse/KAN-33) | Sequence diagram · Record a required ID check | [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7) | Compare flagged and unflagged items, failed evidence and revalidation when details change. |
+| [KAN-31](https://enterprisesystems-2026.atlassian.net/browse/KAN-31) | Sequence diagram · Confirm supply exactly once | [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) | Show a successful commit, retry after a lost response, competing requests for the final unit and rollback after a failed write. Use separate frames where needed. |
+| [KAN-34](https://enterprisesystems-2026.atlassian.net/browse/KAN-34) | Sequence diagram · Display a stock warning | [KAN-9](https://enterprisesystems-2026.atlassian.net/browse/KAN-9) | Trace a balance changing from ten to nine and a second unaffected store. Include a lookup where no warning is needed. |
+| [KAN-35](https://enterprisesystems-2026.atlassian.net/browse/KAN-35) | Sequence diagram · Investigate prescriptions | [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) | Trace combined filters and store authorisation. Include an empty result, an invalid date range and reconciliation by unique reference. |
+
+## Refinement and capacity
+
+1. **Before starting a sprint**, review the current brief, technology constraints and open business rules. Agree whether prescriptions precede fulfilment. Identify who can view each type of record. Decide which models need separate submissions.
+2. **At Sprint 1 planning**, consider the context, BPMN, early ERD and wireframes needed by KAN-4 to KAN-7. The project lead can coordinate business process review, the frontend developer can lead wireframes and the backend developer can lead data and interaction reviews. Confirm ownership with the team.
+3. **At Sprint 2 planning**, refine the models for KAN-8 to KAN-10, especially failure recovery, stock reconciliation and reports. Compare deployment options only after hosting constraints are clear.
+4. **Capacity check.** Each sprint carries 12 story points and 11 shared design points. If review capacity is tight, defer stretch views first. Keep core acceptance checks and record the scope change in Jira.
+5. **At each review**, retain the editable source, a legible export, relevant requirement and Jira IDs, reviewer comments and the response to feedback. Link the actual GitHub revision. Accepted documentation uses Done without a production deployment.
+
+[Business requirements](../02-system-analysis/Business-Requirements-and-User-Stories.md) · [Scrum and Gantt plan](../01-project-management/Scrum-and-release-plan.md) · [Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog)
