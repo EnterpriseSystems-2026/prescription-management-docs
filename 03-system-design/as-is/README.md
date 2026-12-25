@@ -25,6 +25,10 @@ Drugs 4U uses paper processes. The working brief describes the proposed system b
 
 ## Why the order matters
 
+The customer is outside the pharmacy pool. The split between counter and stock staff is an assumption about responsibility. One person may perform both tasks. The ID evidence on the incoming message represents what may be presented during the visit. Confirm when staff actually ask for it. Cancellation and corrections have no verified paper path. Ask how each is handled before adding a lane or an end event.
+
+For the process comparison, trace one anonymous request from the card to the counter log and the shelf count. Record how many entries staff make, any mismatch and who resolves it. Repeat the same scenario using the proposed receipt and movement records. No comparison has been observed yet.
+
 Suppose staff reduce the card balance from ten to nine and the customer leaves before handover. Returning the item to the shelf restores the physical count to ten. The card still shows nine unless someone corrects it. This is a possible failure, not an observed incident.
 
 ## KAN-18 walkthrough
