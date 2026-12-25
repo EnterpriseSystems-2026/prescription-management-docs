@@ -22,6 +22,7 @@ Start with the system boundary, then compare the paper workflow with the propose
 | [KAN-17 · System context](03-system-design/system-context/README.md) | [Context](03-system-design/system-context/KAN-17-System-Context.png) | [draw.io](03-system-design/system-context/KAN-17-System-Context.drawio) |
 | [KAN-18 · AS-IS BPMN](03-system-design/as-is/README.md) | [Paper request](03-system-design/as-is/KAN-18-AS-IS.png) | [draw.io](03-system-design/as-is/KAN-18-AS-IS.drawio) |
 | [KAN-16 · TO-BE BPMN](03-system-design/to-be/README.md) | [Supply](03-system-design/to-be/KAN-16-TO-BE-Supply.png) · [Reporting](03-system-design/to-be/KAN-16-TO-BE-Reporting.png) | [draw.io, two pages](03-system-design/to-be/KAN-16-TO-BE.drawio) |
+| [KAN-19 · High-level architecture](03-system-design/architecture/README.md) | [Architecture](03-system-design/architecture/KAN-19-System-Architecture.png) | [draw.io](03-system-design/architecture/KAN-19-System-Architecture.drawio) |
 
 Download the raw draw.io file and open it in **File → Open From → Device**. The PNG previews need no editor.
 
