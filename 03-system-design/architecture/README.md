@@ -36,6 +36,18 @@ A single server-rendered application with an internal business layer would need 
 
 **Provisional choice** — Keep one web app and one API with a single database. Revisit the single-application option if coursework restrictions or hosting limits make two services impractical. Playwright exercises the browser during testing. It has no role in a live supply.
 
+## KAN-19 review
+
+The six directed connections pair a request and response at each of three boundaries. Neither the browser nor the web app connects directly to MySQL. Retain the separate API as the proposed place to enforce the following checks in [KAN-21](../erd/README.md).
+
+| Walkthrough | Data decision | Remaining risk |
+| --- | --- | --- |
+| KAN-4 · A second lookup fails | Clear the previous customer. An unknown identifier cannot open a request. A valid customer key alone does not prove a match. | Agree which staff may see a customer across stores. |
+| KAN-8 · Two confirmations arrive | A unique request key prevents a second completion for the same request. Recheck batches and commit all movements with the receipt. | Two distinct requests still need concurrency control. A later physical return needs a correction policy. |
+| KAN-10 · A manager requests another store | Derive the store from the original staff assignment. Check the manager's current permissions before retrieving rows or counts. | Confirm role scope and historical access after reassignment. |
+
+This desk review checks responsibility and data flow. The identity mechanism, transaction behaviour and hosting assumptions still require verification.
+
 ## Basis and decisions still needed
 
 - **Course material.** Assignment.docx images 7–8 describe customer checks, inventory, reports and alerts. Images 12–13 and 18 record older technology constraints. The Bizagi lecture examples in images 3 and 12–13 guide the process boundaries in KAN-16. The component split is a project proposal. See the [assignment guide and source register](../../01-project-management/COMP70047-Assignment-Guide.md).
