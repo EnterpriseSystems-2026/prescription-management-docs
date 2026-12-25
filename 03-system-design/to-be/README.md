@@ -25,6 +25,14 @@ The paper example has two entries that can disagree. The proposed system saves a
 
 KAN-10 starts when a manager requests a report. Check store permissions and date order before searching. Clear old rows on denial or invalid input. A valid search with no results shows zero. For a successful search, compare unique completion references and quantities using the active date, customer and item filters. Exclude unrelated clinical details. Running a report cannot alter stock.
 
+## KAN-16 walkthrough
+
+The supply page has ten paths to six outcomes. Failed customer matching and failed ID each end once. After the ID branches rejoin, either branch can lead to cancellation, shortage, a failed save or supply. Only the two saved paths reach handover. The counter team owns the ID decision and handover. The system checks the rule and commits the records.
+
+Reporting has its own start and four outcomes. Denial stops before the query. Invalid filters stop before a search, whereas a valid empty search displays zero. Neither route should leave old results visible. Only a successful search with rows reaches reconciliation.
+
+**Review decision** — Retain both pages as the basis for [KAN-19](../architecture/README.md). The model separates a low-stock warning from a blocking shortage. It shows timeout recovery as a note and cancellation at the final decision. Check earlier cancellation and recovery by reference in the detailed interaction models. A saved supply followed by an interrupted handover still needs an agreed correction procedure. Team review is pending.
+
 ## Evidence and review
 
 - **Assignment.docx, images 7–8 and 12/18** give the working case, product-specific ID rule, warning below ten, report filters and BPMN requirement. Check these older extracts against the current brief.
