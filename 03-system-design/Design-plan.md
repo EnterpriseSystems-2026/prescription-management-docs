@@ -14,6 +14,8 @@
 
 **KAN-22** · [Staff wireframes and walkthrough](wireframes/README.md) · [Editable screens](wireframes/KAN-22-HCI.drawio) · [Navigation map](wireframes/KAN-22-HCI-Navigation.png)
 
+**KAN-20** · [Use case descriptions and story mapping](use-cases/README.md) · [Editable UML](use-cases/KAN-20-Use-Cases.drawio) · [View PNG](use-cases/KAN-20-Use-Cases.png)
+
 **Design backlog.** [KAN-15 · System Analysis and Design](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) coordinates work shared across the four product epics. The [KAN-17 walkthrough](system-context/README.md#kan-17-walkthrough), [KAN-18 walkthrough](as-is/README.md#kan-18-walkthrough), [KAN-16 walkthrough](to-be/README.md#kan-16-walkthrough), [KAN-19 review](architecture/README.md#kan-19-review), [KAN-21 review](erd/README.md#kan-21-review) and KAN-22 draft await team review. Review the current coursework brief before committing to the full list.
 
 ## Design work by sprint
