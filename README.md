@@ -24,6 +24,7 @@ Start with the system boundary, then compare the paper workflow with the propose
 | [KAN-16 · TO-BE BPMN](03-system-design/to-be/README.md) | [Supply](03-system-design/to-be/KAN-16-TO-BE-Supply.png) · [Reporting](03-system-design/to-be/KAN-16-TO-BE-Reporting.png) | [draw.io, two pages](03-system-design/to-be/KAN-16-TO-BE.drawio) |
 | [KAN-19 · High-level architecture](03-system-design/architecture/README.md) | [Architecture](03-system-design/architecture/KAN-19-System-Architecture.png) | [draw.io](03-system-design/architecture/KAN-19-System-Architecture.drawio) |
 | [KAN-21 · Logical ERD](03-system-design/erd/README.md) and [data dictionary](03-system-design/erd/Data-dictionary.md) | [People](03-system-design/erd/KAN-21-ERD-People.png) · [Supply](03-system-design/erd/KAN-21-ERD-Supply.png) | [draw.io, two pages](03-system-design/erd/KAN-21-ERD.drawio) |
+| [KAN-22 · HCI wireframes](03-system-design/wireframes/README.md) | [Navigation](03-system-design/wireframes/KAN-22-HCI-Navigation.png) · [Exceptions](03-system-design/wireframes/KAN-22-HCI-Exceptions.png) | [draw.io, ten pages](03-system-design/wireframes/KAN-22-HCI.drawio) |
 
 Download the raw draw.io file and open it in **File → Open From → Device**. The PNG previews need no editor.
 
