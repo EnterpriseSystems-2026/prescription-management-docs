@@ -106,6 +106,18 @@ For a separate five-unit request, reset the [inventory fixture](../erd/README.md
 - **Alternatives** — Invalid dates clear stale results. A valid empty search shows zero and offers reset. A manager restricted to A receives no rows or counts for B. Exclude clinical details and refusal attempts.
 - **Outcome** — The independent 15 January example returns P01 and P02, two prescriptions and three units. Reporting leaves stock and supply records unchanged.
 
+## KAN-20 walkthrough
+
+The three staff roles cover seven primary story mappings. UC06 extends stock inspection and confirmation when the usable balance is below ten. UC04 can end in refusal before UC05 starts. A warning alone cannot cause refusal.
+
+| Question | Review decision |
+| --- | --- |
+| Does changing a verified line preserve approval? | No. Retain prior verification as evidence. Return the request to Draft and validate the new revision before allowing UC05. |
+| Does an absent reply imply a failed save? | No. Hold confirmation and check the same request. A repeated authorised call for a committed request retrieves the existing receipt. |
+| Does a receipt establish handover? | No. Preserve it and escalate an interrupted handover. A reversal requires a separate decision. |
+
+Retain the existing actor and use case diagram. The [KAN-23 state machines](../lifecycle/README.md) show how the same goal can end in different states. The detailed sequence comparison and teammate walkthrough remain pending.
+
 ## Evidence and review
 
 The working case in Assignment.docx images 7–8 supplies the pharmacy goals. Images 12 and 18 specify BPMN, an ERD and HCI mock-ups. The team selected this additional UML view to check role boundaries. The Bizagi examples in images 3 and 12–13 inform the participant and exception analysis in KAN-16. See the [source register](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register), [architecture boundaries](../architecture/README.md) and [consistency review](../Consistency-review.md#story-coverage).
