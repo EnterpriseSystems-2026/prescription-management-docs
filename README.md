@@ -29,6 +29,7 @@ Start with the system boundary, then compare the paper workflow with the propose
 | [KAN-22 · HCI wireframes](03-system-design/wireframes/README.md) | [Navigation](03-system-design/wireframes/KAN-22-HCI-Navigation.png) · [Exceptions](03-system-design/wireframes/KAN-22-HCI-Exceptions.png) | [draw.io, ten pages](03-system-design/wireframes/KAN-22-HCI.drawio) |
 | [KAN-20 · UML use cases and descriptions](03-system-design/use-cases/README.md) | [Staff roles and goals](03-system-design/use-cases/KAN-20-Use-Cases.png) | [draw.io](03-system-design/use-cases/KAN-20-Use-Cases.drawio) |
 | [KAN-23 · Prescription lifecycle](03-system-design/lifecycle/README.md) | [Request states](03-system-design/lifecycle/KAN-23-Lifecycle-Request.png) · [Recovery](03-system-design/lifecycle/KAN-23-Lifecycle-Recovery.png) | [draw.io, two pages](03-system-design/lifecycle/KAN-23-Lifecycle.drawio) |
+| [KAN-24 · UML domain classes](03-system-design/domain/README.md) | [People and access](03-system-design/domain/KAN-24-Domain-People.png) · [Supply rules](03-system-design/domain/KAN-24-Domain-Supply.png) | [draw.io, two pages](03-system-design/domain/KAN-24-Domain.drawio) |
 
 Download the raw draw.io file and open it in **File → Open From → Device**. The PNG previews need no editor.
 

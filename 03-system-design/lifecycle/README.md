@@ -47,6 +47,19 @@ The final markers here end a screen interaction. They do not introduce extra req
 | Two requests for the last unit | One Ready request completes. The other encounters a shortage. | One receipt and one movement. Zero units remain. The losing request may be edited or cancelled. A unique request key alone cannot prevent competing deductions. |
 | Failure after a batch update | Ready remains unchanged after rollback | Restore all opening quantities. No committed receipt, history or movement. Confirm failure before allowing revalidation. |
 
+## KAN-23 walkthrough
+
+The request and recovery pages answer different questions. The first records what happened to the request. The second records what staff know about the confirmation. Retain both views and the six business states in the dictionary.
+
+| Case | Decision carried into [KAN-24](../domain/README.md) |
+| --- | --- |
+| Staff have not answered the prompt | Keep Pending ID. Only an explicit failed or unavailable decision leads to Refused. |
+| Staff change an approved quantity | Request increments the revision and returns to Draft. Verification retains the earlier pass but cannot authorise the new revision. |
+| Two requests compete for the final unit | Ready reserves nothing. SupplyConfirmation rechecks the batch before committing. A losing attempt stays uncompleted. |
+| A reply is lost after commit | Recovery can read the existing receipt while the request remains Completed. The screen cannot infer a rollback or physical handover. |
+
+The desk review checked 13 request and nine recovery transitions. It does not establish that a working application handles retries. Team feedback and comparison with KAN-31 and KAN-33 remain pending.
+
 ## Sources and review limits
 
 Assignment.docx images 7–8 supply the working registration, ID, inventory and warning requirements. The event and decision examples in bizagi-Model.docx images 6–13 inform the [KAN-16 process](../to-be/README.md). This UML view follows one record across those activities. The cancellation, retry and revision policies are project proposals drawn from the [lifecycle and BR1–BR6](../../02-system-analysis/Business-Requirements-and-User-Stories.md#request-lifecycle). See the [coursework source register](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) for the limits of the older extracts.
