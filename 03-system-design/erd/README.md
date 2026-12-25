@@ -47,6 +47,19 @@ Apply the manager's active store permissions first. Filter by completion time in
 
 The independent [report fixture](../../02-system-analysis/Business-Requirements-and-User-Stories.md#6-information-and-reporting) gives P01–P03, three completions and six units. P04 is refused. On 15 January only P01 and P02 qualify, giving three units. P03 falls at midnight on the 16th and belongs to B. An A-only manager cannot see its row or count. Clinical details are outside the report.
 
+## KAN-21 review
+
+The two diagram pages agree with the dictionary across 14 entities, 65 fields and 17 relationships. The [wireframes](../wireframes/README.md) use the following distinctions.
+
+| Review case | Decision for the screens |
+| --- | --- |
+| KAN-5 · No allergy entries | Use the review date to distinguish unknown from reviewed and empty. A name alone cannot identify a customer. |
+| KAN-6 · Expired units | Show physical and usable totals separately. A retrieval failure gives an unknown balance. Only a successful lookup can establish zero usable units. |
+| KAN-8 · Reply lost | Keep Request.request_id during recovery. Display Completion.receipt_ref only after a confirmed save. A receipt proves recording, not physical handover. |
+| KAN-10 · Two batches on one line | Use the receipt and matching line quantity in the report. Exclude unrelated history and unauthorised stores. |
+
+**Decision** — Retain the logical model for the draft. It has no physical handover flag or reversal record. Confirm how staff resolve a saved but interrupted handover before adding a correction screen. The origin of prescriptions, repeat supply and partial fulfilment remain open. This is a desk review pending team feedback.
+
 ## Normalisation and evidence
 
 Separate history rows avoid lists in a customer field. The movement quantity depends on the complete item and batch key. Product rules belong to Medicine, while store balances belong to batches. Derive age, usable totals and warning status. Keep the physical balance alongside supply movements because the prototype starts with seeded quantities and has no complete receipt ledger. Reconcile both at confirmation.
