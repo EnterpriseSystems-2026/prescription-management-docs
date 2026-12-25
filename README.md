@@ -1,2 +1,32 @@
-# prescription-management-docs
-COMP70047 • Prescription Management System documentation and editable diagrams. See dev for the current review drafts.
+# Prescription Management System
+
+**COMP70047 · Enterprise Systems · MSc group project**
+
+Drugs 4U wants to replace paper prescription records across its stores. This repository brings together the project plan, requirements, process models and proposed tests. The **dev** branch holds review drafts. The team has not started implementation or a sprint.
+
+## Reading guide
+
+| Review area | Documents |
+| --- | --- |
+| 01 · Project management | [Assignment guide and source register](01-project-management/COMP70047-Assignment-Guide.md) · [Scrum workflow, sprint estimates and Gantt chart](01-project-management/Scrum-and-release-plan.md) |
+| 02 · System analysis | [Business requirements and user stories](02-system-analysis/Business-Requirements-and-User-Stories.md) · [System analysis and sprint plan](02-system-analysis/System-Analysis-and-Sprint-Plan.md) · [Risks and questions](02-system-analysis/Pre-Design-Review.md) |
+| 03 · System design | [Design plan, Jira tasks and review criteria](03-system-design/Design-plan.md) |
+| 04 · Testing | [Testing strategy and planned acceptance checks](04-testing/Testing-Strategy.md) |
+
+## Diagram collection
+
+Start with the system boundary, then compare the paper workflow with the proposed process. Each review explains what the team still needs to confirm.
+
+| Model and review | Preview | Editable source |
+| --- | --- | --- |
+| [KAN-17 · System context](03-system-design/system-context/README.md) | [Context](03-system-design/system-context/KAN-17-System-Context.png) | [draw.io](03-system-design/system-context/KAN-17-System-Context.drawio) |
+| [KAN-18 · AS-IS BPMN](03-system-design/as-is/README.md) | [Paper request](03-system-design/as-is/KAN-18-AS-IS.png) | [draw.io](03-system-design/as-is/KAN-18-AS-IS.drawio) |
+| [KAN-16 · TO-BE BPMN](03-system-design/to-be/README.md) | [Supply](03-system-design/to-be/KAN-16-TO-BE-Supply.png) · [Reporting](03-system-design/to-be/KAN-16-TO-BE-Reporting.png) | [draw.io, two pages](03-system-design/to-be/KAN-16-TO-BE.drawio) |
+
+Download the raw draw.io file and open it in **File → Open From → Device**. The PNG previews need no editor.
+
+## Project records
+
+[API](https://github.com/EnterpriseSystems-2026/prescription-management-api) · [Frontend](https://github.com/EnterpriseSystems-2026/prescription-management-web) · [Database](https://github.com/EnterpriseSystems-2026/prescription-management-db) · [Playwright](https://github.com/EnterpriseSystems-2026/prescription-management-e2e) · [Wiki](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki) · [Contribution rules](https://github.com/EnterpriseSystems-2026/.github/blob/dev/CONTRIBUTING.md)
+
+Earlier revisions remain in the [API documentation history](https://github.com/EnterpriseSystems-2026/prescription-management-api/tree/750232e2e63feb8dd093be7328464030ed9c6924/docs) and [organisation design history](https://github.com/EnterpriseSystems-2026/.github/tree/c3514851a6f217424c6039e0c7909ba3559aff5c). The source register identifies teaching materials kept in the local Lectures folder. Keep individual assessments and private records outside this public repository.
