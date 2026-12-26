@@ -20,6 +20,8 @@
 
 **KAN-24** · [Class responsibilities and ERD comparison](domain/README.md) · [Editable UML](domain/KAN-24-Domain.drawio) · [People and access](domain/KAN-24-Domain-People.png) · [Supply rules](domain/KAN-24-Domain-Supply.png)
 
+**KAN-25** · [Deployment, quota checks and ownership](deployment/README.md) · [Editable draw.io](deployment/KAN-25-Deployment.drawio) · [Azure](deployment/KAN-25-Deployment-Azure.png) · [Local](deployment/KAN-25-Deployment-Local.png)
+
 **KAN-31** · [Confirmation sequences and KAN-8 acceptance checks](sequences/confirmation/README.md) · [Editable UML, four pages](sequences/confirmation/KAN-31-Confirmation.drawio)
 
 **KAN-32** · [Stock availability and KAN-6 acceptance checks](sequences/availability/README.md) · [Editable UML, three pages](sequences/availability/KAN-32-Availability.drawio)

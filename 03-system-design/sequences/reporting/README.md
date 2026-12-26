@@ -37,6 +37,10 @@ Clear stale results when submitting a new search. Reject 16 January through 15 J
 
 Show active filters, local completion time, reference, store, customer ID, medicine and quantity. Exclude address, date of birth, allergies, conditions and clinical history. This read-only interaction leaves stock and supplies unchanged.
 
+## KAN-35 review for deployment
+
+All six filter examples reconcile with the independent source records, including the combined zero-result search. An A-only manager sees P01 and P02 across all dates, never P03 or its units. Reversed dates return a correction without totals. The sequence remains consistent with KAN-10 AC1–3. The [KAN-25 rehearsal](../../deployment/README.md) therefore checks store permissions at the API and applies the same local-day boundaries in both environments. No live query or team acceptance is claimed.
+
 ## Evidence and open decisions
 
 [US07](../../../02-system-analysis/Business-Requirements-and-User-Stories.md#us07--investigate-prescriptions) and [UC07](../../use-cases/README.md#uc07) detail R04. The [assignment guide](../../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies the working pharmacy case in Assignment.docx images 7–8. The Bizagi lecture examples inform the manager handoff and decision paths in [KAN-16](../../to-be/README.md). The sequence adds the order of validation, retrieval and counting.
