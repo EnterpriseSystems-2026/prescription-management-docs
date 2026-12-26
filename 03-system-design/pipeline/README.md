@@ -61,6 +61,12 @@ Suppose the API update succeeds but the web release fails. Keep normal writes pa
 
 If compatibility or database state is uncertain, preserve evidence and reconcile committed receipts before choosing a reviewed forward repair or restore. Never overwrite later supply records silently. Resolve a lost confirmation against its original environment. Reopen the failed item and record the corrective PR and recovery result separately.
 
+## KAN-26 review against component boundaries
+
+The integration and release pages distinguish a reviewed main revision from a verified target. Failed checks hold promotion. A failed deployment requires a compatibility check before restoring an earlier package pair. This matches the [release plan](../../01-project-management/Scrum-and-release-plan.md).
+
+The [KAN-27 components](../components/README.md) stay inside the existing packages. Test the web and API contracts together, then verify receipt recovery against the same schema as confirmation. After a lost reply, a release check must recover P101 without a second movement. No extra deployment stage is needed. These are planned checks and no pipeline has run as part of this review.
+
 ## Course basis and review
 
 The [assignment guide](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies the working case and assessment evidence. The project management lectures inform scope, ownership and review. The [TO-BE process](../to-be/README.md) supplies the confirmation and refusal outcomes. GitHub Actions and the controlled Azure release are team design choices. KAN-26 is a one-point stretch task.
