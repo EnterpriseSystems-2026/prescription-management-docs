@@ -40,6 +40,10 @@ Start each walkthrough with a warning for A at nine.
 1. **Switch to B.** Clear A’s rows and warning immediately. Display B1 with 24 usable units after authorisation. A delayed reply for A must not restore its warning over B.
 2. **Look up A again after its balance changes.** Use a separate example where A now has ten usable units. Replace the displayed nine with ten and remove the warning. The lookup itself adds no units.
 
+## KAN-34 review
+
+The KAN-9 walkthrough agrees with KAN-31 and KAN-32. At ten usable units A has no warning. After P101 commits, nine triggers text on the receipt. Zero is a valid shortage, whereas a failed read supplies no balance. Switching to B at 24 or reloading A at ten clears the earlier message. No change to the sequence is needed. The inline presentation remains open for team review.
+
 ## Evidence and open decisions
 
 The [assignment guide](../../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies Assignment.docx images 7–8 as working case material. R06 gives the below-ten threshold. The Bizagi lecture examples in images 3, 6–10 and 12–13 inform the decisions and handoffs in [KAN-16](../../to-be/README.md). This UML view explains when the app receives and displays the result.
