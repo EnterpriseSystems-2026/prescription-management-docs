@@ -1,5 +1,7 @@
 # KAN-31 · Confirm a prescription exactly once
 
+Require a current Counter assignment at the request store. A retry returns the original receipt, never a new prescription or repeat entitlement. [Decision record](../../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Draft for team review** · [Editable draw.io file](KAN-31-Confirmation.drawio) · [Jira subtask](https://enterprisesystems-2026.atlassian.net/browse/KAN-31) · [Parent story KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8)
 
 **A receipt proves a committed supply record. It cannot tell staff whether the customer has collected the medicine.** A missing reply therefore calls for a status check before anyone tries again.

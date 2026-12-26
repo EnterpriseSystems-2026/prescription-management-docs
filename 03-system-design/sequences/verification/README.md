@@ -1,5 +1,7 @@
 # KAN-33 · Record a required ID check
 
+A verified customer match and product-specific ID evidence are separate. Only Counter Staff at the assigned store can record the outcome. No administrator override. [Decision record](../../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Draft for team review** · [Editable draw.io file](KAN-33-Verification.drawio) · [Jira subtask](https://enterprisesystems-2026.atlassian.net/browse/KAN-33) · [Parent story KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7)
 
 Counter staff match the customer for every request. For a flagged medicine they also compare the date of birth (DOB) on the evidence with the recorded DOB. A pass lets staff review the request. Only [KAN-31](../confirmation/README.md) can complete supply.

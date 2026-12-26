@@ -1,8 +1,10 @@
 # KAN-23 · Prescription lifecycle
 
+A completed request counts once. There is no repeat or partial state. Recheck Counter authority before completion and recovery. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Draft for review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-23) · [Editable two-page draw.io file](KAN-23-Lifecycle.drawio) · [KAN-20 walkthrough](../use-cases/README.md#kan-20-walkthrough)
 
-The model follows **one store request** from a verified customer match to completion, refusal or cancellation. It assumes a completed supply counts as a reportable prescription. If the store must manage a prescriber-issued authorisation, its validity, permitted repeats and remaining quantity need a separate lifecycle.
+The model follows **one store request** from a verified customer match to completion, refusal or cancellation. A completed supply counts as a reportable prescription. If the store must manage a prescriber-issued authorisation, its validity, permitted repeats and remaining quantity need a separate lifecycle.
 
 ## 01 · Request state
 

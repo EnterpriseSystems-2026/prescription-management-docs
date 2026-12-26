@@ -1,5 +1,7 @@
 # KAN-21 · Logical data dictionary
 
+Operational assignments and organisation grants have different scopes. Reject any attempt to use an organisation grant as a supply assignment. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 [Model and rules](README.md) · [Editable ERD](KAN-21-ERD.drawio)
 
 Every field is required unless its type ends in **?**. **PK** identifies a row, **FK** points to one parent and **UQ** is a unique alternate identifier. Repeated PK marks in StockMovement form one composite key. A parent may have zero or more children except that Request has at most one Completion. The [integrity rules](README.md#integrity-rules) tighten these limits at confirmation.
@@ -62,7 +64,7 @@ One staff identity with access determined by assignments.
 | Field | Key | Type | Meaning or parent |
 | --- | --- | --- | --- |
 | staff_id | PK | ID | Internal reference, independent of display name. |
-| identity_ref | UQ | Text | Unique issuer and subject reference for a verified identity. |
+| identity_ref | UQ | Text | Unique issuer and subject reference. Check the current organisation grant separately for System Administrator. |
 | display_name | — | Text | Staff label for authorised review. |
 
 ### Store
@@ -84,7 +86,7 @@ One staff member’s role at one store during a period.
 | assignment_id | PK | ID | Stable reference retained after the assignment ends. |
 | staff_id | FK | ID | Staff.staff_id |
 | store_id | FK | ID | Store.store_id |
-| role | — | Code | Counter, inventory or manager. Confirm the permission matrix. |
+| role | — | Code | Counter Staff, Inventory Staff or Manager at this store. |
 | active_from | — | Time | Start of access, inclusive. |
 | active_until | — | Time? | End of access, exclusive and later than start. Missing means open-ended. |
 

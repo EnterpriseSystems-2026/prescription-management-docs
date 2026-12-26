@@ -1,5 +1,7 @@
 # System analysis and design plan
 
+The supplementary KAN-15 authority matrix and administrator wireframe extend the shared design without increasing the sprint estimates. [Decision record](Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 [Full design and development readiness review](Readiness-review.md) · [Original six-design review](Consistency-review.md) · [Story and acceptance coverage](Consistency-review.md#story-coverage)
 
 **KAN-17** · [Review the system context diagram](system-context/README.md) · [Edit the draw.io source](system-context/KAN-17-System-Context.drawio)
