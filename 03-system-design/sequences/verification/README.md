@@ -37,6 +37,12 @@ Start with a pass for R101 revision 2 before supply. Change the quantity or choo
 
 Try confirming revision 2 from a stale tab, then try submitting an old decision. Reject both without changing revision 3. Even a caller sending revision 3 cannot confirm until the required current pass exists. Changing customer or store starts a separate request after access checks. R102 cannot use R101's decisions.
 
+## KAN-33 review against stock availability
+
+The three pages cover the KAN-7 decision paths. M102 bypasses the additional DOB prompt only. An unanswered M101 prompt keeps confirmation blocked. Fail and Unavailable both end the attempt. A pass is valid only for the request and revision checked.
+
+The opening example assumes enough usable stock. The [KAN-32 batch calculation](../availability/README.md) shows why a request for eleven M101 at A fails even with fifteen units on the shelf. Keep that request in Draft for correction. An inventory lookup cannot approve a customer, and a passed ID check cannot reserve stock. Recheck availability at confirmation. The existing diagrams preserve these boundaries.
+
 ## Basis and review
 
 [US04 and R05](../../../02-system-analysis/Business-Requirements-and-User-Stories.md#us04--record-a-required-id-check) and [UC04](../../use-cases/README.md#uc04) define the checks. The sequence follows the [KAN-16 gateways](../../to-be/README.md), [KAN-23 states](../../lifecycle/README.md) and [KAN-24 responsibilities](../../domain/README.md).
