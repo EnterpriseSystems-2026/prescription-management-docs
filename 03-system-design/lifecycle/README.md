@@ -64,6 +64,6 @@ The desk review checked 13 request and nine recovery transitions. [KAN-31](../se
 
 Assignment.docx images 7–8 supply the working registration, ID, inventory and warning requirements. The event and decision examples in bizagi-Model.docx images 6–13 inform the [KAN-16 process](../to-be/README.md). This UML view follows one record across those activities. The cancellation, retry and revision policies are project proposals drawn from the [lifecycle and BR1–BR6](../../02-system-analysis/Business-Requirements-and-User-Stories.md#request-lifecycle). See the [coursework source register](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) for the limits of the older extracts.
 
-Compare [KAN-33](https://enterprisesystems-2026.atlassian.net/browse/KAN-33) when available, especially the revision sent on every verification decision. Ask the frontend lead to walk through the first three cases with screens 03, 04, 05, 08 and 09. Record actual feedback and the resulting decision before acceptance.
+The [KAN-33 sequence](../sequences/verification/README.md) preserves Pending ID until a decision and ties each outcome to the current revision. An old pass cannot authorise an edited request. Ask the frontend lead to walk through the first three cases with screens 03, 04, 05, 08 and 09. Record actual feedback and the resulting decision before acceptance.
 
 To edit, download the raw draw.io file and open it from your device. Export both tabs under the existing PNG names after changes.

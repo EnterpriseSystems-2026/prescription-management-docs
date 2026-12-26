@@ -11,7 +11,7 @@ The paper example has two entries that can disagree. The proposed system saves a
 | Walkthrough | Expected result |
 | --- | --- |
 | KAN-4 · The customer record is inactive or details differ. | Clear previous details and block the request. No stock changes. |
-| KAN-7 · M101 needs an ID check. M102 does not. | Prompt for M101 and record the outcome only. Missing or failed evidence ends the attempt. M102 skips the prompt. Changing customer, store, item or quantity invalidates prior approval. |
+| [KAN-7 · Product ID check](../sequences/verification/README.md) | Prompt for M101. An unanswered prompt stays pending. A recorded failure or unavailable evidence ends the attempt. M102 skips the extra prompt. Changing customer, store, item or quantity invalidates prior approval. |
 | KAN-8 · The customer withdraws before confirmation. | Cancel without a completion or deduction. The page shows cancellation at the final decision. Earlier withdrawal during entry or pending ID has the same effect. |
 | KAN-8 · Two requests compete for the last usable unit. | Recheck eligible batches at confirmation. Only one request can succeed. Explain the shortage to the other customer without a partial deduction. |
 | KAN-8 · Saving fails or the reply is lost. | A known failure leaves neither entry. An unknown outcome requires a status check using the same request reference. Never hand over on an uncertain result. |
