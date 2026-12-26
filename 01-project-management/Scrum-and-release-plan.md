@@ -4,6 +4,18 @@
 
 Use the [Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) for prioritisation and the [board](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2) for work in an active sprint. Jira records actual progress. This plan gives the team a forecast to review together.
 
+## Acceptance dependencies
+
+The forecast places US01–US04 in Sprint 1 and the confirmation endpoint in US05 in Sprint 2. This creates a dependency that a screen walkthrough alone cannot resolve.
+
+| Sprint 1 story | Evidence possible independently | Evidence needing integrated confirmation |
+| --- | --- | --- |
+| KAN-4 · US01 AC3 | Reject an inactive or mismatched lookup and clear selection. | Attempt direct confirmation and prove there is no completion, history item or deduction. |
+| KAN-5 · US02 AC4 | Compare prior records with seeded completed and refused examples. | Confirm once through US05 and show one new history item after recovery. |
+| KAN-7 · US04 AC2–3 | Demonstrate pending, pass, refusal and invalidation after edits. | Bypass the UI with missing or stale evidence and verify rejection without stock effects. |
+
+At planning, either bring the necessary confirmation behaviour forward and re-estimate, or agree an explicit split with linked follow-up criteria. Otherwise leave these stories open until the integrated checks pass. Do not claim points for an incomplete story. No Jira scope, dates or points change through this review. Revisit remaining effort now that the design drafts exist.
+
 ## Gantt chart
 
 **46 points across two future sprints.** The seven stories account for 24 points. The 13 shared design tasks add 22. The seven sequence subtasks are included in their parent stories. [Design task breakdown](../03-system-design/Design-plan.md)

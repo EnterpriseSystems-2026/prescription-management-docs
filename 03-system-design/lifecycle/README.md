@@ -23,6 +23,8 @@ Read each label as **event [condition] / effect**. The filled circle marks entry
 | Ready | Shortage or confirmed rollback | No completion or partial movement. Ready remains the last saved state. Recheck availability before retrying. Editing returns to Draft. |
 | Completed | Authorised retry of the same request | Retrieve the original receipt. No state transition, duplicate history or new movement. |
 
+**Rule change while Ready.** If a previously unflagged medicine now requires DOB evidence, reject confirmation. With no outstanding save, cancel the old request and open a new matched draft under the current rule. Do not silently mark the old check as passed. This proposed route uses the existing cancellation exit. A changed customer or store also needs a fresh request. Resolve any uncertain save first.
+
 **Guards at confirmation.** Ready is an earlier eligibility decision. It reserves no stock. Reject a stale revision, expired assignment or newly required check even on direct submission. A rejected stale call cannot overwrite a newer revision. Refused and Cancelled cannot be reopened. A correction after completion needs an agreed process.
 
 ## 02 · Recovery after confirmation

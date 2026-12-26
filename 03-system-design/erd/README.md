@@ -28,6 +28,8 @@ Read the number beside an entity as the number of its rows allowed for one row a
 4. **Complete once.** Only a completed request has a Completion row. Its key is the request key. Freeze completed lines. Each completed line has one or more movements whose positive units sum to the line units. All other lines have none. Each item and batch pair occurs once. The batch must match both store and medicine.
 5. **Handle failures.** The [API](../architecture/README.md#kan-19-review) must save the state, receipt, movements and balances in one transaction. Recheck stock under concurrency control. A second request cannot spend the same units. A failed write leaves all balances unchanged. A retry of a committed request returns the original receipt. Foreign keys alone cannot enforce these rules.
 
+6. **Preserve the receipt.** Save RequestItem.usable_after for each completed medicine in the same transaction as its movements. Compute it from the locked eligible balance less the supplied units. An incomplete line has no snapshot. Retain it unchanged after later sales or expiry. [Screen 05](../wireframes/KAN-22-HCI-Receipt.png) displays these historical quantities.
+
 ### KAN-6 and KAN-8 · Reconcile a five-unit supply
 
 Use 15 January 2027 as the store date. Reset the fictional inventory before each scenario.

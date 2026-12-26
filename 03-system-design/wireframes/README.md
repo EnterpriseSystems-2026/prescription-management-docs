@@ -6,6 +6,8 @@
 
 ![Counter journey with independent inventory and report entry points](KAN-22-HCI-Navigation.png)
 
+**Receipt timing.** Screen 05 shows the stock position at confirmation, including on a recovered receipt. A later inventory read can legitimately show another balance. The prompt to check inventory does not grant an inventory role. Use a permitted stock lookup or ask authorised staff.
+
 ## Screen guide
 
 | Page | Story | Review focus |
