@@ -39,6 +39,12 @@ Clear the old rows, quantities and warning when the selection changes. If an ear
 
 For the expired case only, advance Store A to **1 March 2027** with all opening quantities unchanged. All three dates are now past. Keep the rows visible and show a text warning identifying A, M101 and zero usable units. An unknown medicine instead prompts staff to choose a listed item. A failed read offers retry. Neither error can establish a balance or justify a low-stock alert.
 
+## KAN-32 review for the warning sequence
+
+The three traces cover KAN-6 AC1–3. A0 contributes five physical units and no usable units. A1 and A2 contribute four and six respectively. Neither batch alone reaches ten, yet the combined balance of ten at A correctly produces no warning. B1 stays independent at 24. A denied lookup exposes no B balance.
+
+The all-expired example establishes a valid zero. A failed read or unknown medicine cannot establish a quantity. Carry that distinction into [KAN-34](../low-stock/README.md) and apply the threshold to the combined usable balance. The existing sequence needs no change. Peer review remains pending.
+
 ## Design evidence and review
 
 The [assignment guide](../../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies the working pharmacy case in Assignment.docx images 7–8. R03 requires quantities and expiry by store. The Bizagi lecture examples in images 3, 6–10 and 12–13 inform the handoffs and decisions in [KAN-16](../../to-be/README.md). This UML view explains the order of access checks, retrieval and calculation.
