@@ -45,6 +45,12 @@ Use the same application release, MySQL version and EF migration level. Prepare 
 3. **KAN-10.** Switch to the independent [report examples](../sequences/reporting/README.md). Reconcile 15 January and check restricted access without mixing P101 into the reporting dataset.
 4. **Evidence.** Record environment, release and schema versions, expected and observed results, and any differences. A local pass establishes local behaviour only. The checks above are planned.
 
+## KAN-25 review for release planning
+
+Both pages retain the browser, web app, API and database boundaries. Only the API holds routine database access. Migration access still needs a separate authorised path. The proposed Free plan has no staging slot, so [KAN-26](../pipeline/README.md) uses isolated integration checks and a controlled release window. Keep the prior packages available and check schema compatibility before recovery. An approved merge, a local rehearsal and a verified Azure release each require different evidence.
+
+The design covers both intended environments and assigns configuration ownership. Runtime support, quota, cost and a tested restore remain unverified. No infrastructure change follows from this review.
+
 ## Course basis and unresolved choices
 
 The [assignment guide](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) maps the working case to R01–R06. The Bizagi materials inform the [KAN-16 process](../to-be/README.md). The project management lectures inform ownership, risk and fallback planning. Azure hosting is a team proposal. See the [pre-design review](../../02-system-analysis/Pre-Design-Review.md).
