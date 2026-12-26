@@ -28,9 +28,24 @@
 
 **KAN-34** · [Low-stock warning and KAN-9 acceptance checks](sequences/low-stock/README.md) · [Editable UML, three pages](sequences/low-stock/KAN-34-Low-Stock.drawio)
 
+**KAN-35 · Prescription reporting** · [Walkthrough and acceptance checks](sequences/reporting/README.md) · [Editable UML, three pages](sequences/reporting/KAN-35-Reporting.drawio)
+
 **KAN-28 and KAN-29 · Customer verification and history** · [Walkthrough and acceptance checks](sequences/customer/README.md) · [Editable UML, three pages](sequences/customer/KAN-28-KAN-29-Customer.drawio)
 
 **Design backlog.** [KAN-15 · System Analysis and Design](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) coordinates work shared across the four product epics. The [KAN-17 walkthrough](system-context/README.md#kan-17-walkthrough), [KAN-18 walkthrough](as-is/README.md#kan-18-walkthrough), [KAN-16 walkthrough](to-be/README.md#kan-16-walkthrough), [KAN-19 review](architecture/README.md#kan-19-review), [KAN-21 review](erd/README.md#kan-21-review) and KAN-22 draft await team review. Review the current coursework brief before committing to the full list.
+
+### Sequence review across the seven stories
+
+The seven stories share six editable sources and 19 pages. KAN-28 and KAN-29 share the customer lookup. Each subtask remains included in its parent estimate.
+
+| Handoff | Expected result for review |
+| --- | --- |
+| [Customer match](sequences/customer/README.md) to [product verification](sequences/verification/README.md) | Match C001 before opening a draft. A customer match alone cannot approve a flagged medicine. |
+| [Availability](sequences/availability/README.md) to [confirmation](sequences/confirmation/README.md) | Looking up ten usable units reserves nothing. Recheck under lock before committing one unit. |
+| Confirmation to [warning](sequences/low-stock/README.md) and history | P101 leaves nine usable at A and 24 at B. Recovering P101 adds no second deduction or history line. |
+| Completion to [reporting](sequences/reporting/README.md) | Count each receipt once and limit the result to authorised stores. Reset to the independent P01–P04 examples before reconciling report totals. |
+
+This walkthrough checks consistency between drafts. Team acceptance and implementation tests remain open.
 
 ## Design work by sprint
 
