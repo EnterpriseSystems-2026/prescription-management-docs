@@ -40,6 +40,12 @@ This page expands Counter operations. The two public responsibilities in [KAN-24
 | AC4 · Final unit | R201 and R202 have different references. Both must check the same locked batch. Only the winner commits. A unique completion per request alone would be insufficient. |
 | AC5 · Failed completion write | Roll back the entire transaction. No deduction, movement, receipt or new history survives. |
 
+## KAN-27 review against the data flows
+
+The [KAN-30 walkthrough](../data-flow/README.md) confirms the proposed dependency direction. Counter operations can read permitted customer history. Reporting can obtain the customer ID from completed supply records without reading the clinical profile. Stock enquiry needs no customer identifier. The receipt reader has no operation to change the request or stock.
+
+Retain the separate read and write interfaces. A shared persistence component still needs explicit access checks and field selection for each operation. The diagram alone cannot demonstrate enforcement. Cross-store history access and runtime verification remain open.
+
 ## Evidence and open decisions
 
 The [assignment guide](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) maps the working case in Assignment.docx images 7–8 to R01–R06. The Bizagi lecture material informs the handoffs and business decisions in [KAN-16](../to-be/README.md). This additional UML view is a team proposal to clarify interface ownership. The components remain part of the existing web and API releases in [KAN-26](../pipeline/README.md).

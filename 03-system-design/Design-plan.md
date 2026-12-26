@@ -26,6 +26,8 @@
 
 **KAN-27** · [Component contracts and recovery boundary](components/README.md) · [Editable UML](components/KAN-27-Components.drawio) · [Contracts](components/KAN-27-Components-Contracts.png) · [Persistence](components/KAN-27-Components-Persistence.png)
 
+**KAN-30** · [Data flows and permissions](data-flow/README.md) · [Editable DFD](data-flow/KAN-30-Data-Flow.drawio) · [Counter](data-flow/KAN-30-Data-Flow-Counter.png) · [Reporting and inventory](data-flow/KAN-30-Data-Flow-Reporting.png)
+
 **KAN-31** · [Confirmation sequences and KAN-8 acceptance checks](sequences/confirmation/README.md) · [Editable UML, four pages](sequences/confirmation/KAN-31-Confirmation.drawio)
 
 **KAN-32** · [Stock availability and KAN-6 acceptance checks](sequences/availability/README.md) · [Editable UML, three pages](sequences/availability/KAN-32-Availability.drawio)
