@@ -1,0 +1,42 @@
+# KAN-28 and KAN-29 · Customer verification and history
+
+**Draft for team review** · [Editable draw.io file](KAN-28-KAN-29-Customer.drawio) · [KAN-28](https://enterprisesystems-2026.atlassian.net/browse/KAN-28) under KAN-4 · [KAN-29](https://enterprisesystems-2026.atlassian.net/browse/KAN-29) under KAN-5
+
+One lookup supports two decisions. Staff must match the customer before opening a request. The API must also check permission before returning personal history. The pages follow [UC01](../../use-cases/README.md#uc01), [UC02](../../use-cases/README.md#uc02) and [screens 01–03](../../wireframes/README.md).
+
+## 01 · Match a registered customer · KAN-28
+
+![Counter staff look up active C001, compare name and birth date and open a draft at their assigned store.](KAN-28-KAN-29-Customer-Match.png)
+
+[US01 AC1](../../../02-system-analysis/Business-Requirements-and-User-Stories.md#us01--verify-a-registered-customer) begins with an authorised counter user at A. Find C001 by ID. Ask the customer to supply their name and date of birth before comparing both. If they match, record the check against the new draft, revision and staff assignment. A later edit requires revalidation. The [product check](../verification/README.md) remains separate.
+
+## 02 · Clear an invalid selection · KAN-28
+
+![The previous customer clears immediately. An unknown ID, inactive record or mismatch blocks continuation and direct confirmation.](KAN-28-KAN-29-Customer-Reject.png)
+
+| US01 check | Expected outcome |
+| --- | --- |
+| AC2 · C001 is visible, then staff search for an unknown ID | Clear the identity, history and actions on starting the search. Ignore late C001 responses. Leave no selected customer. |
+| AC3 · Inactive record or different birth date | Stop and clear the selection. An attempted confirmation without an active match fails on the server. No completion, history entry or deduction follows. |
+
+## 03 · Review the selected record · KAN-29
+
+![Access is checked before C001 history is read. Denial clears the screen without returning clinical details.](KAN-28-KAN-29-Customer-History.png)
+
+Use the [US02 examples](../../../02-system-analysis/Business-Requirements-and-User-Stories.md#us02--review-the-customer-record) with the [customer fields](../../erd/Data-dictionary.md#customer). Run each case with fictional records.
+
+| Check | What the reviewer should see |
+| --- | --- |
+| AC1 · Two people share the name Alex Example | Selecting C001 returns only C001’s name, address, birth date, age, two earlier medicines M102 and M103, allergy and condition. Changing IDs replaces every section. |
+| AC2 · Birth date 15 January 2000 | Age in completed years is 26 on 14 January 2027 and 27 on 15 January. Use the store business date. |
+| AC3 · No allergy entries | Show “Unknown” without a review date. With a review date show “None reported at last review” and the date. Evaluate each history section separately and retain known entries. |
+| AC4 · Complete P101 for M101 | On reopening C001, see the two earlier medicines plus one completed line. A retry, multiple batch movements for the same line or a refusal cannot add another line. |
+| Access revoked between selection and review | Recheck current access, return no personal details and clear existing data. A denial gives no evidence that the record is empty. |
+
+## Evidence and open decisions
+
+The [assignment guide](../../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) maps the working case in Assignment.docx images 7–8 to R01 and R02. The Bizagi lecture examples in images 3, 6–10 and 12–13 guide the staff handoffs and decisions in [KAN-16](../../to-be/README.md). These UML pages add the order of permission checks and responses.
+
+Confirm the proposed match fields, history permissions and derived age against the current brief. Ask a teammate to alternate between same-name records, trigger a failed lookup and explain the difference between denial, unknown and reviewed empty. Record feedback and decisions separately on KAN-28 and KAN-29. Peer review remains pending.
+
+Edit the shared file in draw.io and export Match, Reject and History to their corresponding PNG files.
