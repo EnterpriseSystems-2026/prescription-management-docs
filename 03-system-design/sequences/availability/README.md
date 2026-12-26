@@ -1,5 +1,7 @@
 # KAN-32 · Inspect stock by store and batch
 
+This sequence uses Inventory Staff at assigned stores. Counter Staff receive only usable quantities for supply. Managers and administrators may inspect inventory within their respective scopes. [Decision record](../../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Draft for team review** · [Editable draw.io file](KAN-32-Availability.drawio) · [Jira subtask](https://enterprisesystems-2026.atlassian.net/browse/KAN-32) · [Parent story KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6)
 
 An inventory staff member sees fifteen units on the shelf at Store A. Can the counter supply eleven? **No. Five have expired, leaving ten usable units.** The stock view explains the difference without opening a customer record.

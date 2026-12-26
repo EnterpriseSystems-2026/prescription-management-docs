@@ -1,0 +1,52 @@
+# KAN-15 · Three project decisions
+
+The team agreed the following scope for the Drugs 4U classroom prototype. The case in Assignment.docx, images 7–8, describes the service. The technology choice and role boundaries are team decisions. The [course evidence](../01-project-management/COMP70047-Assignment-Guide.md) includes an older brief, so lecturer approval remains outstanding.
+
+## 1 · Technology pending lecturer approval
+
+Use Next.js with TypeScript for the staff web app, ASP.NET Core on .NET 10 for the API, EF Core 10 Code First and MySQL 8.4. Only the API accesses the database. Plan two Azure App Service apps and Azure Database for MySQL Flexible Server. Keep a reproducible local rehearsal with synthetic data.
+
+The project lead must confirm whether the current cohort may depart from PHP/HTML, MySQL 9.2 and Abyss localhost. The local rehearsal alone does not meet a mandatory Abyss requirement. Before committing, check the database provider, runtimes, region, quota and student credit. If permission is refused, revise the architecture, deployment and delivery plans before implementing. See [KAN-25](deployment/README.md).
+
+## 2 · What counts as one prescription
+
+A store request becomes one reportable prescription when the confirmation transaction commits. A reference identifies that completion. Count distinct completed references by completion date and sum only matching line quantities. A line split across two batches still counts once. Drafts, failed checks, refusals and cancellations add neither supply history nor completed totals.
+
+The prototype starts with one positive whole-unit line. All lines must be supplied together. Only Ready can complete. Recheck authority, customer match, current revision, product-specific ID and eligible stock. Save the supply, movements and original balance together. A lost reply is a status enquiry against the same request. A retry returns the original receipt without another deduction. Physical handover remains a separate staff check.
+
+Clinical authority is external. Prescriber records, issued prescription validity, repeat entitlement and partial dispensing are future work. A repeat entitlement would require issued lines and a remaining allowance across collections. A confirmation retry is never a new collection. This keeps the seven stories tied to R01–R06 while leaving the additional model explicit.
+
+## 3 · Staff access across stores
+
+[Edit both pages in draw.io](access/KAN-15-Access.drawio) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
+![Scope and limits of the four authenticated roles](access/KAN-15-Access-Authority.png)
+
+Only staff sign in. There is no Guest role or customer login. Customers participate at the counter. The three project team positions confer no application privileges.
+
+| Action | Counter Staff | Inventory Staff | Manager | System Administrator |
+|---|---|---|---|---|
+| Match an active registered customer and review their history | Assigned store, verified person | Deny | Deny | Deny |
+| Open, edit, safely cancel, check ID, confirm or recover a request | Assigned store and current authority | Deny | Deny | Deny |
+| Read availability and warnings | Active store, usable total | Assigned stores | Assigned stores | All stores |
+| Inspect batches and expiry | No batch detail | Assigned stores | Assigned stores | All stores |
+| Filter completed prescriptions and reconcile totals | Deny | Deny | Explicit store grants | All stores |
+| Manage accounts, resets, roles, stores, catalogue and settings | Deny | Deny | Deny | Organisation |
+| Review administrative audit | Deny | Deny | Deny | Read only |
+| Override checks, delete a completion or alter audit history | Deny | Deny | Deny | Deny |
+
+**Sign-in walkthrough.** Authenticate a staff identity. Reject disabled accounts. Choose an active role and, for store work, an assigned store. The API derives authority from the current identity on every operation. A store selector or URL never grants access. A person holding several roles selects one context at a time. Switching roles or stores, expiry or logout clears customer details and cached results. Recheck access at confirmation and retrieval.
+
+**Customer boundary.** At B, Counter Staff may enter C001 and ask the customer for their name and birth date. Return at most a masked summary before the API matches those values to an active record. Bind the match to that staff assignment, customer and request. Only then show the profile, allergies, conditions, prior medicines and completed lines across stores for C001. Clear the view on mismatch or revocation. A product-specific DOB check still applies separately. This shared view avoids duplicate registrations but exposes more history than a local view. Limit it to the verified encounter and audit access.
+
+**Store boundary.** A supply at B cannot change A. A manager assigned only to A cannot see B rows or totals. A manager assigned to A and B may compare both. Filter scope before counting. An administrator can inspect the same limited reports across stores. Return reference, time, store, customer ID, medicine and units only. No address, medical profile or ID evidence.
+
+**Grant model.** Staff.identity_ref links to the authenticated identity. A dated Assignment grants one of the three operational roles at one store. System Administrator is an organisation-level identity grant, never a null store, a wildcard assignment or an implicit Counter role. Administrative operations require their own policy. Prevent self-elevation. Revoke access without deleting historical assignments. Keep actor, action, target reference, scope, timestamp and outcome in protected audit records. Exclude credentials, ID images and clinical details.
+
+![Proposed administrator workspace for assigning S005 to Store B](access/KAN-15-Access-Administration.png)
+
+**Delivery boundary.** Preconfigure synthetic identities and test all four permission sets. The administration dashboard is a proposed extension outside the seven estimated stories. Keep the assessed warning below ten usable units. Any future configurable threshold needs a versioned policy so recovered receipts retain their meaning. No stock adjustment, role bypass or self-service customer journey is implied.
+
+## Evidence to collect
+
+Walk through the [permission checks](../04-testing/Testing-Strategy.md#role-and-store-checks) with two stores. Record observed outcomes separately from expected results. The [readiness review](Readiness-review.md) retains the outstanding course and operational checks. No approval, provisioned Azure resource, executed software test or sprint start follows from these decisions.

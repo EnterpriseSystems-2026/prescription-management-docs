@@ -1,5 +1,7 @@
 # KAN-24 · UML domain class model
 
+The three store roles belong to Assignment. System Administrator is a separate organisation grant on the staff identity. A grant alone cannot satisfy a supply operation. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Draft for team review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-24) · [Editable two-page draw.io file](KAN-24-Domain.drawio) · [KAN-23 walkthrough](../lifecycle/README.md#kan-23-walkthrough)
 
 **Which class decides whether a supply can proceed?** Request checks the current revision and verification. StockPolicy checks whether eligible batches can cover the full quantity. SupplyConfirmation brings those decisions together so a retry returns the same receipt. A foreign key can identify the request attached to a check. It cannot decide whether that check still applies after the quantity changes.
@@ -62,6 +64,6 @@ The recovery screen can be uncertain while the request is already Completed. Kee
 
 Assignment.docx images 7–8 describe the case and inventory, history and ID rules. Images 12 and 18 request an ERD. The team chose the additional UML view to explain responsibility. The Bizagi lecture examples in images 3 and 12–13 inform the actor handoffs in [KAN-16](../to-be/README.md). The class and service split is a design proposal. See the [source register](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register).
 
-Confirm whether a prescriber-issued record exists, whether repeats or partial supply are required, whether a batch is usable on its expiry date, and who corrects an interrupted handover. The current model assumes a completed store request counts once. A receipt cannot prove physical handover. Record the team's actual feedback and resulting decision on KAN-24 before acceptance.
+Confirm whether a batch is usable on its expiry date, and who corrects an interrupted handover. The current model assumes a completed store request counts once. A receipt cannot prove physical handover. Record the team's actual feedback and resulting decision on KAN-24 before acceptance.
 
 To edit, download the raw draw.io file and open it from your device. Export both pages alongside the source after changes.

@@ -1,5 +1,7 @@
 # KAN-26 · Continuous integration and delivery
 
+Check Next.js, .NET 10 and MySQL 8.4 compatibility and the four-role denial cases before a proposed release. Azure remains subject to approval. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Design draft** · [Jira KAN-26](https://enterprisesystems-2026.atlassian.net/browse/KAN-26) · [Editable draw.io file](KAN-26-Pipeline.drawio) · [KAN-25 deployment targets](../deployment/README.md)
 
 **A merge records which files reached main. A deployment check records which release actually ran and what it did.** This proposal separates those decisions so a class demonstration can proceed locally if Azure is unavailable.

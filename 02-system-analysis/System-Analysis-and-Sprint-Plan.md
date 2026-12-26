@@ -1,5 +1,7 @@
 # COMP70047 | System analysis and sprint plan
 
+The seven stories cover store operations. Use preconfigured staff accounts for four roles. Defer the administrator dashboard and repeat entitlements. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Planning draft** · [Assignment guide and assessment evidence](../01-project-management/COMP70047-Assignment-Guide.md) · Both submissions due **10 February 2027**
 
 ## 1. What should the team build?
@@ -49,7 +51,7 @@ Assume one store per request. Drafting a request reserves no stock. The API dete
 
 Agree who takes Product Owner and Scrum Master accountability at the first meeting. One option is the project lead as Product Owner and a developer as Scrum Master. All three estimate, review and demonstrate work, and each keeps a private contribution log.
 
-**Azure hosting plan.** Deploy the frontend and ASP.NET Core API as separate Azure App Service apps. Only the API connects to the managed database. The frontend and API agree example JSON and errors before building each feature. PHP/HTML versus Next.js remains open. Check the current brief and subscription limits before provisioning.
+**Azure hosting plan.** Deploy the frontend and ASP.NET Core API as separate Azure App Service apps. Only the API connects to the managed database. The frontend and API agree example JSON and errors before building each feature. Next.js with TypeScript is provisional. Check the current brief and subscription limits before provisioning.
 
 **Backend decision approved by Chamara.** Use .NET 10, EF Core 10 and the [MySql.EntityFrameworkCore provider](https://www.nuget.org/packages/MySql.EntityFrameworkCore) with local MySQL 8.4 and [Azure Database for MySQL Flexible Server](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions). Check the version against the current brief before implementation. Plan GitHub Actions for CI/CD.
 

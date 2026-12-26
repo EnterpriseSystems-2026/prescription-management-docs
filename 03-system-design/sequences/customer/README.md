@@ -1,5 +1,7 @@
 # KAN-28 and KAN-29 · Customer verification and history
 
+Match the supplied values on the server. Only a verified Counter encounter permits shared history across stores. Never expose the expected answers before matching. [Decision record](../../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Draft for team review** · [Editable draw.io file](KAN-28-KAN-29-Customer.drawio) · [KAN-28](https://enterprisesystems-2026.atlassian.net/browse/KAN-28) under KAN-4 · [KAN-29](https://enterprisesystems-2026.atlassian.net/browse/KAN-29) under KAN-5
 
 One lookup supports two decisions. Staff must match the customer before opening a request. The API must also check permission before returning personal history. The pages follow [UC01](../../use-cases/README.md#uc01), [UC02](../../use-cases/README.md#uc02) and [screens 01–03](../../wireframes/README.md).
@@ -27,7 +29,7 @@ Use the [US02 examples](../../../02-system-analysis/Business-Requirements-and-Us
 
 | Check | What the reviewer should see |
 | --- | --- |
-| AC1 · Two people share the name Alex Example | Selecting C001 returns only C001’s name, address, birth date, age, two earlier medicines M102 and M103, allergy and condition. Changing IDs replaces every section. |
+| AC1 · Two people share the name Alex Example | Selecting and verifying C001 returns only C001’s name, address, birth date, age, two earlier medicines M102 and M103, allergy and condition. Changing IDs replaces every section. |
 | AC2 · Birth date 15 January 2000 | Age in completed years is 26 on 14 January 2027 and 27 on 15 January. Use the store business date. |
 | AC3 · No allergy entries | Show “Unknown” without a review date. With a review date show “None reported at last review” and the date. Evaluate each history section separately and retain known entries. |
 | AC4 · Complete P101 for M101 | On reopening C001, see the two earlier medicines plus one completed line. A retry, multiple batch movements for the same line or a refusal cannot add another line. |
@@ -41,6 +43,6 @@ The three pages keep the KAN-4 match separate from the KAN-5 permission check. T
 
 The [assignment guide](../../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) maps the working case in Assignment.docx images 7–8 to R01 and R02. The Bizagi lecture examples in images 3, 6–10 and 12–13 guide the staff handoffs and decisions in [KAN-16](../../to-be/README.md). These UML pages add the order of permission checks and responses.
 
-Confirm the proposed match fields, history permissions and derived age against the current brief. Ask a teammate to alternate between same-name records, trigger a failed lookup and explain the difference between denial, unknown and reviewed empty. Record feedback and decisions separately on KAN-28 and KAN-29. Peer review remains pending.
+Check the match, shared history boundary and derived age with fictional records. Ask a teammate to alternate between same-name records, trigger a failed lookup and explain the difference between denial, unknown and reviewed empty. Record feedback and decisions separately on KAN-28 and KAN-29. Peer review remains pending.
 
 Edit the shared file in draw.io and export Match, Reject and History to their corresponding PNG files.

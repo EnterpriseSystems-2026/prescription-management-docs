@@ -1,5 +1,7 @@
 # KAN-20 · Staff use cases
 
+UC01–UC07 describe store goals. System Administrator may review limited reports across stores and administer accounts separately. This role has no inherited Counter rights. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Draft for team review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-20) · [Editable draw.io file](KAN-20-Use-Cases.drawio) · [Full-size diagram](KAN-20-Use-Cases.png)
 
 ![Counter staff verify customers, review history, check ID and confirm supplies. Inventory staff inspect stock. Managers investigate prescriptions. Low stock can trigger a warning during inspection or confirmation.](KAN-20-Use-Cases.png)
@@ -29,7 +31,7 @@ Each story has one primary use case. Follow the acceptance links for the origina
 **Verify a registered customer · Counter staff**
 
 - **Before** — Staff have an authorised store and a customer ID. A request has not yet been opened.
-- **Main path** — Find the ID, check active registration and compare the returned name and birth date with details supplied by the customer. Confirm the match and open a request at the assigned store.
+- **Main path** — Find the ID, check active registration and have the API compare the supplied name and birth date before revealing full details. Confirm the match and open a request at the assigned store.
 - **Alternatives** — An unknown ID clears the previous selection. Inactivity or a mismatch stops the attempt. The API rejects direct confirmation under an invalid identity.
 - **Outcome** — A successful match identifies one customer and store. A failed match leaves no supply, new history entry or stock change.
 
@@ -37,8 +39,8 @@ Each story has one primary use case. Follow the acceptance links for the origina
 
 **Review customer history · Authorised counter staff**
 
-- **Before** — Staff have selected a record by customer ID and have permission to view the details.
-- **Main path** — Review the selected person's name, address, birth date, derived age, medication history, allergies and conditions. Combine prior records and completed local items once each.
+- **Before** — Counter Staff have matched the active customer and have permission to view the details.
+- **Main path** — Review the selected person's name, address, birth date, derived age, medication history, allergies and conditions. Combine prior records and completed items across stores once each.
 - **Alternatives** — Distinguish same-name customers by ID. With no entries, use the review date to distinguish “Unknown” from “None reported”. Clear previous data on a failed or denied lookup.
 - **Outcome** — Only the selected record is visible. Viewing it adds no history. One subsequent completed line appears once and a refusal adds nothing.
 
@@ -108,7 +110,7 @@ For a separate five-unit request, reset the [inventory fixture](../erd/README.md
 
 ## KAN-20 walkthrough
 
-The three staff roles cover seven primary story mappings. UC06 extends stock inspection and confirmation when the usable balance is below ten. UC04 can end in refusal before UC05 starts. A warning alone cannot cause refusal.
+The three store roles cover seven primary story mappings. UC06 extends stock inspection and confirmation when the usable balance is below ten. UC04 can end in refusal before UC05 starts. A warning alone cannot cause refusal.
 
 | Question | Review decision |
 | --- | --- |
@@ -122,6 +124,6 @@ Retain the existing actor and use case diagram. The [KAN-23 state machines](../l
 
 The working case in Assignment.docx images 7–8 supplies the pharmacy goals. Images 12 and 18 specify BPMN, an ERD and HCI mock-ups. The team selected this additional UML view to check role boundaries. The Bizagi examples in images 3 and 12–13 inform the participant and exception analysis in KAN-16. See the [source register](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register), [architecture boundaries](../architecture/README.md) and [consistency review](../Consistency-review.md#story-coverage).
 
-The draft assumes one completed store request counts as one prescription. Existing prescriber-issued records, repeat or partial supply, cross-store access and handover corrections require confirmation. Ask a teammate to trace a failed ID check, a lost response and a manager denied Store B. Record the actual feedback and resulting decision on KAN-20 before acceptance. No peer approval or implementation results are claimed.
+One completed request counts once. Issued records, repeats and partial dispensing are deferred. Interrupted physical handover still requires a correction procedure.
 
 To edit, download the raw draw.io file, open it from your device and export the revised PNG alongside the source.

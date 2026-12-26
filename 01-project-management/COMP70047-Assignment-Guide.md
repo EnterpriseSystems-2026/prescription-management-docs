@@ -1,5 +1,7 @@
 # COMP70047 Enterprise Systems | Assignment guide
 
+The older platform rules remain course evidence. The team has provisionally chosen Next.js, .NET 10, MySQL 8.4 and Azure. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Working version 0.3 · COMP70047 · November 2026 semester · Three-person project**
 
 The team needs to demonstrate a working enterprise application, explain how Scrum shaped the delivery and leave enough evidence for another team to continue the work. Each student also needs to show what they contributed and learned. Keep evidence from the first meeting. Half the module mark comes from the individual assessment.
@@ -79,7 +81,7 @@ Use the following as a sketch for Bizagi. Produce a BPMN model separately if the
 |---|---|---|
 | Backend | Chamara selected C# and ASP.NET Core Web API on .NET 10. | Confirm a separate .NET service is allowed by the current assessment. |
 | Database | Chamara selected MySQL 8.4 locally and on Azure Database for MySQL Flexible Server, with EF Core 10 Code First and MySql.EntityFrameworkCore. | The older assignment specifies MySQL 9.2. Confirm 8.4 is acceptable before committing migrations. |
-| Frontend | Team decision pending between PHP/HTML and Next.js. | The older assignment specifies PHP/HTML. Confirm whether alternatives are permitted before choosing Next.js. |
+| Frontend | Next.js with TypeScript, provisional. | The older assignment specifies PHP/HTML. Confirm whether alternatives are permitted before implementation. |
 | Hosting | Team plan for Azure App Service with separate frontend and API apps and a managed database. | Verify subscription access, costs and whether the older Abyss localhost requirement still applies. Keep local setup reproducible. |
 | Repository | [EnterpriseSystems-2026/prescription-management-api](https://github.com/EnterpriseSystems-2026/prescription-management-api) | Keep the initial backend in one repository. Additional repositories are a team decision. |
 
@@ -89,7 +91,7 @@ The module descriptor mentions Visual Studio and SQL Server as development resou
 
 **Question to send to the lecturer**
 
-> Could you confirm whether our cohort is using the Drugs 4U case and whether MySQL 9.2, PHP/HTML and Abyss on localhost are compulsory? May we use Azure App Service for an ASP.NET Core API and PHP or Next.js frontend, with Azure Database for MySQL 8.4 and a reproducible local setup?
+> Could you confirm whether our cohort is using the Drugs 4U case and whether MySQL 9.2, PHP/HTML and Abyss on localhost are compulsory? May we use Azure App Service for an ASP.NET Core API and Next.js frontend, with Azure Database for MySQL 8.4 and a reproducible local setup?
 
 ## 5. Backend design for discussion
 
@@ -114,8 +116,8 @@ Use the [logical data dictionary](../03-system-design/erd/Data-dictionary.md) fo
 
 | Operation | Purpose | Requirement |
 |---|---|---|
-| GET /customers/{id} | Retrieve the permitted customer details and registration status. | R01–R02 |
-| GET /customers/{id}/medication-history | Show previous medication records. | R02 |
+| GET /customers/{id} | Return at most a masked summary before matching. Release details only to a verified Counter encounter. | R01–R02 |
+| GET /customers/{id}/medication-history | Check current Counter access and match before returning shared history. | R02 |
 | GET /stores/{id}/inventory | List stock, expiry information and low-stock flags for the selected store. | R03, R06 |
 | POST /prescriptions | Open a matched draft at the assigned store. Return the request ID and revision. | R01 |
 | PATCH /prescriptions/{id} | Validate the selected line. An amendment invalidates earlier checks and increments the revision. | R01, R03, R05 |

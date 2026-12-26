@@ -1,5 +1,7 @@
 # KAN-27 · UML component diagram
 
+The three contracts show the story paths. Keep administrator operations behind a separate organisation policy. Only limited reporting and inventory reads can be reused with that grant. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Draft for team review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-27) · [Editable two-page draw.io file](KAN-27-Components.drawio) · [KAN-8 confirmation](../sequences/confirmation/README.md)
 
 **After a lost reply, which interface can retrieve a receipt without allowing another stock deduction?** [KAN-19](../architecture/README.md) assigns all database access to the API. It leaves the internal permissions of the recovery operation open. The proposed answer is a receipt reader that exposes only request status and the existing receipt. Only the confirmation operation can ask the persistence component to commit a supply.

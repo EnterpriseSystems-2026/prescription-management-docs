@@ -1,5 +1,7 @@
 # KAN-25 · Azure deployment and local fallback
 
+The provisional web runtime is Next.js with TypeScript. Include four synthetic staff identities in both hosted and local rehearsals. No customer or Guest login. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Proposed for team review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-25) · [Editable two-page draw.io file](KAN-25-Deployment.drawio) · [KAN-8 confirmation](../sequences/confirmation/README.md)
 
 **Decision.** Develop and rehearse locally. Use one small Azure demonstration environment if the course permits it and the student subscription passes the checks below. No resources have been provisioned or tested. The design uses fictional records only.
@@ -55,6 +57,6 @@ The design covers both intended environments and assigns configuration ownership
 
 The [assignment guide](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) maps the working case to R01–R06. The Bizagi materials inform the [KAN-16 process](../to-be/README.md). The project management lectures inform ownership, risk and fallback planning. Azure hosting is a team proposal. See the [pre-design review](../../02-system-analysis/Pre-Design-Review.md).
 
-Confirm whether the older PHP/HTML, MySQL 9.2 and Abyss localhost requirements apply. The proposed .NET 10, EF Core 10, MySQL 8.4 and server-side frontend choices remain subject to the current brief. If a different stack is compulsory, revise both pages before implementation. Ask the frontend and backend leads to review runtime compatibility and ownership. Record their actual feedback and the decision on KAN-25. Team acceptance remains pending.
+Confirm whether the older PHP/HTML, MySQL 9.2 and Abyss localhost requirements apply. The proposed .NET 10, EF Core 10, MySQL 8.4 and Next.js choices remain subject to the current brief. If a different stack is compulsory, revise both pages before implementation. Ask the frontend and backend leads to review runtime compatibility and ownership. Record their actual feedback and the decision on KAN-25. Team acceptance remains pending.
 
 Open the draw.io file from your device. Export Azure and Local pages to the matching PNG files after changes.

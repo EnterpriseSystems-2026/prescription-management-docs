@@ -1,5 +1,7 @@
 # KAN-22 · Staff wireframes and navigation
 
+Screens 00–09 cover store work. Staff sign in before 00. Screen 01 collects match details and 02 shows a verified profile only. See the separate [administrator wireframe](../access/KAN-15-Access-Administration.png). [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 [Editable draw.io document](KAN-22-HCI.drawio) · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-22) · [KAN-21 review](../erd/README.md#kan-21-review)
 
 **Draft for a desktop staff workstation.** Download the raw file, open it in draw.io and start at **00 Navigation**. Follow the linked shapes or use the numbered tabs. Screen actions illustrate example destinations. The right column describes alternative states for reviewers. It sits outside the proposed staff interface. The forms contain fictional examples and do not process data.
@@ -12,8 +14,8 @@
 
 | Page | Story | Review focus |
 | --- | --- | --- |
-| [01 · Lookup](KAN-22-HCI-Lookup.png) | KAN-4 | Find C001 at Store A. Clear any previous record on an unsuccessful search. |
-| [02 · Customer](KAN-22-HCI-Customer.png) | KAN-4, KAN-5 | Check name and birth date. Review earlier medicines, allergies and conditions. Stop if details differ. |
+| [01 · Lookup](KAN-22-HCI-Lookup.png) | KAN-4 | Enter C001, the supplied name and date of birth at Store A. Clear any previous record on an unsuccessful search. |
+| [02 · Customer](KAN-22-HCI-Customer.png) | KAN-4, KAN-5 | After a successful match, review earlier medicines, allergies and conditions. Stop if details differ. |
 | [03 · Request](KAN-22-HCI-Request.png) | KAN-6, KAN-7 | Enter quantity and check usable stock. M101 prompts for DOB evidence. M102 skips this check. Record the decision without copying ID evidence. |
 | [04 · Confirmation](KAN-22-HCI-Confirmation.png) | KAN-7, KAN-8 | Recheck the summary. Editing invalidates approval. Changing the customer or store starts a new request. Cancel only before commitment. |
 | [05 · Receipt](KAN-22-HCI-Receipt.png) | KAN-8, KAN-9 | R101 returns receipt P101. One unit reduces usable stock from ten to nine. Show the warning immediately. |

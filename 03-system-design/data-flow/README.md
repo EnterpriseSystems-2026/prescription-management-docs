@@ -1,5 +1,7 @@
 # KAN-30 · Customer, supply and reporting data flows
 
+The two pages show operational flows. Administrator changes carry staff ID, scope and effective dates to the identity and assignment records. Audit the result without copying clinical data. Only verified Counter Staff receive a profile. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Draft for team review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-30) · [Editable draw.io file](KAN-30-Data-Flow.drawio) · [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) · [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10)
 
 **How can a manager reconcile C001’s supply without reading C001’s clinical record?** The manager report takes the customer ID from the supply record. It has no input from the customer history store. Inventory staff need neither record.

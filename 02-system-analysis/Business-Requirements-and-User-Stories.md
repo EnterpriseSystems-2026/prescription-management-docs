@@ -1,5 +1,7 @@
 # Prescription Management System | Business requirements and user stories
 
+One completed store request counts once. Four authenticated staff roles use the application. No Guest or customer login. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **COMP70047 Enterprise Systems · Analysis draft 1 · For team and lecturer review**
 
 Pharma V is designing an in-store system for Drugs 4U, a pharmacy business in Staffordshire. The most useful first demonstration is a transaction that staff can explain afterwards. Who was verified? Which check was required? Which store supplied the item? Can a manager reconcile the prescription with the stock change?
@@ -22,7 +24,7 @@ Pharma V is designing an in-store system for Drugs 4U, a pharmacy business in St
 
 **Evidence boundary.** The schedule and descriptor establish assessment expectations. The pharmacy case is the working basis pending the current brief. R01–R06 paraphrase that case. The roles, detailed rules, examples, priorities and acceptance thresholds below are proposals for validation. No interviews, observed business failures, measured improvements or passing tests are claimed.
 
-The team selected ASP.NET Core on .NET 10, EF Core 10 Code First, MySQL 8.4 and Azure hosting. The earlier materials specify MySQL 9.2, PHP/HTML and Abyss localhost. Confirm the permitted environment before implementation. The frontend choice remains open. See the [assignment guide](../01-project-management/COMP70047-Assignment-Guide.md) for the decision record.
+The team selected ASP.NET Core on .NET 10, EF Core 10 Code First, MySQL 8.4 and Azure hosting. The earlier materials specify MySQL 9.2, PHP/HTML and Abyss localhost. Confirm the permitted environment before implementation. Next.js with TypeScript is the provisional frontend. See the [assignment guide](../01-project-management/COMP70047-Assignment-Guide.md) for the decision record.
 
 ## 2. Business problem and scope
 
@@ -40,10 +42,11 @@ The case confirms paper processes across stores. It does not describe the paper 
 | Participant | Goal and permitted actions | Boundary to check |
 | --- | --- | --- |
 | Registered customer | Requests medicine and supplies identifying information to staff. | External participant. No self-service account assumed. |
-| Counter staff | Find and verify a customer, review relevant information, select items, record the ID outcome and confirm at their assigned store. | No override of failed checks or direct stock edits. Confirm who may view health details. |
+| Counter staff | Find and verify a customer, review relevant information, select items, record the ID outcome and confirm at their assigned store. | No override of failed checks or direct stock edits. Release details only after a successful match. |
 | Inventory staff | View batches, quantities, expiry dates and warnings for authorised stores. | No customer health details. Receiving stock is an extension. |
 | Manager | Review completed prescriptions and reconcile quantities for authorised stores. | Reports omit allergies, conditions and ID evidence. Cross-store access requires an explicit grant. |
 | Drugs 4U representative | Validates the process and what counts as a successful demonstration. | Confirm who represents the client during coursework. |
+| System Administrator | Manage accounts, grants, stores, catalogue and settings. Read limited reports, inventory and audit across stores. | No clinical access, supply, override or audit deletion. |
 | Pharma V project team | Elicits requirements, produces the working increment and records feedback. | Project responsibilities do not automatically grant application permissions. |
 
 **Minimum demonstration.** Use fictional registered customers, two stores, two products, multiple batches, prior medication records and staff with different permissions. Start with one medicine per request. Include a positive whole-unit quantity, verification, a visible warning and reporting. Validate whether seeded customer and inventory records satisfy the maintenance requirement.
@@ -98,7 +101,7 @@ A shortage leaves the request uncompleted. Staff may cancel or revise it. A time
 
 ### Rules the team must agree
 
-- **BR1 · Customer verification.** Registration and a successful match are separate conditions. For the walkthrough use customer ID plus staff confirmation of name and date of birth. A product ID prompt is an additional check.
+- **BR1 · Customer verification.** Registration and a successful match are separate conditions. The API matches the ID, supplied name and date of birth before any full profile or shared history read. A product ID prompt is an additional check.
 - **BR2 · Check validity.** Bind the check to the request, customer, store and item details. Clear prior approval if any of those details or the quantity changes. Recheck the current product rule at confirmation.
 - **BR3 · Available units.** Sum eligible batch quantities for one store and medicine. For the example, exclude batches with an expiry date earlier than the store business date. Confirm treatment of the expiry day. Choose the earliest eligible expiry first, then batch ID for ties.
 - **BR4 · One effect per request.** No deduction during lookup or verification. On confirmation, either all required units and the completion are recorded together or neither changes. A different request competing for the last unit must independently pass availability checks.
@@ -125,7 +128,7 @@ As a counter staff member, I want to find and verify a registered customer so th
 
 As authorised counter staff, I want to review the selected customer's details and history so that I can distinguish the record from others with similar names.
 
-- **AC1.** Given two people share a name, when I select C001, then I see only C001's name, address, date of birth, age, two previous medications, allergy and condition.
+- **AC1.** Given two people share a name, when I select and verify C001, then I see only C001's name, address, date of birth, age, two previous medications, allergy and condition.
 - **AC2.** Given a fictional birth date of 15 January 2000, then age is 26 on 14 January 2027 and 27 the following day. Derive age from date of birth unless the brief requires storage.
 - **AC3.** Given allergy information has never been recorded, then the screen shows “Unknown”. A reviewed record with no reported allergies displays a distinct message.
 - **AC4.** After US05 completes, the new medicine appears once in history. A refused attempt adds nothing.
@@ -208,7 +211,7 @@ If the current brief requires editable records, promote US08 or US09 and re-esti
 | Verification event | Event ID, request, check type, staff, outcome and time. | Preserve earlier outcomes. Only checks valid for the current request details can enable confirmation. |
 | Completion and stock movement | A request has zero or one completion. Each deduction links a request item to a specific batch and quantity. | The sum of deductions equals the completed quantity. Every affected batch belongs to the selected store. |
 
-**Open modelling decision.** The draft treats a completed request as the reportable prescription. If the client supplies an existing prescriber-issued record, model that separately and link each fulfilment to it. Revisit permitted quantities, repeats, report dates and the meaning of “completed” before finalising the ERD.
+**Agreed model.** Count one completed request once, regardless of batch splits. Use completion date. Prescriber management, repeats and partial dispensing are deferred.
 
 ### Inventory walkthrough
 
@@ -289,8 +292,8 @@ Use the [existing sprint plan](System-Analysis-and-Sprint-Plan.md) for the propo
 | Priority | Question and proposed owner | What changes if the assumption is wrong |
 | --- | --- | --- |
 | Before committing scope | Project lead to confirm the current case, rubric, required models, technology restrictions and submission rules with the lecturer. | Reconcile R01–R06, backlog, hosting and deliverables against the current brief. |
-| Before ERD approval | Chamara to establish whether a prescription already exists, whether repeat or partial fulfilment is allowed and when a purchase is final. | Separate prescription and fulfilment records, revise US05 and US07 and agree stock reversal rules. |
-| Before customer wireframes | Frontend lead to confirm who enters requests, what constitutes a customer match, who sees history and what happens when ID is unavailable. | Revise permissions, labels, verification events and US01, US02 and US04. |
+| Before ERD approval | Backend lead checks one completion per request and distinct counts. | Keep issued records, repeats and partial supply outside the prototype. |
+| Before personal data screens | Frontend lead checks the server match precedes display and permissions are current. | Clear the profile on failure, revocation or a store switch. |
 | Before inventory design | Chamara to confirm threshold scope, expiry-day treatment, batch selection and whether the warning must be a pop-up. | Revise BR3 and BR5, inventory totals and US03, US05 and US06. |
 | Before sprint commitments | Project lead to ask whether registration, record editing, receipts, multiple items or additional fraud controls are essential. | Promote relevant US08–US11 items and revise estimates alongside the team. |
 | Before report acceptance | Project lead and manager representative to confirm date basis, statuses, store visibility and the meaning of stock item. | Revise BR6 and the expected report sets if reporting uses issue dates, individual batches or all attempts. |
