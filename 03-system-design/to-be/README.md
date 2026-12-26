@@ -19,6 +19,8 @@ The paper example has two entries that can disagree. The proposed system saves a
 
 **Open decision** — If the customer leaves after the system saves the transaction but before handover, who authorises a correction? The team needs to agree how to reconcile the reference, physical count and audit record. Pre-confirmation cancellation cannot resolve this case.
 
+**Reading the gateways.** Validation holds invalid input for correction or cancellation before the ID gateway. A pending prompt has no outgoing decision until staff answer. The confirmed-failure exit requires a known failed save. A timeout leaves the screen in [recovery](../lifecycle/README.md) until the outcome is established. An end event closes this counter interaction and does not by itself change the stored request state.
+
 ## 2 · Manager enquiry
 
 ![Manager starts an independent report. Access denial, invalid filters, no rows and reviewed results have separate endpoints.](KAN-16-TO-BE-Reporting.png)

@@ -20,6 +20,37 @@ Use fast unit tests for calculations and decisions. Use the API with a disposabl
 
 Seed a registered C001 and flagged M101 with 10 usable units in A and 24 in B. In store A, request one unit, pass the staff ID check and confirm. Expect a receipt and a warning at 9. Reload and confirm B still has 24. Once reporting is available, find exactly one completed record for that request. Run the refusal case separately with fresh data.
 
+## Evidence record
+
+**Status · Planned and unrun.** Use the [24 acceptance checks](../03-system-design/Consistency-review.md#story-coverage) as the functional index. Mark each criterion separately. A draft diagram or simulated response cannot establish that the implementation passed.
+
+| Quality target | Repeatable procedure | Pass condition |
+| --- | --- | --- |
+| N01 · Access | Attempt anonymous access, inventory access to C001, manager B access with an A-only grant and recovery after revocation. Inspect responses, screen, logs and traces. | No unauthorised details or aggregate counts. Clear previous data. Distinguish denial from empty results. |
+| N02 · Integrity | Use separate disposable fixtures for request replay, the last unit, failed writes and the later-sale check below. | Reconcile completed lines, receipts, snapshots and batch movements after every attempt. No negative stock. |
+| N03 · Usability | Ask a teammate to complete the main journey by keyboard, then explain refusal, unknown save and low stock with colour removed. Record prompts, errors and focus order. | Reach every action, see focus and labels, and recover the original request without accidental resubmission or handover. |
+| N04 · Responsiveness | Seed 1,000 fictional customers. Record environment and revisions. Exclude one named warm-up. Time 20 predetermined valid lookups from submit to visible correct record. Retain each duration and failure. | At least 19 correct displays within two seconds. Timeouts and wrong records count as misses. Report cold start separately. This small sample cannot establish production capacity. |
+| N05 · Traceability | Follow P101 to R101, the current check, assignment, store, item and movements, then to one report row using the same dataset. | Reconcile units and actor without storing ID images or exposing clinical fields in the report. |
+| N06 · Reproduction | A second member uses clean checkouts, documented versions, independent settings and the same seed revision. Run inventory and report examples separately. | Reproduce A at 15 physical and ten usable, B at 24 and the independent 15 January report at two receipts and three units. Record any undocumented setup intervention. |
+
+### Transaction experiments
+
+1. **Lost response.** Commit R101 for one unit at A, suppress the reply and recover P101. Repeat the same confirmation. Count one completion, one movement and one new history line. No second deduction.
+2. **Later sale.** Supply one more unit under a distinct request. Recover P101 again. Expect ten before and nine after on the original receipt, eight usable on a fresh lookup and 24 at B. Revoke the actor’s store assignment and verify that another recovery reveals no receipt.
+3. **Contested unit.** Reset A to one usable unit. Let two eligible requests read one before either confirms. Submit both and repeat with the start order reversed after reset. Allow either winner. Require one receipt, one movement, zero remaining and one shortage. Replay the winner and confirm the counts stay unchanged.
+4. **Atomic failure.** Reset to ten. Force failure after a staged deduction and before completion in the isolated test environment. Read back through a separate connection. Require ten usable, no new movement, no completion, no saved line balance and no added history. An unresolved timeout alone cannot prove rollback.
+5. **Changed policy.** Start Ready with unflagged M102. Change the fictional product rule to require evidence before submitting. Reject the old approval. Check the [new-attempt rule](../03-system-design/lifecycle/README.md) and reset the product after this test.
+
+### Run template
+
+Copy one row for each check. Keep evidence restricted and use fictional data.
+
+| Story, AC or target | Release, environment and seed | Preconditions and expected result | Observed result and evidence | Reviewer, date and action |
+| --- | --- | --- | --- | --- |
+| US05 AC3 · Later sale | To record | P101 shows nine, fresh lookup eight | Unrun | Pending |
+
+Record failed or blocked checks, the decision, corrective PR and retest result. For performance, keep all raw timings. For a team walkthrough, keep the exact task, assistance needed, feedback and resulting design revision.
+
 ## Running the suite once implemented
 
 - Chamara maintains API tests and deterministic seed data. Propose that the frontend developer maintains browser tests and the project lead reviews results against Jira acceptance criteria.

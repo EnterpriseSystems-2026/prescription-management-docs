@@ -57,7 +57,7 @@ Agree who takes Product Owner and Scrum Master accountability at the first meeti
 2. Apply it to a clean local database and test with fictional records. Commit the migration and model snapshot alongside the API.
 3. For Azure, configure API connectivity and credentials outside Git. Generate and review a [migration SQL script](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying) for the target schema version, apply it once during deployment and verify customer lookup and stock confirmation.
 
-For confirmation, load the pending request, check the staff decision and update eligible stock inside one database transaction. Guard against duplicate completion and negative balances. Link each deduction to its batch and request so the report can be checked independently. Roll back all changes if any write fails. Decide how to handle expiry dates, batch order and store totals before writing the inventory tests.
+For confirmation, recheck access and lock the request. An authorised repeat of a completed request returns its existing receipt. Only Ready at the expected revision can create a new completion. Pending ID cannot proceed. Recheck registration, verification and locked stock. Save the receipt, line balance snapshot, batch deductions and movements in one transaction. Roll back all effects on a confirmed write failure. For an uncertain reply, recover the original request before any retry. See the [readiness review](../03-system-design/Readiness-review.md).
 
 ## 4. Jira backlog
 

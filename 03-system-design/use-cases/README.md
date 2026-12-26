@@ -116,7 +116,7 @@ The three staff roles cover seven primary story mappings. UC06 extends stock ins
 | Does an absent reply imply a failed save? | No. Hold confirmation and check the same request. A repeated authorised call for a committed request retrieves the existing receipt. |
 | Does a receipt establish handover? | No. Preserve it and escalate an interrupted handover. A reversal requires a separate decision. |
 
-Retain the existing actor and use case diagram. The [KAN-23 state machines](../lifecycle/README.md) show how the same goal can end in different states. The detailed sequence comparison and teammate walkthrough remain pending.
+Retain the existing actor and use case diagram. The [KAN-23 state machines](../lifecycle/README.md) show how the same goal can end in different states. The [sequence comparison](../Readiness-review.md#story-trace) covers all seven cases. A teammate walkthrough remains pending.
 
 ## Evidence and review
 

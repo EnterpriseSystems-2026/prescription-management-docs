@@ -1,6 +1,6 @@
 # System analysis and design plan
 
-[Consistency review of the first six designs](Consistency-review.md) · [Story and acceptance coverage](Consistency-review.md#story-coverage)
+[Full design and development readiness review](Readiness-review.md) · [Original six-design review](Consistency-review.md) · [Story and acceptance coverage](Consistency-review.md#story-coverage)
 
 **KAN-17** · [Review the system context diagram](system-context/README.md) · [Edit the draw.io source](system-context/KAN-17-System-Context.drawio)
 
@@ -40,7 +40,7 @@
 
 **KAN-28 and KAN-29 · Customer verification and history** · [Walkthrough and acceptance checks](sequences/customer/README.md) · [Editable UML, three pages](sequences/customer/KAN-28-KAN-29-Customer.drawio)
 
-**Design backlog.** [KAN-15 · System Analysis and Design](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) coordinates work shared across the four product epics. The [KAN-17 walkthrough](system-context/README.md#kan-17-walkthrough), [KAN-18 walkthrough](as-is/README.md#kan-18-walkthrough), [KAN-16 walkthrough](to-be/README.md#kan-16-walkthrough), [KAN-19 review](architecture/README.md#kan-19-review), [KAN-21 review](erd/README.md#kan-21-review) and KAN-22 draft await team review. Review the current coursework brief before committing to the full list.
+**Design backlog.** [KAN-15 · System Analysis and Design](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) coordinates the shared models. Drafts now cover all 13 shared tasks and seven story-specific sequences. Review the drafts against the current brief before accepting them. The estimates below preserve the original forecast. Re-estimate remaining review and implementation work at planning.
 
 ### Sequence review across the seven stories
 
