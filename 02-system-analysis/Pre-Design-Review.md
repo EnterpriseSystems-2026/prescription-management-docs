@@ -1,5 +1,7 @@
 # COMP70047 | Readiness review before design
 
+Historical checklist. The team resolved the prescription and access questions in KAN-15. Reopen them only if the current brief changes the scope. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **25 December 2026 · Three-person team · Recommendations for discussion**
 
 **Decision.** Enough analysis exists for a first design workshop. The team can sketch and compare alternatives using fictional records. The most expensive assumption to get wrong is whether an existing prescription authorises one or more supplies. Resolve that before finalising the database model. Treat the lecturer’s technology rules, team capacity and Azure access as open until verified.

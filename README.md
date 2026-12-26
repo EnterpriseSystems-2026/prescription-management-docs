@@ -1,5 +1,7 @@
 # Prescription Management System
 
+Start with the team decisions and the four-role access model. The stack awaits lecturer confirmation. [Decision record](03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **COMP70047 · Enterprise Systems · MSc group project**
 
 Drugs 4U wants to replace paper prescription records across its stores. This repository brings together the project plan, requirements, process models and proposed tests. The **dev** branch holds review drafts. The team has not started implementation or a sprint.

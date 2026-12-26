@@ -1,5 +1,7 @@
 # KAN-18 · Paper prescription requests
 
+This paper baseline predates digital roles. The four-role model applies only to the proposed system. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 [Editable draw.io file](KAN-18-AS-IS.drawio) · [Full-size PNG](KAN-18-AS-IS.png) · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-18) · [Context review](../system-context/README.md#kan-17-walkthrough)
 
 ![Staff check a customer record, ID and usable stock. Each failed check ends without supply.](KAN-18-AS-IS.png)

@@ -1,10 +1,12 @@
 # KAN-21 · Logical entity relationship model
 
+One shared customer record can contribute completed lines from several stores. Stock and request records retain store ownership. Administrator authority comes from staff identity, outside the three store role codes. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Draft for team review** · [Jira](https://enterprisesystems-2026.atlassian.net/browse/KAN-21) · [Editable two-page ERD](KAN-21-ERD.drawio) · [Field definitions and keys](Data-dictionary.md)
 
-**What counts as one prescription?** For the prototype, a customer makes a request at a store. A completed request counts once, even when several batches supply it. A refusal has a request reference but no receipt. This interpretation follows the [working case and report examples](../../02-system-analysis/Business-Requirements-and-User-Stories.md#6-information-and-reporting) and awaits confirmation.
+**What counts as one prescription?** For the prototype, a customer makes a request at a store. A completed request counts once, even when several batches supply it. A refusal has a request reference but no receipt. This interpretation follows the [working case and report examples](../../02-system-analysis/Business-Requirements-and-User-Stories.md#6-information-and-reporting) and is the agreed prototype boundary.
 
-If the store receives an existing prescription, add a separate issued prescription and its authorised lines. Link supplies to those lines, check remaining quantities and repeats, and agree whether reports count issues or fulfilments. The current model cannot enforce an external prescriber's limits.
+For a future extension with issued prescriptions, add a separate issued prescription and its authorised lines. Link supplies to those lines, check remaining quantities and repeats, and agree whether reports count issues or fulfilments. The current model cannot enforce an external prescriber's limits.
 
 ## 01 · People and access
 
@@ -74,6 +76,6 @@ The two diagram pages agree with the dictionary across 14 entities, 65 fields an
 
 Separate history rows avoid lists in a customer field. The movement quantity depends on the complete item and batch key. Product rules belong to Medicine, while store balances belong to batches. Derive age, usable totals and warning status. Keep the physical balance alongside supply movements because the prototype starts with seeded quantities and has no complete receipt ledger. Reconcile both at confirmation.
 
-Assignment.docx images 7–8 supply the working case. Images 12 and 18 request an ERD. The [source register](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies the older material. The Bizagi lecture's participants and decision paths inform [KAN-16](../to-be/README.md), while the entity split and constraints are proposed design decisions. Confirm prescription origin, repeats, partial supply, expiry-day policy and interrupted handover before approval.
+Assignment.docx images 7–8 supply the working case. Images 12 and 18 request an ERD. The [source register](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies the older material. The Bizagi lecture's participants and decision paths inform [KAN-16](../to-be/README.md), while the entity split and constraints are proposed design decisions. Issued records, repeats and partial supply are deferred. Confirm expiry-day policy and interrupted handover before approval.
 
 Download the raw draw.io file and open it from your device. Keep both page exports and the dictionary aligned after edits. These walkthroughs describe expected results, with peer review and implementation tests still pending.

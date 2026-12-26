@@ -1,5 +1,7 @@
 # Scrum workflow and release plan
 
+Keep the seven-story forecast. Include four-role access checks in refinement. The administration dashboard, repeats and partial dispensing have no sprint allocation. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **COMP70047 · Prescription Management System · Three-person team**
 
 Use the [Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) for prioritisation and the [board](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2) for work in an active sprint. Jira records actual progress. This plan gives the team a forecast to review together.

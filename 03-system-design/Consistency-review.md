@@ -1,12 +1,14 @@
 # Six-design consistency review
 
+This is the original six-model review. The later decisions supersede its open scope questions. [Decision record](Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Historical baseline.** See the [full review](Readiness-review.md) for the later diagrams, corrections and development decisions. The acceptance matrix below remains the detailed index of US01–US07.
 
 **KAN-15 · COMP70047 · Design evidence for review**
 
 Scope covers the six shared drafts on [the original documentation revision](https://github.com/EnterpriseSystems-2026/prescription-management-docs/tree/d8e3022c3358751cf7fb0944175b2e6692be3580/03-system-design) and the corrections in this review. All seven Jira stories and six design tasks were To Do when checked. This review records design decisions, not peer acceptance or working software.
 
-**Finding.** The drafts describe one coherent staff-assisted journey if the team accepts a completed store request as one reportable prescription. The highest-impact unresolved question is whether the store must also honour an existing prescription, including authorised quantities and repeats. Confirm that before approving the logical model. The six drafts alone cannot demonstrate a working enterprise application.
+**Finding.** One completed store request is the reporting unit. Issuance and repeat limits remain outside the prototype. The six original drafts alone cannot establish implementation quality.
 
 ## Evidence and scope
 
@@ -23,7 +25,7 @@ The [assignment guide](../01-project-management/COMP70047-Assignment-Guide.md) r
 
 | Draft | Finding and decision | Residual question |
 | --- | --- | --- |
-| [KAN-17 · Context](system-context/README.md) | The exchange labels omitted quantity and report store scope. Added both, clarified the receipt and broadened the customer outcome to include stopped attempts. | Is the customer always assisted, and where does the prescription originate? |
+| [KAN-17 · Context](system-context/README.md) | The exchange labels omitted quantity and report store scope. Added both, clarified the receipt and broadened the customer outcome to include stopped attempts. | Staff assist the customer. The store request is the unit of work. Clinical authority remains external. |
 | [KAN-18 · AS-IS](as-is/README.md) | The two paper entries can diverge. Retained the four paths and clarified how to check the handoff hypothesis. A new paper correction route would invent evidence. | Who updates the card and how is an abandoned handover corrected? |
 | [KAN-16 · TO-BE](to-be/README.md) | Item selection was grouped with lookup. Moved selection after matching and added validation, usable stock and an early warning before the ID decision. Confirmation still rechecks availability. | Confirm the product evidence policy and who may correct a saved transaction. |
 | [KAN-19 · Architecture](architecture/README.md) | Linked the three trust boundaries to observable failures. Require store authorisation on recovery and before reporting totals. | Agree identity verification, provider compatibility and hosting constraints. |
@@ -37,7 +39,7 @@ All 24 Jira acceptance statements matched the [requirements baseline](../02-syst
 | Story and case rule | Journey and data | Checks to demonstrate |
 | --- | --- | --- |
 | [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) · US01 · R01 | Counter, P1–P2, screens 01–02 and 09. Customer, Assignment, Request. | **1** Matching active C001 starts at the assigned store. **2** Unknown ID clears prior details. **3** Direct submission after inactivity or mismatch changes no stock, history or completion. |
-| [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) · US02 · R02 | Authorised lookup, screens 02 and 05. Customer, PriorMedication, Allergy, Condition and completed lines. | **1** Same-name selection returns only C001 and the two earlier medicines. **2** Age changes from 26 to 27 on 15 January 2027. **3** Unknown differs from reviewed empty. **4** One completion adds one history line, refusal adds none. |
+| [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) · US02 · R02 | Authorised lookup, screens 02 and 05. Customer, PriorMedication, Allergy, Condition and completed lines. | **1** Verified same-name selection returns only C001 and the two earlier medicines. **2** Age changes from 26 to 27 on 15 January 2027. **3** Unknown differs from reviewed empty. **4** One completion adds one history line, refusal adds none. |
 | [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6) · US03 · R03 | Inventory, screens 06 and 09. Store, Medicine, StockBatch. | **1** A shows all three batches, 15 physical and 10 usable. **2** B shows 24 without A rows, and an A-only user is denied. **3** All expired means zero usable, distinct from a missing item or unavailable service. |
 | [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7) · US04 · R05 | Counter, P3–P5, screens 03–04 and 09. Medicine, Request revision and Verification. | **1** M101 waits for a decision and M102 skips it. **2** Missing decision blocks confirmation. Failed or unavailable evidence records actor, request, time and outcome without deduction. **3** A changed customer or flagged item invalidates approval even through direct submission. |
 | [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) · US05 · R01/R03 | P6–P8, screens 03–05, 08 and 09. Completion, RequestItem, StockMovement and StockBatch. | **1** One receipt leaves A at nine and B at 24. **2** Invalid quantities, product or shortage give a specific correction and no partial result. **3** Retry returns the original receipt once. **4** Two requests for one unit yield one success. **5** A forced write failure leaves no committed effects. |
@@ -74,4 +76,4 @@ The Jira descriptions still link to the earlier API copy of the requirements. Us
 
 **Planning constraint.** Each proposed sprint has 23 points, not a measured velocity. The second carries nine points of stretch design. Protect the core lifecycle and acceptance evidence before extra diagrams. If capacity is tight, defer stretch work through refinement. Keep sequence work within the parent story estimates.
 
-**Before implementation.** The project lead should confirm the current brief, prescribed stack and whether seeded records suffice for maintenance. The backend lead should validate the prescription model, audit and correction rules. The frontend lead should confirm role views and collect walkthrough feedback. Check the [open questions](../02-system-analysis/Pre-Design-Review.md) before treating these drafts as accepted. No sprint, deployment or peer approval is recorded by this review.
+**Before implementation.** Confirm the course requirements, seeded records and permitted platform. Walk through the approved role boundaries with synthetic records.

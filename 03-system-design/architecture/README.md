@@ -1,5 +1,7 @@
 # KAN-19 · High-level system architecture
 
+Next.js calls the .NET 10 API. A staff identity may have an organisation grant separate from store assignments. Check the active scope for each action. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Proposed design for team review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-19) · [Editable draw.io file](KAN-19-System-Architecture.drawio) · [Full-size PNG](KAN-19-System-Architecture.png)
 
 ![Staff use a web application. The API checks store access and business rules. Only the API connects to MySQL.](KAN-19-System-Architecture.png)
@@ -42,7 +44,7 @@ A single server-rendered application with an internal business layer would need 
 
 | Interaction | Inputs and authority | Observable result |
 | --- | --- | --- |
-| Customer lookup | Staff session, permitted store, customer ID | Return only the authorised record. Clear any previous selection on failure. Deny an inventory-only identity even if it supplies a valid ID. |
+| Customer lookup | Staff session, permitted store, customer ID, name and DOB | Require supplied name and DOB before releasing the profile. Clear any previous selection on failure. Deny an inventory-only identity even if it supplies a valid ID. |
 | Confirm and recover | Confirmation requires request ID and expected revision. Recovery needs the request ID. Both require a verified staff identity. | Reject stale changes. Recheck store access before returning a receipt. An unknown outcome permits a status lookup only. A recorded receipt retains its original quantities. |
 | Inventory and reports | Store scope, product or report filters, local business dates | Check current assignments before retrieving rows or counts. Reject an unauthorised store selection. Return an empty set only for a valid completed query. |
 
@@ -62,7 +64,7 @@ This desk review checks responsibility and data flow. The identity mechanism, tr
 
 - **Course material.** Assignment.docx images 7–8 describe customer checks, inventory, reports and alerts. Images 12–13 and 18 record older technology constraints. The Bizagi lecture examples in images 3 and 12–13 guide the process boundaries in KAN-16. The component split is a project proposal. See the [assignment guide and source register](../../01-project-management/COMP70047-Assignment-Guide.md).
 - **Lecturer confirmation.** Check whether the older PHP/HTML, MySQL 9.2 and Abyss localhost requirements still apply. Confirm permission for ASP.NET Core on .NET 10, EF Core 10 Code First, MySQL 8.4 and Azure hosting before implementation.
-- **Team decision.** Select PHP/HTML or Next.js, agree how the API verifies staff identity and confirm store permissions. Validate the provider against the chosen database version. See [requirements and business rules](../../02-system-analysis/Business-Requirements-and-User-Stories.md).
+- **Team decision.** Use Next.js provisionally and test identity and scope at the API. Validate the provider against the chosen database version. See [requirements and business rules](../../02-system-analysis/Business-Requirements-and-User-Stories.md).
 - **Hosting check.** The diagram proposes two Azure App Service apps and Azure Database for MySQL Flexible Server. Verify student subscription quota, region, runtime compatibility and cost before provisioning. Retain a local demonstration plan. See the [pre-design review](../../02-system-analysis/Pre-Design-Review.md).
 
 The walkthroughs are planned checks. Record peer feedback and decisions on KAN-19 before acceptance. To edit, download the raw draw.io file, open it from your device in draw.io and export the PNG alongside it.

@@ -1,5 +1,7 @@
 # KAN-35 · Investigate completed prescriptions
 
+Manager scope comes from active assignments. System Administrator may use the same restricted report across all stores. Neither receives a clinical profile. [Decision record](../../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Draft for team review** · [Editable draw.io file](KAN-35-Reporting.drawio) · [KAN-35](https://enterprisesystems-2026.atlassian.net/browse/KAN-35) under [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10)
 
 For 15 January 2027 the manager should find **two completed prescriptions and three units**. P01 and P02 qualify. P03 belongs to the following day and P04 was refused. Use the [independent report records](../../../02-system-analysis/Business-Requirements-and-User-Stories.md#independent-report-fixture) for this walkthrough. The stock example P101 belongs to a different dataset.
@@ -45,6 +47,6 @@ All six filter examples reconcile with the independent source records, including
 
 [US07](../../../02-system-analysis/Business-Requirements-and-User-Stories.md#us07--investigate-prescriptions) and [UC07](../../use-cases/README.md#uc07) detail R04. The [assignment guide](../../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies the working pharmacy case in Assignment.docx images 7–8. The Bizagi lecture examples inform the manager handoff and decision paths in [KAN-16](../../to-be/README.md). The sequence adds the order of validation, retrieval and counting.
 
-The draft treats each completed store request as one prescription. Confirm that definition, date basis and store permissions with the team. Ask the project and frontend leads to explain the midnight boundary and compare an empty result with a denied query. Record their feedback and decision on KAN-35. Peer review and runtime verification remain pending.
+Use completion date and count each completed store request once. Ask the project and frontend leads to explain the midnight boundary and compare an empty result with a denied query. Record their feedback and decision on KAN-35. Peer review and runtime verification remain pending.
 
 Open the shared source in draw.io and export Totals, Filters and Access to the corresponding PNG files after edits.

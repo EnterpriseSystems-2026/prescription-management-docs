@@ -1,5 +1,7 @@
 # KAN-34 · Display a low-stock warning
 
+The demonstration threshold stays below ten. Limit warnings to the active authorised store and medicine. [Decision record](../../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Draft for team review** · [Editable draw.io file](KAN-34-Low-Stock.drawio) · [Jira subtask](https://enterprisesystems-2026.atlassian.net/browse/KAN-34) · [Parent story KAN-9](https://enterprisesystems-2026.atlassian.net/browse/KAN-9)
 
 **Ten usable units at Store A produce no alert. Confirming one unit leaves nine, so the warning appears alongside the receipt.** Store B still has 24. The warning helps staff spot low stock. Whether the next request can proceed depends on how many units it needs.

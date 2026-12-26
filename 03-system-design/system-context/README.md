@@ -1,5 +1,7 @@
 # KAN-17 · System context
 
+The diagram shows the store journey. System Administrator manages identity, store grants and configuration outside that journey. The customer has no login. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Draft 02 · Awaiting team review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-17) · [Editable draw.io source](KAN-17-System-Context.drawio) · [Full-size PNG](KAN-17-System-Context.png)
 
 ![The customer deals with counter staff. Counter staff, inventory staff and managers exchange information with one Prescription Management System.](KAN-17-System-Context.png)
@@ -21,8 +23,8 @@ The counter provides the quantity as well as the item. The system returns a rece
 
 The case describes registration checks, customer history, store inventory, reporting, product-specific ID alerts and warnings below ten units. See [R01–R06](../../02-system-analysis/Business-Requirements-and-User-Stories.md#3-business-requirements).
 
-- Confirm whether all requests are staff-assisted and who can view medical history or reports across stores.
-- Confirm whether a prescription already exists, how staff receive it and when stock changes. The draft assumes no direct external prescribing system, payment gateway or delivery service.
+- Counter Staff match customers before history access. Managers need explicit store grants.
+- Completion and stock deduction commit together. Issuance, payments and repeats are outside the boundary.
 - Walk through one rejected ID check and one successful supply. Verify who receives each response. Record reviewer feedback and the agreed changes on KAN-17.
 
 ## Editing

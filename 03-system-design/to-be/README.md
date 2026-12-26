@@ -1,5 +1,7 @@
 # KAN-16 · Proposed prescription process
 
+Use the active Counter assignment for supply and explicit reporting authority for the manager journey. The administrator cannot override a failed check. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 [Editable two-page draw.io file](KAN-16-TO-BE.drawio) · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-16) · [Paper process review](../as-is/README.md#kan-18-walkthrough)
 
 ## 1 · Counter request
@@ -29,7 +31,7 @@ KAN-10 starts when a manager requests a report. Check store permissions and date
 
 ## KAN-16 walkthrough
 
-**Draft 02.** The counter starts in an authorised store. Staff enter the customer ID, the system checks registration and staff compare the returned details. Only the matched path enters item selection. The customer message summarises the visit. Staff request DOB evidence only when the item rule requires it.
+**Draft 02.** The counter starts in an authorised store. Staff submit ID, name and birth date. The API checks registration and compares the supplied details before releasing the profile. Only the matched path enters item selection. The customer message summarises the visit. Staff request DOB evidence only when the item rule requires it.
 
 The item check includes a correction step on screen 03. Unknown items, non-positive or fractional units and insufficient availability keep the request on that screen until corrected or cancelled. Only valid input reaches the ID gateway. Staff can still cancel before confirmation. A shortage at the later save means availability changed since the check. It ends this confirmation attempt without a deduction. Staff may revise the uncompleted request and revalidate it.
 

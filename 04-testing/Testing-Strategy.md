@@ -1,5 +1,7 @@
 # COMP70047 testing strategy
 
+Exercise the provisional Next.js and .NET 10 stack against MySQL 8.4 with synthetic records. Test all four staff roles and denied anonymous requests. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+
 **Proposed automation.** Start with C# unit and API integration tests in the API repository. Add Playwright Test with TypeScript in the dedicated `prescription-management-e2e` repository when the first working screen is available. The browser suite can exercise either PHP or Next.js through the real API. Confirm suite ownership with the frontend developer.
 
 ## What each test should prove
@@ -57,3 +59,19 @@ Record failed or blocked checks, the decision, corrective PR and retest result. 
 - In GitHub Actions, build the API, apply migrations to an empty test database and run backend tests. Start browser checks against a compatible API and UI after both are ready. Record both revisions for cross-repository failures.
 - Begin with Chromium on pull requests. Use accessible role and label locators, retrying assertions and isolated fixtures per worker. Avoid fixed sleeps and shared mutable stock. Keep fixture setup outside deployed public endpoints.
 - Save a sanitised report and failure trace with restricted access. Exclude secrets, authentication state and real customer information. Link the run and actual outcome to the story. Record skipped and unrun cases explicitly.
+
+## Role and store checks
+
+Planned tests only. Use a fresh staff session per case. Exercise the screen and direct API separately. Compare visible fields, references, totals, stock, history and audit records before and after each action.
+
+| Scenario | Expected evidence |
+|---|---|
+| Anonymous caller or disabled account | No protected rows or actions. No Guest or customer login. |
+| Counter at B enters C001 with a wrong DOB, then correct details | First attempt exposes no stored answers or health information. Only the successful match shows authorised prior records and completed lines from A and B. |
+| Counter switches from A to B or loses A before confirmation | Clear the selection. Deny the stale operation with no deduction. Recheck access before receipt recovery. |
+| Inventory at A requests a profile, supply or B batches | Deny all three. A batches remain visible without customer fields. |
+| A-only manager, A+B manager and organisation administrator run the same report | Restrict scope before counts. Deny explicit unauthorised stores. No clinical details, address or ID evidence in any result. |
+| Administrator alone attempts confirmation, override, profile access or audit deletion | Deny all four. Require an independent Counter assignment and fresh match for supply. No self-elevation. |
+| Split batch and lost response | One receipt and history line, two movements and one report reference. No partial fulfilment. |
+
+Future dashboard check — grant S005 inventory access at B, revoke it and retry. Verify access changes on the next request and historical references survive.
