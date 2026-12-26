@@ -33,6 +33,10 @@ Use the [US02 examples](../../../02-system-analysis/Business-Requirements-and-Us
 | AC4 · Complete P101 for M101 | On reopening C001, see the two earlier medicines plus one completed line. A retry, multiple batch movements for the same line or a refusal cannot add another line. |
 | Access revoked between selection and review | Recheck current access, return no personal details and clear existing data. A denial gives no evidence that the record is empty. |
 
+## Review of the customer sequences
+
+The three pages keep the KAN-4 match separate from the KAN-5 permission check. The failed lookup clears the old customer, and a denied review returns no clinical information. A completed line appears once in the selected history. This also explains why the [KAN-35 manager report](../reporting/README.md) can count that supply without granting access to the underlying clinical record. Team acceptance remains open.
+
 ## Evidence and open decisions
 
 The [assignment guide](../../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) maps the working case in Assignment.docx images 7–8 to R01 and R02. The Bizagi lecture examples in images 3, 6–10 and 12–13 guide the staff handoffs and decisions in [KAN-16](../../to-be/README.md). These UML pages add the order of permission checks and responses.
