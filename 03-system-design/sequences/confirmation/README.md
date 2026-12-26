@@ -24,13 +24,15 @@ The proposed transaction locks the request first, then reads the current eligibl
 
 Store B stays at 24. Nine triggers the below-ten warning. The committed line appears once in customer history, even when multiple batches contribute to a line.
 
+**Later sale check.** Save the post-deduction usable balance with the completed line. If a later sale leaves eight units, recovering P101 still shows ten before and nine after at the original confirmation time. Only a new authorised inventory lookup reports eight. See the [recovery decision](../../Readiness-review.md#receipt-recovery).
+
 ## 02 · Lost reply · AC3
 
 ![R101 commits but the reply is lost. An authorised lookup or duplicate submission returns the original P101.](KAN-31-Confirmation-Recovery.png)
 
 The dot marks the lost reply. The upper alternative shows the staff action. Retain R101 and check its status. The lower alternative shows what happens if the same submission reaches the API again. Check current access before returning the original receipt. A duplicate arriving before commit must wait for a definitive outcome. A changed payload cannot reuse the old approval.
 
-While the outcome is unknown, block further confirmation, cancellation and handover. A missing receipt during an outstanding write proves nothing. If the service establishes that no commit occurred, reload the saved request and revalidate. If P101 exists, A still has nine usable units. Do not repeat the deduction or assume a second handover is due.
+While the outcome is unknown, block further confirmation, cancellation and handover. A missing receipt during an outstanding write proves nothing. If the service establishes that no commit occurred, reload the saved request and revalidate. P101 records nine usable units at the time of confirmation. A later sale can change the current balance. Do not repeat the deduction or assume a second handover is due.
 
 ## 03 · Competing requests · AC4
 

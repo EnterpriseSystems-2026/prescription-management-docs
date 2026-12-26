@@ -30,6 +30,8 @@ The filled diamond denotes exclusive ownership. A history entry belongs to one c
 | StockPolicy | Count usable units by store and medicine on the business date. Allocate earliest eligible expiry first, then batch ID for ties. A balance below ten triggers a warning. Insufficient usable stock blocks supply. |
 | SupplyConfirmation and Completion | Authorise access before returning an existing receipt. Otherwise check Ready, revision, current evidence and available stock. Save the receipt, completed state, movements and balances together. Roll back all effects on failure. One request has at most one completion. |
 
+**Receipt invariant.** RequestItem.usableAfter maps to [usable_after](../erd/Data-dictionary.md#requestitem). Its optional multiplicity covers incomplete lines. Completing a line requires a non-negative result, frozen alongside the quantity. StockPolicy uses eligible batches for current availability, never a historic receipt balance.
+
 ## How the model differs from the ERD
 
 The [ERD and dictionary](../erd/Data-dictionary.md) define 14 persistent record types, their fields and 17 relationships. This view selects attributes and shows responsibilities alongside those relationships. The operation names express design intent. Their parameters and return types are illustrative.

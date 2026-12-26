@@ -100,14 +100,15 @@ Start with one API and one relational database. Keep business rules in the API s
 | Entity | Key relationships and purpose |
 |---|---|
 | Customer | Customer ID, name, address, date of birth and registration status. Derive age for display unless storage is required. |
-| CustomerAllergy and CustomerCondition | Multiple entries per customer. Clarify how to distinguish an unknown history from a confirmed empty history. |
+| Allergy, Condition and PriorMedication | Earlier entries belong to one customer. Where no rows exist, use the corresponding review date to distinguish unknown from reviewed empty. |
+| Staff and Assignment | Current role and permitted store govern access. Retain the historical assignment for audit. |
 | Medicine | Medicine ID, name and a flag indicating the need for a staff ID check. |
-| Store and StockBatch | Each batch belongs to a store and medicine, with quantity and expiry date. Agree whether the threshold uses total usable units per store. |
-| Prescription and PrescriptionItem | One customer and store per prescription in this draft. Each item links to a medicine and quantity. Confirm whether a separate order or dispensing record is needed. |
-| VerificationEvent | Request, staff reference, check type, outcome and time. Keep only the minimum evidence needed for the prototype. |
-| StockMovement | Optional record of quantity changes linked to the relevant batch and transaction. Useful for explaining the stock balance. |
+| Store and StockBatch | Each batch belongs to one store and medicine. Use the store business date to calculate eligible units separately from the physical count. |
+| Request and RequestItem | One customer and store per request. Freeze the supplied quantity and usable balance at completion for receipt recovery. |
+| Verification | Record the request, revision, staff assignment, check type, outcome and time. Exclude images and document numbers. |
+| Completion and StockMovement | At most one receipt per request. Every completed line requires allocations that reconcile exactly to its quantity. |
 
-Medication history can be derived from completed records for the demo. If the case requires pre-existing medication, agree how to capture it separately. The ERD should show primary keys, foreign keys, cardinalities and required fields. It should match the implemented schema.
+Use the [logical data dictionary](../03-system-design/erd/Data-dictionary.md) for field names and keys. Display prior medication alongside completed local lines once each. The working model assumes a completed request counts as one prescription. Confirm whether an issued prescription must also be recorded.
 
 ### Proposed API contract
 
@@ -116,12 +117,15 @@ Medication history can be derived from completed records for the demo. If the ca
 | GET /customers/{id} | Retrieve the permitted customer details and registration status. | R01–R02 |
 | GET /customers/{id}/medication-history | Show previous medication records. | R02 |
 | GET /stores/{id}/inventory | List stock, expiry information and low-stock flags for the selected store. | R03, R06 |
-| POST /prescriptions | Validate a request and return an ID and any required checks. | R01, R05 |
-| POST /prescriptions/{id}/verifications | Record the staff decision for the pending request. | R05 |
-| POST /prescriptions/{id}/confirm | Complete an eligible request once and return updated stock warnings. | R01, R03, R06 |
-| GET /reports/prescriptions | Filter by date range, customer ID and medicine ID. | R04 |
+| POST /prescriptions | Open a matched draft at the assigned store. Return the request ID and revision. | R01 |
+| PATCH /prescriptions/{id} | Validate the selected line. An amendment invalidates earlier checks and increments the revision. | R01, R03, R05 |
+| POST /prescriptions/{id}/verifications | Record a customer recheck or product decision for the current revision. | R01, R05 |
+| POST /prescriptions/{id}/confirm | Commit an eligible Ready request once. Return the receipt, original usable quantities and warning. | R01, R03, R06 |
+| GET /prescriptions/{id} | Recheck access and read status or the existing receipt without writing. | R01, R03 |
+| POST /prescriptions/{id}/cancel | Cancel an open request only when the outcome is known and no save is outstanding. | R01 |
+| GET /reports/prescriptions | Apply manager scope before date, customer and medicine filters and totals. | R04 |
 
-These routes cover the first demonstration. Agree who creates customers and replenishes stock before adding maintenance endpoints. Use seeded data for the first walkthrough if accepted.
+These routes are proposals for the first demonstration. The path ID identifies the request, distinct from the receipt reference. Derive staff identity from the authenticated session. Require the expected revision on changes to existing requests. A stale change cannot overwrite a newer revision. An exact authorised retry returns the saved receipt. Keep access denial, validation failure, stale state, shortage and unknown outcome distinct. Agree error examples with the frontend lead before implementation.
 
 ### Backend tests to retain as evidence
 

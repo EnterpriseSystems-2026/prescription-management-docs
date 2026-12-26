@@ -43,7 +43,7 @@ A single server-rendered application with an internal business layer would need 
 | Interaction | Inputs and authority | Observable result |
 | --- | --- | --- |
 | Customer lookup | Staff session, permitted store, customer ID | Return only the authorised record. Clear any previous selection on failure. Deny an inventory-only identity even if it supplies a valid ID. |
-| Confirm and recover | Request ID, expected revision and staff identity verified by the API | Reject stale details. For a saved request return its receipt without repeating the deduction. Check the caller's store access before returning a receipt. An unknown outcome permits a status lookup only. |
+| Confirm and recover | Confirmation requires request ID and expected revision. Recovery needs the request ID. Both require a verified staff identity. | Reject stale changes. Recheck store access before returning a receipt. An unknown outcome permits a status lookup only. A recorded receipt retains its original quantities. |
 | Inventory and reports | Store scope, product or report filters, local business dates | Check current assignments before retrieving rows or counts. Reject an unauthorised store selection. Return an empty set only for a valid completed query. |
 
 **Trade-off.** Reading a status by request ID adds a round trip after a timeout but avoids asking staff to guess whether the transaction committed. A receipt establishes the system outcome only. A second physical handover cannot be prevented by a database key. Escalate with the receipt reference pending an agreed correction process.

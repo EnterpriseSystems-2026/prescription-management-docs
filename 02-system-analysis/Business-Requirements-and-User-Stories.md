@@ -90,7 +90,7 @@ Use a customer pool and a Drugs 4U pool with counter staff and system lanes. Dra
 | --- | --- | --- |
 | Draft | Staff are entering details. No stock is reserved. | Pending ID, ready or cancelled after validation. |
 | Pending ID | A flagged medicine needs a staff decision. | Passed → ready. Failed or unavailable → refused. Staff may cancel. |
-| Ready | The current details meet the checks. Availability can still change. | Completed, cancelled or blocked by a new shortage. An edit returns to draft for revalidation. |
+| Ready | The current details met the checks at review. Availability can still change. | Complete or cancel. A shortage or confirmed rollback leaves Ready unchanged. An edit returns to Draft for revalidation. |
 | Refused or cancelled | The attempt ended without supply. | No confirmation. A new attempt requires fresh checks. |
 | Completed | One committed transaction exists. | Retries return the same reference. Corrections or returns require a separate agreed process. |
 
@@ -262,7 +262,7 @@ Use a manager authorised for both stores. All times are local. These records for
 | N01 | Authorisation and confidentiality | Test unauthenticated access, an inventory user opening customer details and an A-only user requesting B. Verify no restricted data in responses, logs or screenshots. Use fictional data throughout. |
 | N02 | Transaction integrity | Repeat US05 AC3–AC5 against isolated MySQL. Compare completion counts, movement totals and both store balances before and after each run. |
 | N03 | Usability | Complete lookup through receipt with the keyboard. Verify labelled inputs, visible focus, readable warning text and a clear next action on refusal. |
-| N04 | Responsiveness | The proposed target is for at least 19 of 20 warmed-up customer lookups display within two seconds using 1,000 fictional records. Record environment, dataset, timings and failures. |
+| N04 | Responsiveness | At least 19 of 20 warmed-up customer lookups should display within two seconds using 1,000 fictional records. Record environment, dataset, timings and failures. |
 | N05 | Traceability | Starting from one receipt, identify the request, staff decision, affected batches and report row. Prove no ID image or unnecessary medical information is present. |
 | N06 | Reproducibility | A teammate uses a clean checkout, documented versions and seed instructions to reproduce the same opening balances and report totals without private developer settings. |
 

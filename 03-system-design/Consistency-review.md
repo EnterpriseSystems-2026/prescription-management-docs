@@ -1,5 +1,7 @@
 # Six-design consistency review
 
+**Historical baseline.** See the [full review](Readiness-review.md) for the later diagrams, corrections and development decisions. The acceptance matrix below remains the detailed index of US01–US07.
+
 **KAN-15 · COMP70047 · Design evidence for review**
 
 Scope covers the six shared drafts on [the original documentation revision](https://github.com/EnterpriseSystems-2026/prescription-management-docs/tree/d8e3022c3358751cf7fb0944175b2e6692be3580/03-system-design) and the corrections in this review. All seven Jira stories and six design tasks were To Do when checked. This review records design decisions, not peer acceptance or working software.
