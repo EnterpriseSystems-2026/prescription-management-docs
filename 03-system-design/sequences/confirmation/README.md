@@ -55,6 +55,12 @@ Reset A to one eligible unit. Each confirmation lifeline represents a separate i
 
 A shortage or confirmed rollback leaves the unchanged Ready request subject to fresh checks. If rollback itself is uncertain, follow page 02. These are design expectations for later tests.
 
+## KAN-31 review against ID verification
+
+The [KAN-33 walkthrough](../verification/README.md) supplies the precondition for page 01. A pass for R101 revision 2 permits review. Before a new supply, the API checks the current assignment, request state, revision, customer match and product rule again. A pending or refused request, or a pass for revision 2 after an edit to revision 3, must stop before any deduction. A completed request follows authorised receipt recovery instead.
+
+The four traces remain consistent with AC1–5. Retrying the winner on page 03 must return its receipt at zero stock. The competing request has no such receipt. A confirmed rollback leaves no movement, whereas an unanswered confirmation requires recovery. These conclusions come from the diagrams. Peer and runtime checks remain open.
+
 ## Evidence and review
 
 The [source register](../../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies the working assignment extracts. Assignment.docx images 7–8 inform the inventory, history and ID rules. Images 12 and 18 identify BPMN, ERD and HCI deliverables. The team uses this additional UML view to explain transaction order. The Bizagi lecture examples in images 3, 6–10 and 12–13 inform the handoffs and alternatives in [KAN-16](../../to-be/README.md). The locking approach is a design proposal.
