@@ -22,6 +22,8 @@
 
 **KAN-25** · [Deployment, quota checks and ownership](deployment/README.md) · [Editable draw.io](deployment/KAN-25-Deployment.drawio) · [Azure](deployment/KAN-25-Deployment-Azure.png) · [Local](deployment/KAN-25-Deployment-Local.png)
 
+**KAN-26** · [Pipeline checks, approval and recovery](pipeline/README.md) · [Editable draw.io](pipeline/KAN-26-Pipeline.drawio) · [Integration](pipeline/KAN-26-Pipeline-Integration.png) · [Release](pipeline/KAN-26-Pipeline-Release.png)
+
 **KAN-31** · [Confirmation sequences and KAN-8 acceptance checks](sequences/confirmation/README.md) · [Editable UML, four pages](sequences/confirmation/KAN-31-Confirmation.drawio)
 
 **KAN-32** · [Stock availability and KAN-6 acceptance checks](sequences/availability/README.md) · [Editable UML, three pages](sequences/availability/KAN-32-Availability.drawio)
