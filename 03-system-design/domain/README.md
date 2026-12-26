@@ -50,6 +50,12 @@ Use the [fictional acceptance examples](../../02-system-analysis/Business-Requir
 | [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) · Five units | Allocate four from A1 and one from A2. Two movements satisfy one line and one receipt. A has five usable units left. A0 and B remain unchanged. Summing the five-unit line once per movement would incorrectly report ten. |
 | KAN-8 · Retry and contention | For a separate one-unit request R101, recover P101 after a lost response. A stays at nine usable units on retry. For two different requests competing for one remaining unit, only one can commit. A unique request key alone cannot prevent the second request from spending the same stock. |
 
+## KAN-24 review for confirmation
+
+The 14 record classes and 17 associations match the ERD. The two services explain who checks eligibility and who commits the result. Walking through [KAN-31](../sequences/confirmation/README.md) exposed two separate risks. A unique completion per request protects against duplicate receipts. Different requests can still spend the same unit unless the service checks the latest locked balance. Keep both controls. No new class is needed.
+
+The recovery screen can be uncertain while the request is already Completed. Keep that uncertainty in the interaction model. Read customer history from completed supply so recovering a receipt cannot append another entry. Peer review remains open.
+
 ## Evidence and open decisions
 
 Assignment.docx images 7–8 describe the case and inventory, history and ID rules. Images 12 and 18 request an ERD. The team chose the additional UML view to explain responsibility. The Bizagi lecture examples in images 3 and 12–13 inform the actor handoffs in [KAN-16](../to-be/README.md). The class and service split is a design proposal. See the [source register](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register).

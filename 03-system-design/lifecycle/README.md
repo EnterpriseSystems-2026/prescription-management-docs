@@ -58,12 +58,12 @@ The request and recovery pages answer different questions. The first records wha
 | Two requests compete for the final unit | Ready reserves nothing. SupplyConfirmation rechecks the batch before committing. A losing attempt stays uncompleted. |
 | A reply is lost after commit | Recovery can read the existing receipt while the request remains Completed. The screen cannot infer a rollback or physical handover. |
 
-The desk review checked 13 request and nine recovery transitions. It does not establish that a working application handles retries. Team feedback and comparison with KAN-31 and KAN-33 remain pending.
+The desk review checked 13 request and nine recovery transitions. [KAN-31](../sequences/confirmation/README.md) agrees on revision checks, completion at commit, contention and recovery using the same reference. Runtime behaviour and team acceptance remain unverified.
 
 ## Sources and review limits
 
 Assignment.docx images 7–8 supply the working registration, ID, inventory and warning requirements. The event and decision examples in bizagi-Model.docx images 6–13 inform the [KAN-16 process](../to-be/README.md). This UML view follows one record across those activities. The cancellation, retry and revision policies are project proposals drawn from the [lifecycle and BR1–BR6](../../02-system-analysis/Business-Requirements-and-User-Stories.md#request-lifecycle). See the [coursework source register](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) for the limits of the older extracts.
 
-The [KAN-33](https://enterprisesystems-2026.atlassian.net/browse/KAN-33) and [KAN-31](https://enterprisesystems-2026.atlassian.net/browse/KAN-31) briefs cover verification changes and confirmation recovery. Their sequence diagrams were unavailable for direct comparison. Once available, check the revision sent on every decision, the commit point, competing requests and recovery of the same reference. Ask the frontend lead to walk through the first three cases with screens 03, 04, 05, 08 and 09. Record actual feedback and the resulting decision before acceptance.
+Compare [KAN-33](https://enterprisesystems-2026.atlassian.net/browse/KAN-33) when available, especially the revision sent on every verification decision. Ask the frontend lead to walk through the first three cases with screens 03, 04, 05, 08 and 09. Record actual feedback and the resulting decision before acceptance.
 
 To edit, download the raw draw.io file and open it from your device. Export both tabs under the existing PNG names after changes.
