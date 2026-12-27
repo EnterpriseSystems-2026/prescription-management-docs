@@ -6,13 +6,31 @@
 
 **Decision for planning.** Keep the two existing fortnightly windows. Start with staff access and a verified counter journey. In the second sprint, reconcile actual confirmations, reports, warnings and protected audit reads. Both windows are forecasts. No sprint has started and the team has no measured velocity.
 
-| Window | Story points | Core review | Stretch review | Core total | Forecast including stretch |
-|---|---:|---:|---:|---:|---:|
-| 28 Dec 2026–10 Jan 2027 | 20 | 4 | 2 | 24 | 26 |
-| 11–24 Jan 2027 | 18 | 2 | 6 | 20 | 26 |
-| Total | 38 | 6 | 8 | 44 | 52 |
+## Jira status on 27 December 2026
 
-The earlier 46-point estimate covered 24 story points and 22 design points. Add 11 for the three staff stories and 3 for expanded confirmation testing. Reduce design estimates by 8 because drafts now exist. This leaves 14 points for review and corrections. No points are earned by re-estimating. The seven sequence subtasks remain inside their parent estimates. KAN-36–38 stay unestimated outside the sprints.
+**38 points remain across ten stories.** The [planning Kanban](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) tracks 82 items.
+
+| Status | Count | Scope |
+|---|---:|---|
+| Done | 26 | KAN-1 and KAN-2 setup, KAN-15 design epic and 23 deliverables KAN-16–38 |
+| In Refinement | 16 | KAN-3 team onboarding, five business epics KAN-11–14 and KAN-39, ten stories KAN-4–10 and KAN-40–42 |
+| To Do | 40 | KAN-43–66 for Sprint 1 and KAN-67–82 for Sprint 2, covering backend, frontend, database and testing |
+
+| Future sprint | UK dates | Jira estimate | Design closed before start | Remaining |
+|---|---|---:|---:|---:|
+| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 26 | 6 | **20** |
+| KAN Sprint 2 | 11–24 Jan 2027 | 26 | 8 | **18** |
+| **Total** | | **52** | **14** | **38** |
+
+Jira retains the original estimates. Exclude the 14 pre-sprint points from velocity and sprint delivery claims. The 40 delivery subtasks and seven sequence subtasks carry no separate points. Both sprints remain unstarted.
+
+### What closed before the sprints
+
+- **Six points linked to Sprint 1.** KAN-16–19, KAN-21 and KAN-22 cover both BPMN models, context, architecture, the ERD, data dictionary and wireframes.
+- **Eight points linked to Sprint 2.** KAN-20, KAN-23–27 and KAN-30 cover use cases, lifecycle, classes, deployment, CI/CD, components and data flow.
+- **Other completed deliverables.** KAN-28–29 and KAN-31–35 cover the seven story sequences. KAN-36–38 cover access and audit design, the OpenAPI contract, database conventions and development readiness. These three tasks are unestimated outside the sprints.
+
+The project owner waived the separate peer walkthrough for these published deliverables. Earlier draft and review notes describe the publication history. No peer sign-off, implementation, executed software tests or deployment is claimed. Recheck open lecturer decisions and agree owners, reviewers and demonstration targets before moving stories to Ready for Dev.
 
 ## Sprint 1 · Establish access and verify a request
 
@@ -25,7 +43,7 @@ The earlier 46-point estimate covered 24 story points and 22 design points. Add 
 | KAN-5 · US02 · Review history | 3 | KAN-4 | Use seeded completed and refused examples to verify filtering and clearance. |
 | KAN-7 · US04 · Verify product ID | 3 | KAN-4, KAN-6 | Show pending, pass, refusal and invalidation on edit. |
 
-After the access boundary, progress KAN-4 and KAN-6 independently. Start the screen and test examples while the API is prepared. Keep KAN-16, KAN-18, KAN-21 and KAN-22 as core peer reviews. KAN-17 and KAN-19 are stretch reviews. Each is one point.
+After the access boundary, progress KAN-4 and KAN-6 independently. Start the screen and test examples while the API is prepared. Use the completed process, data and screen designs to prepare checks.
 
 ## Sprint 2 · Confirm, reconcile and investigate
 
@@ -36,7 +54,7 @@ After the access boundary, progress KAN-4 and KAN-6 independently. Start the scr
 | KAN-9 · US06 · Stock warning | 2 | KAN-8 | Warning changes immediately after a real supply and clears on fresh stock. |
 | KAN-10 · US07 · Management reports | 5 | KAN-8 | Reconcile a live completion and the six independent filter cases. |
 
-Start KAN-8 and KAN-42 independently. KAN-42 uses real sign-in and denial events from Sprint 1. It does not gate transactional audit writes. Prepare the warning boundaries and report fixture while confirmation is in progress. Require live evidence for final acceptance. Review KAN-23 as a two-point core task covering lifecycle and recovery. KAN-20, KAN-24–27 and KAN-30 are one-point stretch reviews.
+Start KAN-8 and KAN-42 independently. KAN-42 uses real sign-in and denial events from Sprint 1. It does not gate transactional audit writes. Prepare the warning boundaries and report fixture while confirmation is in progress. Require live evidence for final acceptance. Use KAN-23 to check lifecycle and recovery during implementation.
 
 ## Where each integrated check belongs
 
@@ -58,6 +76,6 @@ The Sprint 1 checks can be accepted independently on their own merits. Do not re
 
 These are recommended responsibilities, not Jira assignees or separate point quotas. Keep one implementation item active per developer and finish reviews before pulling more. The shared backend is the constraint. Verify the lecturer's platform decision, actual availability, development setup and the [Ready checklist](../05-development-readiness/Definition-of-Ready.md) before commitment.
 
-**Capacity response.** KAN-40 includes the initial writer and KAN-41 extends it. KAN-8 owns atomic transaction evidence. KAN-42 owns review only. Revisit estimates if setup, changed designs or a provider issue require more than the planned work. Defer stretch reviews first, preserving required course evidence. If the core still exceeds capacity, split and reforecast explicitly. Do not remove authentication, access denials, rollback or the required reports to fit a point target. Record actual outcomes against the [Done checklist](../05-development-readiness/Definition-of-Done.md).
+**Capacity response.** KAN-40 includes the initial writer and KAN-41 extends it. KAN-8 owns atomic transaction evidence. KAN-42 owns review only. Revisit estimates if setup, changed designs or a provider issue require more than the planned work. If remaining work exceeds capacity, split and reforecast explicitly. Do not remove authentication, access denials, rollback or the required reports to fit a point target. Record actual outcomes against the [Done checklist](../05-development-readiness/Definition-of-Done.md).
 
 No production account management, repeat prescriptions, partial dispensing or new administrative configuration screens are included. The administrator scope in this forecast is preconfigured access and read-only oversight.

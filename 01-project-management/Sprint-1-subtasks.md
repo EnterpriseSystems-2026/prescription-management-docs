@@ -4,7 +4,7 @@
 
 **28 December 2026 to 10 January 2027 · Planned.** The goal is a restricted staff session, a verified customer and a store-specific stock and ID decision. A completed supply belongs to Sprint 2.
 
-Each story has four delivery subtasks. The six stories carry **20 points**. Four core and two stretch review points bring the forecast to **26**. The 24 delivery subtasks and existing diagram subtasks KAN-28, KAN-29, KAN-32 and KAN-33 carry no additional points. Review evidence separately from delivery progress.
+**20 points remaining.** Of the original 26, 6 design points closed on 27 December before Sprint 1. All six stories are In Refinement. Their 24 delivery subtasks are To Do. The four sequence subtasks are Done. Subtasks have no additional points.
 
 ## Three-member handoff
 
@@ -20,7 +20,7 @@ Labels record proposed ownership. Confirm individual assignees at planning. Filt
 
 1. Review the [Ready checklist](../05-development-readiness/Definition-of-Ready.md) and agree the session and grant relationships together. Deliver KAN-40 before KAN-41. Use synthetic policy inputs while business routes are pending.
 2. After KAN-41, KAN-4 and KAN-6 can proceed independently. Prioritise KAN-4 on the backend to release KAN-5. Prepare stock fixtures and screens in parallel. Keep one implementation story active per developer.
-3. KAN-5 needs KAN-4. KAN-7 needs both KAN-4 and KAN-6. Recheck permissions on each integrated route. Defer stretch reviews first if shared backend work delays integration.
+3. KAN-5 needs KAN-4. KAN-7 needs both KAN-4 and KAN-6. Recheck permissions on each integrated route. Reforecast with the team if integration runs late.
 4. Apply the [Done checklist](../05-development-readiness/Definition-of-Done.md) per story. Link each criterion to the revision, actor, store, fixture, expected and actual result, reviewer and any defect. Keep failures open.
 
 ## Jira work map
