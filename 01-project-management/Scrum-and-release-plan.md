@@ -2,7 +2,7 @@
 
 Apply the [Definition of Ready](../05-development-readiness/Definition-of-Ready.md) at refinement and the [Definition of Done](../05-development-readiness/Definition-of-Done.md) at review. KAN-38 is outside the current sprint estimates.
 
-Keep the seven-story forecast. Include four-role access checks in refinement. The administration dashboard, repeats and partial dispensing have no sprint allocation. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+Include four-role enforcement and a read-only audit view. Administrative maintenance, repeats and partial dispensing have no sprint allocation. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **COMP70047 · Prescription Management System · Three-person team**
 
@@ -10,25 +10,25 @@ Use the [Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/softwar
 
 ## Acceptance dependencies
 
-The forecast places US01–US04 in Sprint 1 and the confirmation endpoint in US05 in Sprint 2. This creates a dependency that a screen walkthrough alone cannot resolve.
+The ten [refined stories](Refined-backlog.md) use eleven Jira Blocks links. KAN-40 enables KAN-41. Scoped customer and stock work then run in parallel. KAN-8 is the integration point for three preserved checks.
 
-| Sprint 1 story | Evidence possible independently | Evidence needing integrated confirmation |
-| --- | --- | --- |
-| KAN-4 · US01 AC3 | Reject an inactive or mismatched lookup and clear selection. | Attempt direct confirmation and prove there is no completion, history item or deduction. |
-| KAN-5 · US02 AC4 | Compare prior records with seeded completed and refused examples. | Confirm once through US05 and show one new history item after recovery. |
-| KAN-7 · US04 AC2–3 | Demonstrate pending, pass, refusal and invalidation after edits. | Bypass the UI with missing or stale evidence and verify rejection without stock effects. |
+| Original criterion | Sprint 1 result | Sprint 2 result |
+|---|---|---|
+| KAN-4 AC3 | Mismatch clears selection and prevents a draft. | KAN-8 AC6 rejects direct confirmation with no effects. |
+| KAN-5 AC4 | Seeded records show completed lines once and exclude refusals. | KAN-8 AC7 proves exactly one live addition after retry. |
+| KAN-7 AC2–3 | Refusal and edit invalidation are enforced. | KAN-8 AC8 rejects bypass with missing, failed or stale evidence. |
 
-At planning, either bring the necessary confirmation behaviour forward and re-estimate, or agree an explicit split with linked follow-up criteria. Otherwise leave these stories open until the integrated checks pass. Do not claim points for an incomplete story. No Jira scope, dates or points change through this review. Revisit remaining effort now that the design drafts exist.
+Judge Sprint 1 against the revised criteria only. All three integrated checks remain mandatory for KAN-8. KAN-42 reviews existing security events independently of supply. The writer belongs to KAN-40, with enforcement in KAN-41 and transaction-specific checks in KAN-8.
 
 ## Gantt chart
 
-**46 points across two future sprints.** The seven stories account for 24 points. The 13 shared design tasks add 22. The seven sequence subtasks are included in their parent stories. [Design task breakdown](../03-system-design/Design-plan.md)
+**52 points across two future sprints.** Ten stories account for 38 points. The 13 existing design drafts require 14 review points. Seven sequence subtasks carry no separate estimates. Core scope is 44 points. Eight stretch points are the first candidates for deferral.
 
 | Sprint | UK dates | Stories | Core design | Stretch design | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
-| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 12 | 9 | 2 | **23** |
-| KAN Sprint 2 | 11–24 Jan 2027 | 12 | 2 | 9 | **23** |
-| **Total** | | **24** | **11** | **11** | **46** |
+| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 20 | 4 | 2 | **26** |
+| KAN Sprint 2 | 11–24 Jan 2027 | 18 | 2 | 6 | **26** |
+| **Total** | | **38** | **6** | **8** | **52** |
 
 The bars show the Jira planning windows. They do not imply individual task dates or completed work. Review milestones and the release target are proposed. The period after 24 January is a buffer outside the two sprints.
 
@@ -40,14 +40,14 @@ gantt
     tickInterval 1week
     todayMarker off
     section Sprint 1
-    Customer records, stock and ID (12 pts) :s1, 2026-12-28, 14d
-    BPMN, ERD and wireframes (9 pts) :d1, 2026-12-28, 14d
+    Access, customer, stock and ID (20 pts) :s1, 2026-12-28, 14d
+    Review BPMN, ERD and wireframes (4 pts) :d1, 2026-12-28, 14d
     Stretch - context and architecture (2 pts) :x1, 2026-12-28, 14d
     Review and retrospective :milestone, r1, 2027-01-10, 0d
     section Sprint 2
-    Supply, warnings and reports (12 pts) :s2, 2027-01-11, 14d
+    Supply, warnings, reports and audit (18 pts) :s2, 2027-01-11, 14d
     Prescription lifecycle (2 pts) :d2, 2027-01-11, 14d
-    Stretch - six supporting views (9 pts) :x2, 2027-01-11, 14d
+    Stretch - six supporting views (6 pts) :x2, 2027-01-11, 14d
     Demo and retrospective :milestone, r2, 2027-01-24, 0d
     section Handover
     Feedback and release checks :buffer, 2027-01-25, 14d
@@ -61,16 +61,17 @@ gantt
 | Jira epic | Sprint 1 · 28 Dec 2026–10 Jan 2027 | Sprint 2 · 11–24 Jan 2027 |
 | --- | --- | --- |
 | [KAN-11](https://enterprisesystems-2026.atlassian.net/browse/KAN-11) Customer records | [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) Verify customer (3), [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) Review record (3) | — |
-| [KAN-12](https://enterprisesystems-2026.atlassian.net/browse/KAN-12) Fulfilment | [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7) Required ID check (3) | [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) Confirm once (5) |
+| [KAN-12](https://enterprisesystems-2026.atlassian.net/browse/KAN-12) Fulfilment | [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7) Required ID check (3) | [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) Confirm once (8) |
 | [KAN-13](https://enterprisesystems-2026.atlassian.net/browse/KAN-13) Inventory | [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6) Store and batch stock (3) | [KAN-9](https://enterprisesystems-2026.atlassian.net/browse/KAN-9) Low-stock warning (2) |
 | [KAN-14](https://enterprisesystems-2026.atlassian.net/browse/KAN-14) Reporting | — | [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) Investigate prescriptions (5) |
-| [KAN-15](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) System analysis and design | KAN-16–19, KAN-21 and KAN-22 (11) | KAN-20, KAN-23–27 and KAN-30 (11) |
-| **Total** | **23 points** | **23 points** |
+| [KAN-15](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) System analysis and design | KAN-16–19, KAN-21 and KAN-22 (6) | KAN-20, KAN-23–27 and KAN-30 (8) |
+| [KAN-39](https://enterprisesystems-2026.atlassian.net/browse/KAN-39) Staff access and audit | KAN-40 Authentication (3), KAN-41 Authorisation (5) | KAN-42 Audit review (3) |
+| **Total** | **26 points** | **26 points** |
 
 | Window | Proposed scope | Review question |
 | --- | --- | --- |
-| 28 Dec 2026–10 Jan 2027 | [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) customer verification, [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) history and [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6) stock. Include [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7) product ID checks. | Can staff identify the right customer and see the right store balance? Check that flagged products prompt staff and unflagged ones do not. |
-| 11–24 Jan | Complete [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) confirmation. Include [KAN-9](https://enterprisesystems-2026.atlassian.net/browse/KAN-9) warnings and [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) reports. | Do refusal, retry and competing requests produce the correct totals? Can another member repeat the demo? |
+| 28 Dec 2026–10 Jan 2027 | Start KAN-40 and KAN-41 before [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) customer verification, [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) history and [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6) stock. Include [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7) product ID checks. | Can staff identify the right customer and see the right store balance? Check that flagged products prompt staff and unflagged ones do not. |
+| 11–24 Jan | Review audit access in KAN-42. Complete [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) confirmation. Include [KAN-9](https://enterprisesystems-2026.atlassian.net/browse/KAN-9) warnings and [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) reports. | Do refusal, retry and competing requests produce the correct totals? Can another member repeat the demo? |
 | 25 Jan–7 Feb, buffer | Select improvements from actual feedback. Aim to verify the release by 5 Feb, before semester closure on 6 Feb. | What changed because of feedback? Can the team reproduce the release from the recorded revisions? |
 | 8–10 Feb | Verify submission packaging and individual evidence. Both assessments are due 10 February 2027. | Have the team checked the upload time, forms, files and receipts? |
 

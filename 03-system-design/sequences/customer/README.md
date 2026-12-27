@@ -19,7 +19,7 @@ One lookup supports two decisions. Staff must match the customer before opening 
 | US01 check | Expected outcome |
 | --- | --- |
 | AC2 · C001 is visible, then staff search for an unknown ID | Clear the identity, history and actions on starting the search. Ignore late C001 responses. Leave no selected customer. |
-| AC3 · Inactive record or different birth date | Stop and clear the selection. An attempted confirmation without an active match fails on the server. No completion, history entry or deduction follows. |
+| AC3 · Inactive record or different birth date | Stop and clear the selection. Under KAN-8 AC6, an attempted confirmation without an active match fails on the server. No completion, history entry or deduction follows. |
 
 ## 03 · Review the selected record · KAN-29
 
@@ -32,7 +32,7 @@ Use the [US02 examples](../../../02-system-analysis/Business-Requirements-and-Us
 | AC1 · Two people share the name Alex Example | Selecting and verifying C001 returns only C001’s name, address, birth date, age, two earlier medicines M102 and M103, allergy and condition. Changing IDs replaces every section. |
 | AC2 · Birth date 15 January 2000 | Age in completed years is 26 on 14 January 2027 and 27 on 15 January. Use the store business date. |
 | AC3 · No allergy entries | Show “Unknown” without a review date. With a review date show “None reported at last review” and the date. Evaluate each history section separately and retain known entries. |
-| AC4 · Complete P101 for M101 | On reopening C001, see the two earlier medicines plus one completed line. A retry, multiple batch movements for the same line or a refusal cannot add another line. |
+| AC4 · Seed a completed line for M101 and exclude refusals | For the live KAN-8 AC7 check, reopen C001 and, see the two earlier medicines plus one completed line. A retry, multiple batch movements for the same line or a refusal cannot add another line. |
 | Access revoked between selection and review | Recheck current access, return no personal details and clear existing data. A denial gives no evidence that the record is empty. |
 
 ## Review of the customer sequences

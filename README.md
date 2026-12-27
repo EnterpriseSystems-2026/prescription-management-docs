@@ -14,7 +14,7 @@ Drugs 4U wants to replace paper prescription records across its stores. This rep
 
 ## Reading guide
 
-Start with the [full design and development readiness review](03-system-design/Readiness-review.md). It covers 20 Jira design items, [24 acceptance criteria](03-system-design/Consistency-review.md#story-coverage) and the [planned verification record](04-testing/Testing-Strategy.md#evidence-record). Published drafts still require team acceptance.
+Start with the [refined backlog](01-project-management/Refined-backlog.md) and [39 acceptance criteria](02-system-analysis/Business-Requirements-and-User-Stories.md). The [design review](03-system-design/Readiness-review.md) records the earlier baseline. Use the [planned verification record](04-testing/Testing-Strategy.md#evidence-record) for results. Published drafts still require team acceptance.
 
 | Review area | Documents |
 | --- | --- |

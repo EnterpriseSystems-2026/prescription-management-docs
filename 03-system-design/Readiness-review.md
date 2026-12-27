@@ -1,5 +1,7 @@
 # COMP70047 · Design consistency and development readiness
 
+The [refined backlog](../01-project-management/Refined-backlog.md) supersedes historical estimates and acceptance counts. It covers ten stories and 39 criteria.
+
 [KAN-38 preparation guides](../05-development-readiness/README.md) cover the environment, coding standards, test profiles and Ready and Done decisions. A proposed setup is not evidence of a working environment.
 
 [KAN-37 walkthrough](contracts/README.md) · [OpenAPI 3.1](contracts/openapi.yaml) · [Database conventions](contracts/Database-conventions.md)
@@ -10,7 +12,7 @@ Use the agreed boundaries below for refinement. Course approval remains open. [D
 
 **Decision for KAN-15** · Ready for a team walkthrough. The team adopted the completed-request model and four roles. Confirm the current brief and platform with the lecturer before committing. Deployment, implementation and peer validation remain outstanding.
 
-The review covers [the baseline before corrections](https://github.com/EnterpriseSystems-2026/prescription-management-docs/tree/ea817fe748f378c765aa70ea2938d014793553f5) and the accompanying revisions. The seven Jira stories match the [24 acceptance statements](Consistency-review.md#story-coverage) in the requirements. All seven stories, 13 shared design tasks and seven sequence subtasks were To Do at review. The baseline has 19 editable sources and 49 pages because KAN-28 and KAN-29 share one file. The KAN-15 supplement adds two pages, giving 20 sources and 51 pages. KAN-36 adds three sources and twelve pages for a total of 23 sources and 63 pages. File counts demonstrate coverage only.
+The review covers [the baseline before corrections](https://github.com/EnterpriseSystems-2026/prescription-management-docs/tree/ea817fe748f378c765aa70ea2938d014793553f5) and the accompanying revisions. At the original review, seven Jira stories matched the [24 acceptance statements](Consistency-review.md#story-coverage) in the requirements. All seven stories, 13 shared design tasks and seven sequence subtasks were To Do at review. The baseline has 19 editable sources and 49 pages because KAN-28 and KAN-29 share one file. The KAN-15 supplement adds two pages, giving 20 sources and 51 pages. KAN-36 adds three sources and twelve pages for a total of 23 sources and 63 pages. File counts demonstrate coverage only.
 
 ## Course evidence and limits
 

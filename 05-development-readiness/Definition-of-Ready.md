@@ -19,15 +19,15 @@
 
 ## Cross-sprint dependencies
 
-The [current plan](../01-project-management/Scrum-and-release-plan.md#acceptance-dependencies) forecasts two 23-point sprints. Those totals are estimates. KAN-36, KAN-37 and KAN-38 are design tasks without sprint allocations. Their existence does not deliver authentication, the API or a working fixture loader.
+The ten [refined stories](../01-project-management/Refined-backlog.md) use eleven Jira Blocks links. KAN-40 enables KAN-41. Scoped customer and stock work then run in parallel. KAN-8 is the integration point for three preserved checks.
 
-| Candidate | Earlier work that can be demonstrated | Evidence still dependent on KAN-8 |
+| Original criterion | Sprint 1 result | Sprint 2 result |
 |---|---|---|
-| KAN-4 AC3 | Reject inactive or mismatched customers and clear old results. | Direct confirmation must leave stock, history and completion untouched. |
-| KAN-5 AC4 | Render earlier medicines and a fictional completed line. | A real confirmation adds one line and replay adds none. Refusal adds nothing. |
-| KAN-7 AC2–3 | Demonstrate pending, pass, refusal and stale evidence after edits. | Direct confirmation must reject missing or stale verification. |
+| KAN-4 AC3 | Mismatch clears selection and prevents a draft. | KAN-8 AC6 rejects direct confirmation with no effects. |
+| KAN-5 AC4 | Seeded records show completed lines once and exclude refusals. | KAN-8 AC7 proves exactly one live addition after retry. |
+| KAN-7 AC2–3 | Refusal and edit invalidation are enforced. | KAN-8 AC8 rejects bypass with missing, failed or stale evidence. |
 
-**Planning recommendation.** First consider bringing the smallest integrated confirmation path forward. If it cannot fit, agree a split before commitment, retain original AC references in linked follow-up work and re-estimate both parts. Otherwise leave the unsplit item open until its dependencies pass. No split, points or schedule change is made by this guide.
+Judge Sprint 1 against the revised criteria only. All three integrated checks remain mandatory for KAN-8. KAN-42 reviews existing security events independently of supply. The writer belongs to KAN-40, with enforcement in KAN-41 and transaction-specific checks in KAN-8.
 
 ## Design and documentation items
 
@@ -43,4 +43,4 @@ For a document, identify the audience, question, source materials, expected arte
 | Delivery | Repositories, estimate, owner, reviewer and target |
 | Decision | Ready or needs refinement, date, participants and reason |
 
-**Worked example, not a status change.** KAN-5 has a clear same-name case and a measurable history result. If the team cannot deliver KAN-8 or agree a split, the complete story should stay in refinement for that sprint. The earlier screen work may be reviewed independently.
+**Worked example.** KAN-5 needs KAN-4 and seeded same-name, completed and refused examples. Confirm the team can demonstrate isolation and filtering. Preserve the live retry check under KAN-8 AC7.
