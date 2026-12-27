@@ -1,12 +1,12 @@
 # Prescription Management System
 
-**Development database** · [KAN-87 local MySQL and Workbench](05-development-readiness/KAN-87-Local-MySQL.md) · [Deferred Azure hosting](05-development-readiness/KAN-87-Azure-Review.md)
+**Development database** · [KAN-87 local MySQL and Workbench](05-development-readiness/KAN-87-Local-MySQL.md) · [Deferred Azure hosting](05-development-readiness/KAN-87-Azure-Review.md) · [KAN-89 EF Core migration results](05-development-readiness/KAN-89-EF-MySQL.md)
 
 [KAN-85 · Independent development tools](05-development-readiness/KAN-85-Setup.md)
 
 [KAN-83 · Environment audit, task estimates and three-person plan](05-development-readiness/Foundation-audit.md)
 
-**27 December 2026** · [Jira status and sprint forecast](01-project-management/Refined-backlog.md) · 27 Done, 16 In Refinement, 1 In Review and 51 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 34 points in Sprint 1 and 36 in Sprint 2.
+**27 December 2026** · [Jira status and sprint forecast](01-project-management/Refined-backlog.md) · 28 Done, 16 In Refinement, 1 In Review and 50 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 31 points in Sprint 1 and 36 in Sprint 2.
 
 [Planning Kanban](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) · [Scrum board](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2) · [Sprint backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog)
 

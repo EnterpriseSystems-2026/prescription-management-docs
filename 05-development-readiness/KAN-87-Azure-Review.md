@@ -50,6 +50,6 @@
 - Prefer private routing with working DNS if already available. Otherwise require approval for [public access](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-networking-public) limited to the backend workstation’s current outbound IP. Never allow all Azure services or all internet addresses. Remove temporary exceptions after use.
 - Connect from the API host to the assigned server DNS name over TCP 3306. Require [TLS with CA and hostname verification](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/security-tls-how-to-connect). Verify the session cipher, confirm invalid server identity fails and check that an unapproved source cannot connect.
 - Keep credentials outside Git and browser code. Separate administration, migration and runtime grants. Confirm permitted reads and denied schema changes under the runtime identity. Capture only pass/fail evidence without secrets, hostnames or IPs.
-- Record server patch, InnoDB, character set, collation and time zone. Use an isolated disposable database with synthetic data for KAN-89. Test rollback and recovery before sharing results. Never reset a shared or demonstration target.
+- Record server patch, InnoDB, character set, collation and time zone. KAN-89 tested isolated local databases. Repeat the checks on the approved hosted target before deployment. Test rollback and recovery before sharing results. Never reset a shared or demonstration target.
 
 These hosted checks belong to KAN-93. No account, network, quota or resource changes were made during this review.

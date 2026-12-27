@@ -1,6 +1,6 @@
 # KAN-85 · Independent development tools
 
-**Development database** · [KAN-87 local MySQL and Workbench](KAN-87-Local-MySQL.md) · [Deferred Azure hosting](KAN-87-Azure-Review.md)
+**Development database** · [KAN-87 local MySQL and Workbench](KAN-87-Local-MySQL.md) · [Deferred Azure hosting](KAN-87-Azure-Review.md) · [KAN-89 EF Core migration results](KAN-89-EF-MySQL.md)
 
 **27 December 2026 · In Review** · [KAN-85](https://enterprisesystems-2026.atlassian.net/browse/KAN-85) · [Local database task](https://enterprisesystems-2026.atlassian.net/browse/KAN-87)
 
@@ -15,7 +15,7 @@ The backend workstation passed the local checks. A second machine still needs to
 | Node and package manager | Node.js 24.24.0 LTS, bundled npm 11.21.3 |
 | Resolution | API, DB, web and E2E folders each returned the same SDK, Node and npm versions from the persistent Windows environment. All four Git trees stayed clean. |
 | Local HTTPS | Trusted localhost certificate found. Expires 25 January 2027. Check renewal by 18 January and recheck trust before expiry. |
-| EF tools | Global dotnet-ef 10.0.2 still resolves. KAN-89 owns choosing matching local EF tools, Design and provider versions and proving migrations. |
+| EF tools | Global dotnet-ef 10.0.2 still resolves. KAN-89 verified a separate local tool manifest and matching EF 10.0.16 packages. |
 
 The [Microsoft SDK archive](https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-win-x64.zip) passed SHA-512 verification against [Microsoft release metadata](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/10.0/releases.json). The [Node Windows archive](https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip) passed the [published SHA-256 check](https://nodejs.org/dist/v24.24.0/SHASUMS256.txt). Windows reported valid signatures for both executables.
 
