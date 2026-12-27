@@ -10,20 +10,34 @@ The backend lead can continue independent workstation checks. Hold database crea
 |---|---|---|
 | Subscriptions and Education overview | Azure for Students was disabled and its free credit was exhausted. The displayed benefit expiry falls after the coursework deadline of 10 February 2027. | The existing benefit cannot fund this work. Expiry is separate from remaining credit. |
 | Quotas → Azure Database for MySQL flexible servers | Subscription and region selectors were disabled, both showing 0 of 0. | No quota figure was available. Do not infer zero vCores or assume capacity from a VM quota. |
-| Product and region | Microsoft lists [MySQL 8.4 as generally available](https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy) and [UK South as supported](https://learn.microsoft.com/en-us/azure/mysql/overview). | UK South is a pricing example. Subscription policy, regional capacity, exact patch and availability of the proposed size with 8.4 remain unverified. |
+| Product and region | Microsoft lists [MySQL 8.4 as generally available](https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy) and [Southeast Asia as supported](https://learn.microsoft.com/en-us/azure/mysql/overview). | Southeast Asia is the preferred region. Subscription policy, regional capacity, exact patch and availability of the proposed size with 8.4 remain unverified. |
 | Connectivity | No project server or approved endpoint was available for this review. | DNS, outbound TCP 3306, authenticated TLS, permissions and recovery remain untested. The workstation HTTPS certificate does not establish database trust. |
 
-## Indicative cost for one development server
+## Student allowance and Southeast Asia setup
 
-[Azure retail meters for UK South](https://prices.azure.com/api/retail/prices?$filter=armRegionName%20eq%20%27uksouth%27%20and%20serviceName%20eq%20%27Azure%20Database%20for%20MySQL%27%20and%20priceType%20eq%20%27Consumption%27) in USD, checked 27 December. Assume one Burstable B1ms server, [20 GiB provisioned](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-compute-storage), no high availability, seven days of locally redundant backups and no excess backup usage. No free allowance or discount assumed.
+**Target cost is USD 0 for the covered database meters only.** [Azure for Students](https://azure.microsoft.com/en-us/free/students) lists a 12-month MySQL Flexible Server benefit for eligible subscriptions. Check the remaining offer period and usage on the actual subscription. Creating a server does not restart the benefit.
 
-| Meter | Calculation | Monthly USD |
-|---|---|---:|
-| B1MS | 730 running hours × 0.019 | 13.87 |
-| Storage Data Stored | 20 × 0.133 per GB-month | 2.66 |
-| Base estimate | Compute plus storage | **16.53** |
+| Monthly allowance | Proposed development use |
+|---|---|
+| 750 Burstable B1ms hours | One Standard_B1ms server. A 31-day month uses 744 hours, leaving only six hours if no other instance uses the allowance. |
+| 32 GB database storage | Select 20 GiB if offered. Check the billed quantity and monitor growth. |
+| 32 GB backup storage | Use seven days of locally redundant backups. Monitor actual backup volume separately. |
 
-At 100 running hours with the same full month of storage, the base would be **USD 4.56**. Stopping compute leaves storage costs. Excess LRS backup storage costs USD 0.10 per GB-month. Additional IOPS, logs, network traffic, private connectivity, separate servers, App Service and taxes are outside this estimate. Reprice before approval using [Azure pricing](https://azure.microsoft.com/en-us/pricing/details/mysql/flexible-server/). No spend was authorised.
+### Azure portal steps
+
+1. Open [Azure portal](https://portal.azure.com/) → **Subscriptions**. Select an authorised **Active** Azure for Students subscription. If disabled, stop. If a teammate owns an eligible subscription, have them verify the offer and use named access for approved team work. Never share sign-in details.
+2. In **Education → Overview**, check the offer dates. In **Subscriptions → Overview → Top free services by usage → View all free services**, where available, check the MySQL Flexible Server compute, storage and backup meters and remaining quantities. If missing or unclear, confirm eligibility with Azure support before relying on zero cost. An active account or a credit balance alone is insufficient.
+3. In **Quotas → Azure Database for MySQL flexible servers**, select the subscription and **Southeast Asia**. Verify remaining capacity and permitted regions. Confirm the project prerequisites below before creating any resource group or server.
+4. After approval, search for **Azure Database for MySQL flexible servers** and open **Create**. Select an approved project resource group, a unique server name, **Southeast Asia**, **MySQL 8.4** and **Development**. Stop if any required option is unavailable.
+5. Open **Compute + storage**. Select **Burstable → Standard_B1ms** and the settings above. Keep high availability, geo-redundant backups and paid add-ons off. Check storage autogrowth and additional IOPS before proceeding. Keep the administrator credential in approved secret storage.
+6. On **Networking**, use the restricted connection plan below. Under **Review + create**, verify the exact subscription, region, engine, size, backups and network rules. A retail estimate or successful validation cannot confirm free eligibility. Stop before the final **Create** unless both the offer and provisioning approval are confirmed.
+7. After authorised creation, verify TLS and permissions below. Recheck [free usage](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/check-free-service-usage) and **Cost Management → Cost analysis** after usage posts and weekly thereafter. Review unexpected charges immediately. Budget alerts do not cap spending.
+
+[Microsoft portal walkthrough](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-deploy-on-azure-free-account) · [Student renewal and credit rules](https://learn.microsoft.com/en-us/azure/education-hub/faq)
+
+### Retail comparison if the allowance does not apply
+
+[Azure retail meters for Southeast Asia](https://prices.azure.com/api/retail/prices?$filter=armRegionName%20eq%20%27southeastasia%27%20and%20serviceName%20eq%20%27Azure%20Database%20for%20MySQL%27%20and%20priceType%20eq%20%27Consumption%27) on 27 December 2026 give **USD 21.74** for 730 hours at USD 0.026 plus 20 storage units at USD 0.138 per month. This excludes excess backups, IOPS, networking, logs, application hosting and taxes. This scenario is unapproved. If the offer is unavailable, pause and review funding.
 
 ## How to unblock the work
 
