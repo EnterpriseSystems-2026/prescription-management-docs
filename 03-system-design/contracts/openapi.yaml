@@ -1,0 +1,2645 @@
+openapi: 3.1.0
+info:
+  title: Drugs 4U staff API
+  version: 1.0.0-draft.1
+  description: KAN-37 design contract. Synthetic classroom examples only. No live server. Authentication and
+    authorisation follow KAN-36. See README.md for cross-field invariants, retry and error guidance.
+servers:
+  - url: /api/v1
+    description: Proposed same-origin prefix through Next.js
+tags:
+  - name: Staff sessions
+  - name: Customers
+  - name: Inventory
+  - name: Supply
+  - name: Reporting
+  - name: Audit
+security:
+  - staffSession: []
+paths:
+  /session/csrf:
+    get:
+      tags:
+        - Staff sessions
+      operationId: getCsrf
+      summary: Get an antiforgery token
+      description: Bootstrap before sign-in or refresh after cookie rotation. Bind the token to the browser
+        session. No business access.
+      x-jira:
+        - KAN-36
+      x-access:
+        - public
+      responses:
+        "200":
+          description: Get an antiforgery token
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+            Set-Cookie:
+              description: Issue, rotate or expire the opaque staff cookie. Secure, HttpOnly, SameSite=Lax, Path=/, no
+                Domain.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 2048
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Csrf"
+              example:
+                token: fictional-token
+        "400":
+          $ref: "#/components/responses/Error400"
+        "503":
+          $ref: "#/components/responses/Error503"
+      security: []
+  /session:
+    post:
+      tags:
+        - Staff sessions
+      operationId: login
+      summary: Authenticate staff
+      description: Verify credentials, origin and antiforgery proof. Return current grants without activating any.
+        Use one failure message for unknown, disabled and invalid accounts.
+      x-jira:
+        - KAN-36
+      x-access:
+        - public
+      responses:
+        "200":
+          description: Authenticate staff
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+            Set-Cookie:
+              description: Issue, rotate or expire the opaque staff cookie. Secure, HttpOnly, SameSite=Lax, Path=/, no
+                Domain.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 2048
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+              example:
+                staffId: S001
+                displayName: Alex Staff
+                contextVersion: 1
+                grants:
+                  - grantId: G1
+                    role: counter
+                    storeId: A
+                active: []
+                expiresAt: 2027-01-15T17:00:00Z
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "422":
+          $ref: "#/components/responses/Error422"
+        "429":
+          $ref: "#/components/responses/Error429"
+        "503":
+          $ref: "#/components/responses/Error503"
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/Csrf"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Credentials"
+            example:
+              username: s001.example
+              password: example-only
+    get:
+      tags:
+        - Staff sessions
+      operationId: getSession
+      summary: Read current session and grants
+      description: Return the live version and scope even before workspace selection. Reload this after a stale
+        context. Never renew idle time by polling.
+      x-jira:
+        - KAN-36
+      x-access:
+        - staff
+      responses:
+        "200":
+          description: Read current session and grants
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+              examples:
+                standard:
+                  value:
+                    staffId: S001
+                    displayName: Alex Staff
+                    contextVersion: 1
+                    grants:
+                      - grantId: G1
+                        role: counter
+                        storeId: A
+                    active: []
+                    expiresAt: 2027-01-15T17:00:00Z
+                inventory:
+                  value:
+                    staffId: S005
+                    displayName: Test inventory
+                    contextVersion: 2
+                    grants:
+                      - grantId: S005G0
+                        role: inventory
+                        storeId: B
+                    active:
+                      - S005G0
+                    expiresAt: 2027-01-15T17:00:00Z
+                manager:
+                  value:
+                    staffId: S006
+                    displayName: Test manager
+                    contextVersion: 2
+                    grants:
+                      - grantId: S006G0
+                        role: manager
+                        storeId: A
+                      - grantId: S006G1
+                        role: manager
+                        storeId: B
+                    active:
+                      - S006G0
+                      - S006G1
+                    expiresAt: 2027-01-15T17:00:00Z
+                administrator:
+                  value:
+                    staffId: S009
+                    displayName: Test administrator
+                    contextVersion: 2
+                    grants:
+                      - grantId: S009G0
+                        role: administrator
+                        storeId: null
+                    active:
+                      - S009G0
+                    expiresAt: 2027-01-15T17:00:00Z
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "503":
+          $ref: "#/components/responses/Error503"
+  /session/workspace:
+    put:
+      tags:
+        - Staff sessions
+      operationId: chooseWorkspace
+      summary: Select a current grant set
+      description: Recheck ownership, dates and one role. One store for counter or inventory, a granted subset for
+        manager, or one organisation grant for administrator. Rotate handle, increment context version and
+        clear customer match. Require a current context version.
+      x-jira:
+        - KAN-36
+      x-access:
+        - staff
+      responses:
+        "200":
+          description: Select a current grant set
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+            Set-Cookie:
+              description: Issue, rotate or expire the opaque staff cookie. Secure, HttpOnly, SameSite=Lax, Path=/, no
+                Domain.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 2048
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+              example:
+                staffId: S001
+                displayName: Alex Staff
+                contextVersion: 2
+                grants:
+                  - grantId: G1
+                    role: counter
+                    storeId: A
+                active:
+                  - G1
+                expiresAt: 2027-01-15T17:00:00Z
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "422":
+          $ref: "#/components/responses/Error422"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Csrf"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Choice"
+            example:
+              grantIds:
+                - G1
+  /session/logout:
+    post:
+      tags:
+        - Staff sessions
+      operationId: logout
+      summary: Revoke this browser session
+      description: Revoke across tabs and expire the cookie. On an unconfirmed response lock the screen locally. A
+        new session never repeats a prior supply.
+      x-jira:
+        - KAN-36
+      x-access:
+        - staff
+      responses:
+        "204":
+          description: Session revoked
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+            Set-Cookie:
+              description: Issue, rotate or expire the opaque staff cookie. Secure, HttpOnly, SameSite=Lax, Path=/, no
+                Domain.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 2048
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Csrf"
+  /customers/{customerId}:
+    get:
+      tags:
+        - Customers
+      operationId: getCustomer
+      summary: Read a verified profile
+      description: Require the same active match, customer, staff assignment and request context. Never return the
+        stored answers before matching. Derive age at the store business date. Require a current context
+        version.
+      x-jira:
+        - KAN-4
+        - KAN-5
+        - KAN-36
+      x-access:
+        - counter
+      responses:
+        "200":
+          description: Read a verified profile
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+              example:
+                customerId: C001
+                name: Alex Example
+                birthDate: 2000-01-15
+                address: 14 Example Street, Testford
+                age: 27
+                active: true
+                allergies:
+                  reviewedAt: 2027-01-15T09:12:43Z
+                  status: recorded
+                  entries:
+                    - Example A
+                conditions:
+                  reviewedAt: 2027-01-15T09:12:43Z
+                  status: recorded
+                  entries:
+                    - Example B
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "404":
+          $ref: "#/components/responses/Error404"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Customer"
+        - $ref: "#/components/parameters/Encounter"
+  /customers/{customerId}/medication-history:
+    get:
+      tags:
+        - Customers
+      operationId: getHistory
+      summary: Read verified medication history
+      description: Check the encounter again. Combine prior records and completed lines across stores for this
+        customer only, once per source. Exclude refusals. Distinguish an absent review from a reviewed empty
+        result. Require a current context version.
+      x-jira:
+        - KAN-5
+        - KAN-36
+      x-access:
+        - counter
+      responses:
+        "200":
+          description: Read verified medication history
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/History"
+              example:
+                status: recorded
+                reviewedAt: 2027-01-15T09:12:43Z
+                entries:
+                  - source: prior
+                    reference: H02
+                    medicineName: Sample item M102
+                    takenOn: 2026-12-04
+                  - source: prior
+                    reference: H01
+                    medicineName: Sample item M103
+                    takenOn: 2026-10-21
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "404":
+          $ref: "#/components/responses/Error404"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Customer"
+        - $ref: "#/components/parameters/Encounter"
+  /stores/{storeId}/availability:
+    get:
+      tags:
+        - Inventory
+      operationId: getAvailability
+      summary: Inspect usable units and warning
+      description: Scope to the selected store. No batch details. Zero stock is a valid result. Unknown medicine
+        returns 404. Return text below ten even when no usable units remain. Require a current context
+        version.
+      x-jira:
+        - KAN-6
+        - KAN-7
+        - KAN-9
+        - KAN-36
+      x-access:
+        - counter
+        - inventory
+        - manager
+        - administrator
+      responses:
+        "200":
+          description: Inspect usable units and warning
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Availability"
+              example:
+                storeId: A
+                medicineId: M101
+                medicineName: Sample item M101
+                usableUnits: 10
+                lowStock: false
+                warningText: null
+                businessDate: 2027-01-15
+                dobCheck: true
+                availability: available
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "404":
+          $ref: "#/components/responses/Error404"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Store"
+        - $ref: "#/components/parameters/Medicine"
+  /stores/{storeId}/inventory:
+    get:
+      tags:
+        - Inventory
+      operationId: getInventory
+      summary: Inspect batches and expiry
+      description: Authorise before reading. Include expired batches in physical units only. Distinguish
+        expiredOnly from outOfStock and unknownMedicine. Exclude customer fields. Require a current context
+        version.
+      x-jira:
+        - KAN-6
+        - KAN-9
+        - KAN-36
+      x-access:
+        - inventory
+        - manager
+        - administrator
+      responses:
+        "200":
+          description: Inspect batches and expiry
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Batches"
+              example:
+                summary:
+                  storeId: A
+                  medicineId: M101
+                  medicineName: Sample item M101
+                  usableUnits: 10
+                  lowStock: false
+                  warningText: null
+                  businessDate: 2027-01-15
+                  dobCheck: true
+                  availability: available
+                physicalUnits: 15
+                batches:
+                  - batchId: A0
+                    lotCode: LOT-A0
+                    expiresOn: 2027-01-14
+                    onHand: 5
+                    usableUnits: 0
+                  - batchId: A1
+                    lotCode: LOT-A1
+                    expiresOn: 2027-01-31
+                    onHand: 4
+                    usableUnits: 4
+                  - batchId: A2
+                    lotCode: LOT-A2
+                    expiresOn: 2027-02-28
+                    onHand: 6
+                    usableUnits: 6
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "404":
+          $ref: "#/components/responses/Error404"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Store"
+        - $ref: "#/components/parameters/Medicine"
+  /prescriptions:
+    post:
+      tags:
+        - Supply
+      operationId: openRequest
+      summary: Match the customer and open a draft
+      description: Use the active counter store and supplied answers. Invalidate the previous encounter first.
+        Unknown, inactive and mismatched customers receive the same matchFailed with no profile or draft. On
+        success record the initial customer match for revision one. No stock reservation. Require a current
+        context version.
+      x-jira:
+        - KAN-4
+        - KAN-5
+        - KAN-36
+      x-access:
+        - counter
+      responses:
+        "201":
+          description: Match the customer and open a draft
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+            Location:
+              description: URI of the draft
+              schema:
+                type: string
+                format: uri-reference
+              example: /api/v1/prescriptions/R101
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Request"
+              example:
+                requestId: R101
+                customerId: C001
+                storeId: A
+                revision: 1
+                state: draft
+                line: null
+                next: selectItem
+                receipt: null
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "422":
+          $ref: "#/components/responses/Error422"
+        "429":
+          $ref: "#/components/responses/Error429"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Csrf"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Match"
+            example:
+              customerId: C001
+              name: Alex Example
+              birthDate: 2000-01-15
+  /prescriptions/{requestId}:
+    get:
+      tags:
+        - Supply
+      operationId: getRequest
+      summary: Check status and recover the receipt
+      description: Require current counter authority at the original store. Return an existing frozen receipt
+        without a new supply. If the writer is unresolved return savePending. A timeout is never evidence of
+        rollback. Require a current context version.
+      x-jira:
+        - KAN-8
+        - KAN-9
+        - KAN-36
+      x-access:
+        - counter
+      responses:
+        "200":
+          description: Check status and recover the receipt
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Request"
+              example:
+                requestId: R101
+                customerId: C001
+                storeId: A
+                revision: 2
+                state: completed
+                line:
+                  medicineId: M101
+                  units: 1
+                next: receipt
+                receipt:
+                  receiptRef: P101
+                  requestId: R101
+                  revision: 2
+                  customerId: C001
+                  storeId: A
+                  completedAt: 2027-01-15T09:12:43Z
+                  lines:
+                    - medicineId: M101
+                      units: 1
+                      usableBefore: 10
+                      usableAfter: 9
+                      lowStock: true
+                      warningText: Store A · M101 · 9 usable units remaining
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "404":
+          $ref: "#/components/responses/Error404"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Request"
+    patch:
+      tags:
+        - Supply
+      operationId: editRequest
+      summary: Select or replace the whole line
+      description: One line in this release. Check quantity and availability before saving. First selection
+        advances to revision two with a current match rechecked. Subsequent changes return to draft and
+        require customerMatch at the new revision. Reject an edit of a closed request. Require a current
+        context version.
+      x-jira:
+        - KAN-6
+        - KAN-7
+        - KAN-8
+      x-access:
+        - counter
+      responses:
+        "200":
+          description: Select or replace the whole line
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Request"
+              examples:
+                standard:
+                  value:
+                    requestId: R101
+                    customerId: C001
+                    storeId: A
+                    revision: 2
+                    state: pendingId
+                    line:
+                      medicineId: M101
+                      units: 1
+                    next: productDob
+                    receipt: null
+                unflagged:
+                  value:
+                    requestId: R101
+                    customerId: C001
+                    storeId: A
+                    revision: 2
+                    state: ready
+                    line:
+                      medicineId: M102
+                      units: 1
+                    next: confirm
+                    receipt: null
+                edited:
+                  value:
+                    requestId: R101
+                    customerId: C001
+                    storeId: A
+                    revision: 3
+                    state: draft
+                    line:
+                      medicineId: M101
+                      units: 2
+                    next: matchAgain
+                    receipt: null
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "404":
+          $ref: "#/components/responses/Error404"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "422":
+          $ref: "#/components/responses/Error422"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Csrf"
+        - $ref: "#/components/parameters/Request"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Edit"
+            example:
+              expectedRevision: 1
+              medicineId: M101
+              units: 1
+  /prescriptions/{requestId}/verifications:
+    post:
+      tags:
+        - Supply
+      operationId: verifyRequest
+      summary: Recheck customer or record product evidence
+      description: After a change, compare supplied customer answers on the server. Re-evaluate the current rule.
+        Only a flagged line in pendingId accepts productDob. A fail or unavailable outcome closes as
+        refused. Never accept document images or client-declared customer passes. Require a current context
+        version.
+      x-jira:
+        - KAN-4
+        - KAN-7
+        - KAN-8
+      x-access:
+        - counter
+      responses:
+        "200":
+          description: Recheck customer or record product evidence
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Request"
+              examples:
+                standard:
+                  value:
+                    requestId: R101
+                    customerId: C001
+                    storeId: A
+                    revision: 2
+                    state: ready
+                    line:
+                      medicineId: M101
+                      units: 1
+                    next: confirm
+                    receipt: null
+                refused:
+                  value:
+                    requestId: R101
+                    customerId: C001
+                    storeId: A
+                    revision: 2
+                    state: refused
+                    line:
+                      medicineId: M101
+                      units: 1
+                    next: stop
+                    receipt: null
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "404":
+          $ref: "#/components/responses/Error404"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "422":
+          $ref: "#/components/responses/Error422"
+        "429":
+          $ref: "#/components/responses/Error429"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Csrf"
+        - $ref: "#/components/parameters/Request"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Verification"
+            examples:
+              pass:
+                value:
+                  expectedRevision: 2
+                  type: productDob
+                  outcome: pass
+              unavailable:
+                value:
+                  expectedRevision: 2
+                  type: productDob
+                  outcome: unavailable
+              recheck:
+                value:
+                  expectedRevision: 3
+                  type: customerMatch
+                  name: Alex Example
+                  birthDate: 2000-01-15
+  /prescriptions/{requestId}/confirm:
+    post:
+      tags:
+        - Supply
+      operationId: confirmRequest
+      summary: Confirm once or recover the same receipt
+      description: Require ready, current authority, revision, match and evidence. Recheck stock while locked.
+        Commit deductions, receipt, snapshot and audit together. A repeat for the completed revision returns
+        the original receipt after reauthorisation. Reconcile by request ID after timeout. Require a current
+        context version.
+      x-jira:
+        - KAN-7
+        - KAN-8
+        - KAN-9
+        - KAN-36
+      x-access:
+        - counter
+      responses:
+        "200":
+          description: Confirm once or recover the same receipt
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Receipt"
+              example:
+                receiptRef: P101
+                requestId: R101
+                revision: 2
+                customerId: C001
+                storeId: A
+                completedAt: 2027-01-15T09:12:43Z
+                lines:
+                  - medicineId: M101
+                    units: 1
+                    usableBefore: 10
+                    usableAfter: 9
+                    lowStock: true
+                    warningText: Store A · M101 · 9 usable units remaining
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "404":
+          $ref: "#/components/responses/Error404"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "422":
+          $ref: "#/components/responses/Error422"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Csrf"
+        - $ref: "#/components/parameters/Request"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Revision"
+            example:
+              expectedRevision: 2
+  /prescriptions/{requestId}/cancel:
+    post:
+      tags:
+        - Supply
+      operationId: cancelRequest
+      summary: Cancel an open request
+      description: Require current store authority, revision and a known outcome. Never cancel a completed,
+        refused or unresolved attempt. No deduction. Require a current context version.
+      x-jira:
+        - KAN-4
+        - KAN-7
+        - KAN-8
+      x-access:
+        - counter
+      responses:
+        "200":
+          description: Cancel an open request
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Request"
+              example:
+                requestId: R101
+                customerId: C001
+                storeId: A
+                revision: 2
+                state: cancelled
+                line:
+                  medicineId: M101
+                  units: 1
+                next: stop
+                receipt: null
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "404":
+          $ref: "#/components/responses/Error404"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "422":
+          $ref: "#/components/responses/Error422"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Csrf"
+        - $ref: "#/components/parameters/Request"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Revision"
+            example:
+              expectedRevision: 2
+  /reports/prescriptions:
+    get:
+      tags:
+        - Reporting
+      operationId: listPrescriptions
+      summary: Reconcile completed prescriptions
+      description: Limit authorised stores before filtering. Use inclusive store-local dates. Reject reversed
+        dates. Count distinct references and sum matching lines across all pages. No clinical details.
+        Require a current context version.
+      x-jira:
+        - KAN-10
+        - KAN-36
+      x-access:
+        - manager
+        - administrator
+      responses:
+        "200":
+          description: Reconcile completed prescriptions
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+              examples:
+                standard:
+                  value:
+                    filters:
+                      storeIds:
+                        - A
+                        - B
+                      from: 2027-01-15
+                      to: 2027-01-15
+                      customerId: C001
+                      medicineId: M101
+                    totalPrescriptions: 1
+                    totalUnits: 1
+                    totalRows: 1
+                    page: 1
+                    pageSize: 25
+                    rows:
+                      - receiptRef: P01
+                        completedAt: 2027-01-15T00:00:00Z
+                        storeId: A
+                        customerId: C001
+                        medicineId: M101
+                        units: 1
+                empty:
+                  value:
+                    filters:
+                      storeIds:
+                        - A
+                        - B
+                      from: 2027-01-15
+                      to: 2027-01-15
+                      customerId: C001
+                      medicineId: M102
+                    totalPrescriptions: 0
+                    totalUnits: 0
+                    totalRows: 0
+                    page: 1
+                    pageSize: 25
+                    rows: []
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "422":
+          $ref: "#/components/responses/Error422"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Stores"
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+        - $ref: "#/components/parameters/ByCustomer"
+        - $ref: "#/components/parameters/ByMedicine"
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/Size"
+  /audit-events:
+    get:
+      tags:
+        - Audit
+      operationId: listAuditEvents
+      summary: Review a bounded audit page
+      description: Current organisation grant only. Limit the time window and append a separate review event
+        before release. No raw credentials, medical data or unrestricted payloads. No audit update or delete
+        operation. Require a current context version.
+      x-jira:
+        - KAN-36
+      x-access:
+        - administrator
+      responses:
+        "200":
+          description: Review a bounded audit page
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditPage"
+              example:
+                page: 1
+                pageSize: 25
+                totalRows: 1
+                events:
+                  - eventId: E602
+                    atUtc: 2027-01-15T09:12:43Z
+                    actorStaffId: S005
+                    role: inventory
+                    storeIds:
+                      - B
+                    action: HistoryRead
+                    outcome: denied
+                    reason: ROLE_DENIED
+                    targetRef: null
+                    correlationId: C84
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "422":
+          $ref: "#/components/responses/Error422"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Start"
+        - $ref: "#/components/parameters/End"
+        - $ref: "#/components/parameters/Action"
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/Size"
+components:
+  securitySchemes:
+    staffSession:
+      type: apiKey
+      in: cookie
+      name: __Host-pms
+      description: Opaque API-managed session. Secure, HttpOnly, SameSite=Lax, Path=/, no Domain. Authorise every
+        request.
+  parameters:
+    Context:
+      name: X-Context-Version
+      in: header
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 2147483647
+      description: Use the active version from the session. A stale tab must reload.
+    Csrf:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 512
+      description: Antiforgery token from the latest bootstrap. Refresh after session rotation.
+    Request:
+      name: requestId
+      in: path
+      required: true
+      schema:
+        $ref: "#/components/schemas/Identifier"
+      description: Stable request reference, distinct from the receipt.
+    Store:
+      name: storeId
+      in: path
+      required: true
+      schema:
+        $ref: "#/components/schemas/Identifier"
+      description: Store within the active scope.
+    Customer:
+      name: customerId
+      in: path
+      required: true
+      schema:
+        $ref: "#/components/schemas/Identifier"
+      description: Must match the active verified encounter.
+    Encounter:
+      name: X-Request-Id
+      in: header
+      required: true
+      schema:
+        $ref: "#/components/schemas/Identifier"
+      description: Request bound to the verified encounter and current context.
+    Medicine:
+      name: medicineId
+      in: query
+      required: true
+      schema:
+        $ref: "#/components/schemas/Identifier"
+      description: Catalogue reference.
+    Page:
+      name: page
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 2147483647
+        default: 1
+      description: One-based page.
+    Size:
+      name: pageSize
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 25
+      description: Rows per page.
+    From:
+      name: from
+      in: query
+      required: false
+      schema:
+        type: string
+        format: date
+      description: Inclusive local start date.
+    To:
+      name: to
+      in: query
+      required: false
+      schema:
+        type: string
+        format: date
+      description: Inclusive local end date.
+    Stores:
+      name: storeId
+      in: query
+      required: false
+      schema:
+        type: array
+        minItems: 1
+        maxItems: 100
+        items:
+          $ref: "#/components/schemas/Identifier"
+        uniqueItems: true
+      description: Repeat for several stores. Omit for all permitted stores. Reject any ungranted selection.
+      style: form
+      explode: true
+    ByCustomer:
+      name: customerId
+      in: query
+      required: false
+      schema:
+        $ref: "#/components/schemas/Identifier"
+      description: Exact customer ID.
+    ByMedicine:
+      name: medicineId
+      in: query
+      required: false
+      schema:
+        $ref: "#/components/schemas/Identifier"
+      description: Exact medicine ID.
+    Start:
+      name: start
+      in: query
+      required: true
+      schema:
+        type: string
+        format: date-time
+      description: Inclusive UTC start.
+    End:
+      name: end
+      in: query
+      required: true
+      schema:
+        type: string
+        format: date-time
+      description: Exclusive UTC end. Maximum window 31 days.
+    Action:
+      name: action
+      in: query
+      required: false
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 64
+      description: Optional audit action code.
+  responses:
+    Error400:
+      description: Malformed request
+      headers:
+        Cache-Control:
+          description: Do not cache protected or session data.
+          schema:
+            type: string
+            enum:
+              - no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          examples:
+            invalidRequest:
+              value:
+                type: urn:drugs4u:problem:invalidRequest
+                title: Malformed request
+                status: 400
+                code: invalidRequest
+                correlationId: C84
+    Error401:
+      description: Missing, expired or invalid credentials
+      headers:
+        Cache-Control:
+          description: Do not cache protected or session data.
+          schema:
+            type: string
+            enum:
+              - no-store
+        WWW-Authenticate:
+          description: Session challenge
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 128
+          example: Session realm="staff"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          examples:
+            unauthenticated:
+              value:
+                type: urn:drugs4u:problem:unauthenticated
+                title: Missing, expired or invalid credentials
+                status: 401
+                code: unauthenticated
+                correlationId: C84
+    Error403:
+      description: Role, store, encounter or antiforgery check denied
+      headers:
+        Cache-Control:
+          description: Do not cache protected or session data.
+          schema:
+            type: string
+            enum:
+              - no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          examples:
+            accessDenied:
+              value:
+                type: urn:drugs4u:problem:accessDenied
+                title: Role, store, encounter or antiforgery check denied
+                status: 403
+                code: accessDenied
+                correlationId: C84
+            matchFailed:
+              value:
+                type: urn:drugs4u:problem:matchFailed
+                title: Role, store, encounter or antiforgery check denied
+                status: 403
+                code: matchFailed
+                correlationId: C84
+            contextRevoked:
+              value:
+                type: urn:drugs4u:problem:contextRevoked
+                title: Role, store, encounter or antiforgery check denied
+                status: 403
+                code: contextRevoked
+                correlationId: C84
+    Error404:
+      description: Unknown or concealed resource
+      headers:
+        Cache-Control:
+          description: Do not cache protected or session data.
+          schema:
+            type: string
+            enum:
+              - no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          examples:
+            notFound:
+              value:
+                type: urn:drugs4u:problem:notFound
+                title: Unknown or concealed resource
+                status: 404
+                code: notFound
+                correlationId: C84
+            unknownMedicine:
+              value:
+                type: urn:drugs4u:problem:unknownMedicine
+                title: Unknown or concealed resource
+                status: 404
+                code: unknownMedicine
+                correlationId: C84
+    Error409:
+      description: Resolve state before another write
+      headers:
+        Cache-Control:
+          description: Do not cache protected or session data.
+          schema:
+            type: string
+            enum:
+              - no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          examples:
+            staleRevision:
+              value:
+                type: urn:drugs4u:problem:staleRevision
+                title: Resolve state before another write
+                status: 409
+                code: staleRevision
+                correlationId: C84
+            staleContext:
+              value:
+                type: urn:drugs4u:problem:staleContext
+                title: Resolve state before another write
+                status: 409
+                code: staleContext
+                correlationId: C84
+            notReady:
+              value:
+                type: urn:drugs4u:problem:notReady
+                title: Resolve state before another write
+                status: 409
+                code: notReady
+                correlationId: C84
+            insufficientStock:
+              value:
+                type: urn:drugs4u:problem:insufficientStock
+                title: Resolve state before another write
+                status: 409
+                code: insufficientStock
+                correlationId: C84
+            ruleChanged:
+              value:
+                type: urn:drugs4u:problem:ruleChanged
+                title: Resolve state before another write
+                status: 409
+                code: ruleChanged
+                correlationId: C84
+            terminalState:
+              value:
+                type: urn:drugs4u:problem:terminalState
+                title: Resolve state before another write
+                status: 409
+                code: terminalState
+                correlationId: C84
+            savePending:
+              value:
+                type: urn:drugs4u:problem:savePending
+                title: Resolve state before another write
+                status: 409
+                code: savePending
+                correlationId: C84
+    Error422:
+      description: Correct the indicated input
+      headers:
+        Cache-Control:
+          description: Do not cache protected or session data.
+          schema:
+            type: string
+            enum:
+              - no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          examples:
+            invalidQuantity:
+              value:
+                type: urn:drugs4u:problem:invalidQuantity
+                title: Correct the indicated input
+                status: 422
+                code: invalidQuantity
+                correlationId: C84
+            invalidDates:
+              value:
+                type: urn:drugs4u:problem:invalidDates
+                title: Correct the indicated input
+                status: 422
+                code: invalidDates
+                correlationId: C84
+            invalidInput:
+              value:
+                type: urn:drugs4u:problem:invalidInput
+                title: Correct the indicated input
+                status: 422
+                code: invalidInput
+                correlationId: C84
+    Error429:
+      description: Wait before retrying
+      headers:
+        Cache-Control:
+          description: Do not cache protected or session data.
+          schema:
+            type: string
+            enum:
+              - no-store
+        Retry-After:
+          description: Seconds to wait
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          examples:
+            rateLimited:
+              value:
+                type: urn:drugs4u:problem:rateLimited
+                title: Wait before retrying
+                status: 429
+                code: rateLimited
+                correlationId: C84
+    Error503:
+      description: Service unavailable. Reconcile an uncertain save before retrying.
+      headers:
+        Cache-Control:
+          description: Do not cache protected or session data.
+          schema:
+            type: string
+            enum:
+              - no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          examples:
+            unavailable:
+              value:
+                type: urn:drugs4u:problem:unavailable
+                title: Service unavailable. Reconcile an uncertain save before retrying.
+                status: 503
+                code: unavailable
+                correlationId: C84
+            outcomeUnknown:
+              value:
+                type: urn:drugs4u:problem:outcomeUnknown
+                title: Service unavailable. Reconcile an uncertain save before retrying.
+                status: 503
+                code: outcomeUnknown
+                correlationId: C84
+            rolledBack:
+              value:
+                type: urn:drugs4u:problem:rolledBack
+                title: Service unavailable. Reconcile an uncertain save before retrying.
+                status: 503
+                code: rolledBack
+                correlationId: C84
+            auditUnavailable:
+              value:
+                type: urn:drugs4u:problem:auditUnavailable
+                title: Service unavailable. Reconcile an uncertain save before retrying.
+                status: 503
+                code: auditUnavailable
+                correlationId: C84
+  schemas:
+    Identifier:
+      type: string
+      minLength: 1
+      maxLength: 64
+      pattern: ^[A-Za-z0-9][A-Za-z0-9_-]*$
+      description: Opaque, case-sensitive reference. Never infer permission from the value.
+    Csrf:
+      type: object
+      additionalProperties: false
+      required:
+        - token
+      properties:
+        token:
+          type: string
+          minLength: 1
+          maxLength: 512
+    Credentials:
+      type: object
+      additionalProperties: false
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: \S
+        password:
+          type: string
+          minLength: 1
+          maxLength: 256
+          format: password
+          writeOnly: true
+    Grant:
+      type: object
+      additionalProperties: false
+      required:
+        - grantId
+        - role
+        - storeId
+      properties:
+        grantId:
+          $ref: "#/components/schemas/Identifier"
+        role:
+          type: string
+          enum:
+            - counter
+            - inventory
+            - manager
+            - administrator
+        storeId:
+          oneOf:
+            - $ref: "#/components/schemas/Identifier"
+            - type: "null"
+      allOf:
+        - if:
+            properties:
+              role:
+                const: administrator
+          then:
+            properties:
+              storeId:
+                type: "null"
+        - if:
+            properties:
+              role:
+                not:
+                  const: administrator
+          then:
+            properties:
+              storeId:
+                $ref: "#/components/schemas/Identifier"
+    Choice:
+      type: object
+      additionalProperties: false
+      required:
+        - grantIds
+      properties:
+        grantIds:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/Identifier"
+          uniqueItems: true
+    Session:
+      type: object
+      additionalProperties: false
+      required:
+        - staffId
+        - displayName
+        - contextVersion
+        - grants
+        - active
+        - expiresAt
+      properties:
+        staffId:
+          $ref: "#/components/schemas/Identifier"
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 150
+        contextVersion:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        grants:
+          type: array
+          minItems: 0
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/Grant"
+        active:
+          type: array
+          minItems: 0
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/Identifier"
+          uniqueItems: true
+        expiresAt:
+          type: string
+          format: date-time
+      description: An empty active list permits session management only. Every active grant ID belongs to this
+        staff identity and a single role.
+    Match:
+      type: object
+      additionalProperties: false
+      required:
+        - customerId
+        - name
+        - birthDate
+      properties:
+        customerId:
+          $ref: "#/components/schemas/Identifier"
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          pattern: \S
+        birthDate:
+          type: string
+          format: date
+    Customer:
+      type: object
+      additionalProperties: false
+      required:
+        - customerId
+        - name
+        - birthDate
+        - address
+        - age
+        - active
+        - allergies
+        - conditions
+      properties:
+        customerId:
+          $ref: "#/components/schemas/Identifier"
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          pattern: \S
+        birthDate:
+          type: string
+          format: date
+        address:
+          type: string
+          minLength: 1
+          maxLength: 300
+        age:
+          type: integer
+          minimum: 0
+          maximum: 150
+        active:
+          type: boolean
+        allergies:
+          type: object
+          additionalProperties: false
+          required:
+            - reviewedAt
+            - status
+            - entries
+          properties:
+            reviewedAt:
+              oneOf:
+                - type: string
+                  format: date-time
+                - type: "null"
+            status:
+              type: string
+              enum:
+                - unknown
+                - reviewedEmpty
+                - recorded
+            entries:
+              type: array
+              minItems: 0
+              items:
+                type: string
+                minLength: 1
+                maxLength: 160
+          allOf:
+            - if:
+                properties:
+                  status:
+                    const: unknown
+              then:
+                properties:
+                  entries:
+                    maxItems: 0
+                  reviewedAt:
+                    type: "null"
+            - if:
+                properties:
+                  status:
+                    const: reviewedEmpty
+              then:
+                properties:
+                  entries:
+                    maxItems: 0
+                  reviewedAt:
+                    type: string
+            - if:
+                properties:
+                  status:
+                    const: recorded
+              then:
+                properties:
+                  entries:
+                    minItems: 1
+        conditions:
+          type: object
+          additionalProperties: false
+          required:
+            - reviewedAt
+            - status
+            - entries
+          properties:
+            reviewedAt:
+              oneOf:
+                - type: string
+                  format: date-time
+                - type: "null"
+            status:
+              type: string
+              enum:
+                - unknown
+                - reviewedEmpty
+                - recorded
+            entries:
+              type: array
+              minItems: 0
+              items:
+                type: string
+                minLength: 1
+                maxLength: 300
+          allOf:
+            - if:
+                properties:
+                  status:
+                    const: unknown
+              then:
+                properties:
+                  entries:
+                    maxItems: 0
+                  reviewedAt:
+                    type: "null"
+            - if:
+                properties:
+                  status:
+                    const: reviewedEmpty
+              then:
+                properties:
+                  entries:
+                    maxItems: 0
+                  reviewedAt:
+                    type: string
+            - if:
+                properties:
+                  status:
+                    const: recorded
+              then:
+                properties:
+                  entries:
+                    minItems: 1
+    History:
+      type: object
+      additionalProperties: false
+      required:
+        - reviewedAt
+        - status
+        - entries
+      properties:
+        reviewedAt:
+          oneOf:
+            - type: string
+              format: date-time
+            - type: "null"
+        status:
+          type: string
+          enum:
+            - unknown
+            - reviewedEmpty
+            - recorded
+        entries:
+          type: array
+          minItems: 0
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - source
+              - reference
+              - medicineName
+              - takenOn
+            properties:
+              source:
+                type: string
+                enum:
+                  - prior
+                  - completed
+              reference:
+                $ref: "#/components/schemas/Identifier"
+              medicineName:
+                type: string
+                minLength: 1
+                maxLength: 150
+              takenOn:
+                oneOf:
+                  - type: string
+                    format: date
+                  - type: "null"
+      allOf:
+        - if:
+            properties:
+              status:
+                const: unknown
+          then:
+            properties:
+              entries:
+                maxItems: 0
+              reviewedAt:
+                type: "null"
+        - if:
+            properties:
+              status:
+                const: reviewedEmpty
+          then:
+            properties:
+              entries:
+                maxItems: 0
+              reviewedAt:
+                type: string
+        - if:
+            properties:
+              status:
+                const: recorded
+          then:
+            properties:
+              entries:
+                minItems: 1
+    Availability:
+      type: object
+      additionalProperties: false
+      required:
+        - storeId
+        - medicineId
+        - usableUnits
+        - lowStock
+        - warningText
+        - medicineName
+        - businessDate
+        - dobCheck
+        - availability
+      properties:
+        storeId:
+          $ref: "#/components/schemas/Identifier"
+        medicineId:
+          $ref: "#/components/schemas/Identifier"
+        usableUnits:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        lowStock:
+          type: boolean
+        warningText:
+          oneOf:
+            - type: string
+              minLength: 1
+              maxLength: 200
+            - type: "null"
+        medicineName:
+          type: string
+          minLength: 1
+          maxLength: 150
+        businessDate:
+          type: string
+          format: date
+        dobCheck:
+          type: boolean
+        availability:
+          type: string
+          enum:
+            - available
+            - expiredOnly
+            - outOfStock
+      allOf:
+        - if:
+            properties:
+              usableUnits:
+                maximum: 9
+          then:
+            properties:
+              lowStock:
+                const: true
+              warningText:
+                type: string
+        - if:
+            properties:
+              usableUnits:
+                minimum: 10
+          then:
+            properties:
+              lowStock:
+                const: false
+              warningText:
+                type: "null"
+        - if:
+            properties:
+              usableUnits:
+                const: 0
+          then:
+            properties:
+              availability:
+                enum:
+                  - expiredOnly
+                  - outOfStock
+        - if:
+            properties:
+              usableUnits:
+                minimum: 1
+          then:
+            properties:
+              availability:
+                const: available
+    Batches:
+      type: object
+      additionalProperties: false
+      required:
+        - summary
+        - physicalUnits
+        - batches
+      properties:
+        summary:
+          $ref: "#/components/schemas/Availability"
+        physicalUnits:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        batches:
+          type: array
+          minItems: 0
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - batchId
+              - lotCode
+              - expiresOn
+              - onHand
+              - usableUnits
+            properties:
+              batchId:
+                $ref: "#/components/schemas/Identifier"
+              lotCode:
+                type: string
+                minLength: 1
+                maxLength: 64
+              expiresOn:
+                type: string
+                format: date
+              onHand:
+                type: integer
+                minimum: 0
+                maximum: 2147483647
+              usableUnits:
+                type: integer
+                minimum: 0
+                maximum: 2147483647
+    Line:
+      type: object
+      additionalProperties: false
+      required:
+        - medicineId
+        - units
+      properties:
+        medicineId:
+          $ref: "#/components/schemas/Identifier"
+        units:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+    Edit:
+      type: object
+      additionalProperties: false
+      required:
+        - expectedRevision
+        - medicineId
+        - units
+      properties:
+        expectedRevision:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        medicineId:
+          $ref: "#/components/schemas/Identifier"
+        units:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+    Revision:
+      type: object
+      additionalProperties: false
+      required:
+        - expectedRevision
+      properties:
+        expectedRevision:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+    CustomerRecheck:
+      type: object
+      additionalProperties: false
+      required:
+        - expectedRevision
+        - type
+        - name
+        - birthDate
+      properties:
+        expectedRevision:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        type:
+          type: string
+          enum:
+            - customerMatch
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          pattern: \S
+        birthDate:
+          type: string
+          format: date
+    ProductDecision:
+      type: object
+      additionalProperties: false
+      required:
+        - expectedRevision
+        - type
+        - outcome
+      properties:
+        expectedRevision:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        type:
+          type: string
+          enum:
+            - productDob
+        outcome:
+          type: string
+          enum:
+            - pass
+            - fail
+            - unavailable
+    Verification:
+      oneOf:
+        - $ref: "#/components/schemas/CustomerRecheck"
+        - $ref: "#/components/schemas/ProductDecision"
+    Receipt:
+      type: object
+      additionalProperties: false
+      required:
+        - receiptRef
+        - requestId
+        - revision
+        - customerId
+        - storeId
+        - completedAt
+        - lines
+      properties:
+        receiptRef:
+          $ref: "#/components/schemas/Identifier"
+        requestId:
+          $ref: "#/components/schemas/Identifier"
+        revision:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        customerId:
+          $ref: "#/components/schemas/Identifier"
+        storeId:
+          $ref: "#/components/schemas/Identifier"
+        completedAt:
+          type: string
+          format: date-time
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - medicineId
+              - units
+              - usableBefore
+              - usableAfter
+              - lowStock
+              - warningText
+            properties:
+              medicineId:
+                $ref: "#/components/schemas/Identifier"
+              units:
+                type: integer
+                minimum: 1
+                maximum: 2147483647
+              usableBefore:
+                type: integer
+                minimum: 0
+                maximum: 2147483647
+              usableAfter:
+                type: integer
+                minimum: 0
+                maximum: 2147483647
+              lowStock:
+                type: boolean
+              warningText:
+                oneOf:
+                  - type: string
+                    minLength: 1
+                    maxLength: 200
+                  - type: "null"
+            allOf:
+              - if:
+                  properties:
+                    usableAfter:
+                      maximum: 9
+                then:
+                  properties:
+                    lowStock:
+                      const: true
+                    warningText:
+                      type: string
+              - if:
+                  properties:
+                    usableAfter:
+                      minimum: 10
+                then:
+                  properties:
+                    lowStock:
+                      const: false
+                    warningText:
+                      type: "null"
+      description: Snapshot at commit. For each line usableBefore = usableAfter + units. The warning reflects
+        usableAfter below ten. Never replace with a later stock result.
+    Request:
+      type: object
+      additionalProperties: false
+      required:
+        - requestId
+        - customerId
+        - storeId
+        - revision
+        - state
+        - line
+        - next
+        - receipt
+      properties:
+        requestId:
+          $ref: "#/components/schemas/Identifier"
+        customerId:
+          $ref: "#/components/schemas/Identifier"
+        storeId:
+          $ref: "#/components/schemas/Identifier"
+        revision:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        state:
+          type: string
+          enum:
+            - draft
+            - pendingId
+            - ready
+            - refused
+            - cancelled
+            - completed
+        line:
+          oneOf:
+            - $ref: "#/components/schemas/Line"
+            - type: "null"
+        next:
+          type: string
+          enum:
+            - selectItem
+            - matchAgain
+            - productDob
+            - confirm
+            - stop
+            - receipt
+        receipt:
+          oneOf:
+            - $ref: "#/components/schemas/Receipt"
+            - type: "null"
+      allOf:
+        - if:
+            properties:
+              state:
+                const: completed
+          then:
+            properties:
+              receipt:
+                $ref: "#/components/schemas/Receipt"
+              next:
+                const: receipt
+              line:
+                $ref: "#/components/schemas/Line"
+        - if:
+            properties:
+              state:
+                not:
+                  const: completed
+          then:
+            properties:
+              receipt:
+                type: "null"
+        - if:
+            properties:
+              state:
+                const: draft
+          then:
+            properties:
+              next:
+                enum:
+                  - selectItem
+                  - matchAgain
+        - if:
+            properties:
+              state:
+                const: pendingId
+          then:
+            properties:
+              line:
+                $ref: "#/components/schemas/Line"
+              next:
+                const: productDob
+        - if:
+            properties:
+              state:
+                const: ready
+          then:
+            properties:
+              line:
+                $ref: "#/components/schemas/Line"
+              next:
+                const: confirm
+        - if:
+            properties:
+              state:
+                enum:
+                  - refused
+                  - cancelled
+          then:
+            properties:
+              next:
+                const: stop
+      description: Initial draft revision 1 has no line. The first accepted selection uses revision 2. A later
+        edit invalidates earlier checks. Only completed requests carry a receipt.
+    Report:
+      type: object
+      additionalProperties: false
+      required:
+        - filters
+        - totalPrescriptions
+        - totalUnits
+        - totalRows
+        - page
+        - pageSize
+        - rows
+      properties:
+        filters:
+          type: object
+          additionalProperties: false
+          required:
+            - storeIds
+            - from
+            - to
+            - customerId
+            - medicineId
+          properties:
+            storeIds:
+              type: array
+              minItems: 1
+              maxItems: 100
+              items:
+                $ref: "#/components/schemas/Identifier"
+              uniqueItems: true
+            from:
+              oneOf:
+                - type: string
+                  format: date
+                - type: "null"
+            to:
+              oneOf:
+                - type: string
+                  format: date
+                - type: "null"
+            customerId:
+              oneOf:
+                - $ref: "#/components/schemas/Identifier"
+                - type: "null"
+            medicineId:
+              oneOf:
+                - $ref: "#/components/schemas/Identifier"
+                - type: "null"
+        totalPrescriptions:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        totalUnits:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        totalRows:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        page:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 100
+        rows:
+          type: array
+          minItems: 0
+          maxItems: 100
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - receiptRef
+              - completedAt
+              - storeId
+              - customerId
+              - medicineId
+              - units
+            properties:
+              receiptRef:
+                $ref: "#/components/schemas/Identifier"
+              completedAt:
+                type: string
+                format: date-time
+              storeId:
+                $ref: "#/components/schemas/Identifier"
+              customerId:
+                $ref: "#/components/schemas/Identifier"
+              medicineId:
+                $ref: "#/components/schemas/Identifier"
+              units:
+                type: integer
+                minimum: 1
+                maximum: 2147483647
+      description: Totals cover the entire filtered result. For a valid empty result return zero counts and rows [].
+    AuditPage:
+      type: object
+      additionalProperties: false
+      required:
+        - page
+        - pageSize
+        - totalRows
+        - events
+      properties:
+        page:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 100
+        totalRows:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        events:
+          type: array
+          minItems: 0
+          maxItems: 100
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - eventId
+              - atUtc
+              - actorStaffId
+              - role
+              - storeIds
+              - action
+              - outcome
+              - reason
+              - targetRef
+              - correlationId
+            properties:
+              eventId:
+                $ref: "#/components/schemas/Identifier"
+              atUtc:
+                type: string
+                format: date-time
+              actorStaffId:
+                oneOf:
+                  - $ref: "#/components/schemas/Identifier"
+                  - type: "null"
+              role:
+                oneOf:
+                  - type: string
+                    enum:
+                      - counter
+                      - inventory
+                      - manager
+                      - administrator
+                  - type: "null"
+              storeIds:
+                type: array
+                minItems: 0
+                maxItems: 100
+                items:
+                  $ref: "#/components/schemas/Identifier"
+              action:
+                type: string
+                minLength: 1
+                maxLength: 64
+              outcome:
+                type: string
+                enum:
+                  - allowed
+                  - denied
+                  - failed
+              reason:
+                type: string
+                minLength: 1
+                maxLength: 64
+              targetRef:
+                oneOf:
+                  - $ref: "#/components/schemas/Identifier"
+                  - type: "null"
+              correlationId:
+                $ref: "#/components/schemas/Identifier"
+    Problem:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - title
+        - status
+        - code
+        - correlationId
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+          minLength: 1
+          maxLength: 160
+        status:
+          type: integer
+          enum:
+            - 400
+            - 401
+            - 403
+            - 404
+            - 409
+            - 422
+            - 429
+            - 503
+        code:
+          type: string
+          enum:
+            - invalidRequest
+            - unauthenticated
+            - accessDenied
+            - matchFailed
+            - contextRevoked
+            - notFound
+            - unknownMedicine
+            - staleRevision
+            - staleContext
+            - notReady
+            - insufficientStock
+            - ruleChanged
+            - terminalState
+            - savePending
+            - invalidQuantity
+            - invalidDates
+            - invalidInput
+            - rateLimited
+            - unavailable
+            - outcomeUnknown
+            - rolledBack
+            - auditUnavailable
+        correlationId:
+          $ref: "#/components/schemas/Identifier"
+        field:
+          type: string
+          minLength: 1
+          maxLength: 80

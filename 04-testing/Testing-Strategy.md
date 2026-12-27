@@ -1,5 +1,7 @@
 # COMP70047 testing strategy
 
+[KAN-37 walkthrough](../03-system-design/contracts/README.md) · [OpenAPI 3.1](../03-system-design/contracts/openapi.yaml) · [Database conventions](../03-system-design/contracts/Database-conventions.md)
+
 [KAN-36 · Staff sign-in, authorisation and audit](../03-system-design/access/README.md) includes denial, session expiry, logout, revocation and audit failure walkthroughs for all four roles.
 
 Exercise the provisional Next.js and .NET 10 stack against MySQL 8.4 with synthetic records. Test all four staff roles and denied anonymous requests. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)

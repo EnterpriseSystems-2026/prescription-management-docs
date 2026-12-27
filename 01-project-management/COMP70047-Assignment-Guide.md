@@ -1,5 +1,7 @@
 # COMP70047 Enterprise Systems | Assignment guide
 
+[KAN-37 walkthrough](../03-system-design/contracts/README.md) · [OpenAPI 3.1](../03-system-design/contracts/openapi.yaml) · [Database conventions](../03-system-design/contracts/Database-conventions.md)
+
 The older platform rules remain course evidence. The team has provisionally chosen Next.js, .NET 10, MySQL 8.4 and Azure. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **Working version 0.3 · COMP70047 · November 2026 semester · Three-person project**
@@ -110,22 +112,24 @@ Start with one API and one relational database. Keep business rules in the API s
 | Verification | Record the request, revision, staff assignment, check type, outcome and time. Exclude images and document numbers. |
 | Completion and StockMovement | At most one receipt per request. Every completed line requires allocations that reconcile exactly to its quantity. |
 
-Use the [logical data dictionary](../03-system-design/erd/Data-dictionary.md) for field names and keys. Display prior medication alongside completed local lines once each. The working model assumes a completed request counts as one prescription. Confirm whether an issued prescription must also be recorded.
+Use the [logical data dictionary](../03-system-design/erd/Data-dictionary.md) for field names and keys. Display prior medication alongside verified shared completed lines once each. A completed store request counts once. Issued prescriptions and repeats are deferred.
 
 ### Proposed API contract
 
+Selected operations under **/api/v1** follow. The [complete contract](../03-system-design/contracts/openapi.yaml) also covers session management, availability and audit.
+
 | Operation | Purpose | Requirement |
 |---|---|---|
-| GET /customers/{id} | Return at most a masked summary before matching. Release details only to a verified Counter encounter. | R01–R02 |
-| GET /customers/{id}/medication-history | Check current Counter access and match before returning shared history. | R02 |
-| GET /stores/{id}/inventory | List stock, expiry information and low-stock flags for the selected store. | R03, R06 |
-| POST /prescriptions | Open a matched draft at the assigned store. Return the request ID and revision. | R01 |
-| PATCH /prescriptions/{id} | Validate the selected line. An amendment invalidates earlier checks and increments the revision. | R01, R03, R05 |
-| POST /prescriptions/{id}/verifications | Record a customer recheck or product decision for the current revision. | R01, R05 |
-| POST /prescriptions/{id}/confirm | Commit an eligible Ready request once. Return the receipt, original usable quantities and warning. | R01, R03, R06 |
-| GET /prescriptions/{id} | Recheck access and read status or the existing receipt without writing. | R01, R03 |
-| POST /prescriptions/{id}/cancel | Cancel an open request only when the outcome is known and no save is outstanding. | R01 |
-| GET /reports/prescriptions | Apply manager scope before date, customer and medicine filters and totals. | R04 |
+| GET /customers/{customerId} | Require a current verified Counter encounter. Return no profile before matching. | R01–R02 |
+| GET /customers/{customerId}/medication-history | Check current Counter access and match before returning shared history. | R02 |
+| GET /stores/{storeId}/inventory | List stock, expiry information and low-stock flags for the selected store. | R03, R06 |
+| POST /prescriptions | Match the supplied customer details and open a draft at the assigned store. Return the request ID and revision. | R01 |
+| PATCH /prescriptions/{requestId} | Validate the selected line. An amendment invalidates earlier checks and increments the revision. | R01, R03, R05 |
+| POST /prescriptions/{requestId}/verifications | Record a customer recheck or product decision for the current revision. | R01, R05 |
+| POST /prescriptions/{requestId}/confirm | Commit an eligible Ready request once. Return the receipt, original usable quantities and warning. | R01, R03, R06 |
+| GET /prescriptions/{requestId} | Recheck access and read status or the existing receipt without writing. | R01, R03 |
+| POST /prescriptions/{requestId}/cancel | Cancel an open request only when the outcome is known and no save is outstanding. | R01 |
+| GET /reports/prescriptions | Apply permitted manager or organisation scope before filters and totals. | R04 |
 
 These routes are proposals for the first demonstration. The path ID identifies the request, distinct from the receipt reference. Derive staff identity from the authenticated session. Require the expected revision on changes to existing requests. A stale change cannot overwrite a newer revision. An exact authorised retry returns the saved receipt. Keep access denial, validation failure, stale state, shortage and unknown outcome distinct. Agree error examples with the frontend lead before implementation.
 

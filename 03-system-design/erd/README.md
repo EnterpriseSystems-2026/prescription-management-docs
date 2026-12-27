@@ -1,5 +1,7 @@
 # KAN-21 · Logical entity relationship model
 
+[KAN-37 walkthrough](../contracts/README.md) · [OpenAPI 3.1](../contracts/openapi.yaml) · [Database conventions](../contracts/Database-conventions.md)
+
 One shared customer record can contribute completed lines from several stores. Stock and request records retain store ownership. Administrator authority comes from staff identity, outside the three store role codes. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **Draft for team review** · [Jira](https://enterprisesystems-2026.atlassian.net/browse/KAN-21) · [Editable two-page ERD](KAN-21-ERD.drawio) · [Field definitions and keys](Data-dictionary.md)
@@ -70,7 +72,7 @@ The two diagram pages agree with the dictionary across 14 entities, 65 fields an
 | KAN-8 · Reply lost | Keep Request.request_id during recovery. Display Completion.receipt_ref only after a confirmed save. A receipt proves recording, not physical handover. |
 | KAN-10 · Two batches on one line | Use the receipt and matching line quantity in the report. Exclude unrelated history and unauthorised stores. |
 
-**Decision** — Retain the logical model for the draft. It has no physical handover flag or reversal record. Confirm how staff resolve a saved but interrupted handover before adding a correction screen. The origin of prescriptions, repeat supply and partial fulfilment remain open. This is a desk review pending team feedback.
+**Decision** — Retain the logical model for the draft. It has no physical handover flag or reversal record. Confirm how staff resolve a saved but interrupted handover before adding a correction screen. Prescriber records, repeat supply and partial fulfilment are deferred. This is a desk review pending team feedback.
 
 ## Normalisation and evidence
 

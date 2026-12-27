@@ -1,5 +1,7 @@
 # COMP70047 · Design consistency and development readiness
 
+[KAN-37 walkthrough](contracts/README.md) · [OpenAPI 3.1](contracts/openapi.yaml) · [Database conventions](contracts/Database-conventions.md)
+
 [KAN-36 · Staff sign-in, authorisation and audit](access/README.md)
 
 Use the agreed boundaries below for refinement. Course approval remains open. [Decision record](Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
