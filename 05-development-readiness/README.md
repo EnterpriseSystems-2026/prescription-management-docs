@@ -1,5 +1,7 @@
 # Development readiness · KAN-38
 
+**Azure provisioning blocked** · [KAN-87 review, cost estimate and next checks](KAN-87-Azure-Review.md) · Student credit exhausted. Regional quota and connectivity remain unverified.
+
 [KAN-85 · Independent tools and Azure-only MySQL plan](KAN-85-Setup.md)
 
 [KAN-83 · Environment audit, task estimates and three-person plan](Foundation-audit.md)

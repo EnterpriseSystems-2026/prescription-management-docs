@@ -1,5 +1,7 @@
 # Development environment audit and technical forecast
 
+**Azure provisioning blocked** · [KAN-87 review, cost estimate and next checks](KAN-87-Azure-Review.md) · Student credit exhausted. Regional quota and connectivity remain unverified.
+
 [KAN-85 · Independent tools and Azure-only MySQL plan](KAN-85-Setup.md)
 
 **27 December 2026** · [KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) · [Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) · [Sprint forecast](../01-project-management/Refined-backlog.md) · [Environment plan](Environment-plan.md)

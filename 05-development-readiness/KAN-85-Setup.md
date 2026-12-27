@@ -1,5 +1,7 @@
 # KAN-85 · Independent tools and Azure database plan
 
+**Azure provisioning blocked** · [KAN-87 review, cost estimate and next checks](KAN-87-Azure-Review.md) · Student credit exhausted. Regional quota and connectivity remain unverified.
+
 **27 December 2026 · In Review** · [KAN-85](https://enterprisesystems-2026.atlassian.net/browse/KAN-85) · [Azure database task](https://enterprisesystems-2026.atlassian.net/browse/KAN-87)
 
 The backend workstation passed the local checks. A second machine still needs to reproduce them. Chamara owns backend and database preparation. The frontend lead owns Next.js and Playwright. Node was verified as a shared prerequisite only. No application, package installation inside a repository, database or Azure resource was created.
@@ -43,4 +45,4 @@ Use HTTPS localhost port 7100 for the future API. Override with a session-scoped
 | 4. Later verification | KAN-89 checks the API-owned migration chain, InnoDB, charset, collation, time zone, rollback and repeatability on an isolated Azure target. KAN-91 tests a client-side interruption without stopping a shared server. KAN-92 requires an authorised runner network path. Never grant database access to untrusted PRs. |
 | 5. Contingency | If student credit, network access or approval is unavailable, record a blocker and pause database-dependent tests. Local application processes still require Azure MySQL. Keep outstanding checks visible and make no hosted success claim. |
 
-The original audit remains a historical baseline. This decision supersedes the local database alternative in the earlier deployment model. Azure access, cost, connectivity, schema and recovery are unverified.
+The original audit remains a historical baseline. This decision supersedes the local database alternative in the earlier deployment model. See KAN-87 for subscription and cost evidence. Connectivity, schema and recovery remain unverified.
