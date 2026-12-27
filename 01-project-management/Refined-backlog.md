@@ -1,5 +1,7 @@
 # KAN-39 · Refined two-sprint backlog
 
+[Sprint 1 · Delivery subtasks and review evidence](Sprint-1-subtasks.md)
+
 [Live Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) · [Staff access and audit epic](https://enterprisesystems-2026.atlassian.net/browse/KAN-39) · [Requirements and acceptance criteria](../02-system-analysis/Business-Requirements-and-User-Stories.md)
 
 **Decision for planning.** Keep the two existing fortnightly windows. Start with staff access and a verified counter journey. In the second sprint, reconcile actual confirmations, reports, warnings and protected audit reads. Both windows are forecasts. No sprint has started and the team has no measured velocity.
