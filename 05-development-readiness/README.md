@@ -1,12 +1,12 @@
 # Development readiness · KAN-38
 
-**Development database** · [KAN-87 local MySQL and Workbench](KAN-87-Local-MySQL.md) · [Deferred Azure hosting](KAN-87-Azure-Review.md)
+**Development database** · [KAN-87 local MySQL and Workbench](KAN-87-Local-MySQL.md) · [Deferred Azure hosting](KAN-87-Azure-Review.md) · [KAN-89 EF Core migration results](KAN-89-EF-MySQL.md)
 
 [KAN-85 · Independent development tools](KAN-85-Setup.md)
 
 [KAN-83 · Environment audit, task estimates and three-person plan](Foundation-audit.md)
 
-**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 27 Done, 16 In Refinement, 1 In Review and 51 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 34 points in Sprint 1 and 36 in Sprint 2.
+**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 28 Done, 16 In Refinement, 1 In Review and 50 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 31 points in Sprint 1 and 36 in Sprint 2.
 
 [Planning task](https://enterprisesystems-2026.atlassian.net/browse/KAN-38) · [Wiki handover](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Development-readiness) · [Scrum and release plan](../01-project-management/Scrum-and-release-plan.md)
 

@@ -59,4 +59,4 @@ The helper uses the protected administrator credential for setup and cleanup. It
 ## Follow-up tasks
 
 - **KAN-84 and KAN-85** — Confirm the permitted stack and reproduce the development tools on a second machine.
-- **KAN-89 and KAN-94** — Prove EF compatibility and migration recovery later, then automate fixture isolation. No application code or EF migrations were created here.
+- **KAN-89** verified provider compatibility on disposable databases. KAN-94 still owns automated fixture isolation.
