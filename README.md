@@ -1,5 +1,7 @@
 # Prescription Management System
 
+[Development readiness handover](05-development-readiness/README.md) · [Ready](05-development-readiness/Definition-of-Ready.md) · [Done](05-development-readiness/Definition-of-Done.md)
+
 [KAN-37 walkthrough](03-system-design/contracts/README.md) · [OpenAPI 3.1](03-system-design/contracts/openapi.yaml) · [Database conventions](03-system-design/contracts/Database-conventions.md)
 
 [KAN-36 · Staff sign-in, authorisation and audit](03-system-design/access/README.md)

@@ -1,5 +1,7 @@
 # COMP70047 testing strategy
 
+Use the [versioned synthetic profiles](../05-development-readiness/Synthetic-test-data.md) for the examples below. Keep the report and 1,000-customer populations separate.
+
 [KAN-37 walkthrough](../03-system-design/contracts/README.md) · [OpenAPI 3.1](../03-system-design/contracts/openapi.yaml) · [Database conventions](../03-system-design/contracts/Database-conventions.md)
 
 [KAN-36 · Staff sign-in, authorisation and audit](../03-system-design/access/README.md) includes denial, session expiry, logout, revocation and audit failure walkthroughs for all four roles.
