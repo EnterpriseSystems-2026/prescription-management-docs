@@ -14,6 +14,6 @@
 
 ## First team walkthrough
 
-Use KAN-5 as the practice item. Ask the frontend lead to explain how C001 differs from the other Alex Example. Ask the backend lead how a refused request stays out of history. The project lead checks whether the team can demonstrate US02 AC4 before KAN-8 is available. A preloaded record can test presentation but cannot prove confirmation adds exactly one line. Record the split or sequencing decision before committing points.
+Use KAN-5 as the practice item. Ask the frontend lead to explain how C001 differs from the other Alex Example. Ask the backend lead how a refused request stays out of history. The project lead checks KAN-5 AC4 against the fixture. Track the live addition and retry separately under KAN-8 AC7 in the [refined backlog](../01-project-management/Refined-backlog.md).
 
 **Still open.** The project lead checks the current brief, assessment target, registration and stock maintenance scope. The developers review the expiry-day policy, session settings, audit retention and interrupted handover. Re-estimate implementation separately from the design tasks. Preserve individual reflection and peer assessment privately.

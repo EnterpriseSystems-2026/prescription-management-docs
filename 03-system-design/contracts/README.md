@@ -1,5 +1,7 @@
 # KAN-37 · API contract and database conventions
 
+[Backlog trace](../../01-project-management/Refined-backlog.md) · KAN-40–42 deliver the KAN-36 session, permission and audit design. KAN-8 AC6–8 cover confirmation after a mismatch, history after retry and the ID gate.
+
 [OpenAPI 3.1 YAML](openapi.yaml) · [Database conventions](Database-conventions.md) · [Jira design task](https://enterprisesystems-2026.atlassian.net/browse/KAN-37) · [Wiki walkthrough](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/API-and-database)
 
 **Draft 1 for peer review.** The Next.js and .NET teams can compare payloads and failure behaviour against the same file. Import the YAML as an [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0.html) description in a local viewer. The relative server is a design prefix. Nothing here calls a deployed service or creates a database.

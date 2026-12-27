@@ -63,29 +63,29 @@ This walkthrough checks consistency between drafts. Team acceptance and implemen
 
 ## Design work by sprint
 
-The [Scrum plan and Gantt chart](../01-project-management/Scrum-and-release-plan.md) include these 22 points alongside 24 points for the seven stories. Both sprints are future plans. Suggested leads coordinate review and do not imply Jira assignments.
+The [Scrum plan and Gantt chart](../01-project-management/Scrum-and-release-plan.md) include 14 review points alongside 38 points for ten stories. Both sprints are future plans. Suggested leads coordinate review and do not imply Jira assignments.
 
 | Sprint | Task | Deliverable | Scope | Points | Suggested lead |
 | --- | --- | --- | --- | ---: | --- |
-| 1 | [KAN-16](https://enterprisesystems-2026.atlassian.net/browse/KAN-16) | TO-BE BPMN model | Core | 2 | Project lead |
+| 1 | [KAN-16](https://enterprisesystems-2026.atlassian.net/browse/KAN-16) | TO-BE BPMN model | Core | 1 | Project lead |
 | 1 | [KAN-17](https://enterprisesystems-2026.atlassian.net/browse/KAN-17) | System context diagram | Stretch | 1 | Project lead |
 | 1 | [KAN-18](https://enterprisesystems-2026.atlassian.net/browse/KAN-18) | AS-IS BPMN model | Core | 1 | Project lead |
 | 1 | [KAN-19](https://enterprisesystems-2026.atlassian.net/browse/KAN-19) | High-level architecture diagram | Stretch | 1 | Backend lead |
-| 1 | [KAN-21](https://enterprisesystems-2026.atlassian.net/browse/KAN-21) | Entity relationship diagram and data dictionary | Core | 3 | Backend lead |
-| 1 | [KAN-22](https://enterprisesystems-2026.atlassian.net/browse/KAN-22) | HCI wireframes and navigation flow | Core | 3 | Frontend lead |
-| 2 | [KAN-20](https://enterprisesystems-2026.atlassian.net/browse/KAN-20) | UML use case diagram and descriptions | Stretch | 2 | Project lead |
+| 1 | [KAN-21](https://enterprisesystems-2026.atlassian.net/browse/KAN-21) | Entity relationship diagram and data dictionary | Core | 1 | Backend lead |
+| 1 | [KAN-22](https://enterprisesystems-2026.atlassian.net/browse/KAN-22) | HCI wireframes and navigation flow | Core | 1 | Frontend lead |
+| 2 | [KAN-20](https://enterprisesystems-2026.atlassian.net/browse/KAN-20) | UML use case diagram and descriptions | Stretch | 1 | Project lead |
 | 2 | [KAN-23](https://enterprisesystems-2026.atlassian.net/browse/KAN-23) | Prescription lifecycle state machine | Core | 2 | Backend lead |
-| 2 | [KAN-24](https://enterprisesystems-2026.atlassian.net/browse/KAN-24) | UML domain class diagram | Stretch | 2 | Backend lead |
+| 2 | [KAN-24](https://enterprisesystems-2026.atlassian.net/browse/KAN-24) | UML domain class diagram | Stretch | 1 | Backend lead |
 | 2 | [KAN-25](https://enterprisesystems-2026.atlassian.net/browse/KAN-25) | Azure deployment diagram | Stretch | 1 | Frontend lead |
 | 2 | [KAN-26](https://enterprisesystems-2026.atlassian.net/browse/KAN-26) | CI/CD pipeline diagram | Stretch | 1 | Frontend lead |
 | 2 | [KAN-27](https://enterprisesystems-2026.atlassian.net/browse/KAN-27) | Component diagram | Stretch | 1 | Backend lead |
-| 2 | [KAN-30](https://enterprisesystems-2026.atlassian.net/browse/KAN-30) | Data flow diagram | Stretch | 2 | Project lead |
+| 2 | [KAN-30](https://enterprisesystems-2026.atlassian.net/browse/KAN-30) | Data flow diagram | Stretch | 1 | Project lead |
 
-**Sprint 1 · 28 December–10 January.** Prioritise the paper and digital processes, data relationships and staff screens. The four core tasks total 9 points. Context and architecture add 2 stretch points.
+**Sprint 1 · 28 December–10 January.** Prioritise the paper and digital processes, data relationships and staff screens. The four core tasks total 4 points. Context and architecture add 2 stretch points.
 
-**Sprint 2 · 11–24 January.** Review the 2-point lifecycle task alongside confirmation and retry. The six stretch views total 9 points. Review use cases, classes and hosting first. Defer pipeline, component or data flow diagrams if they duplicate evidence.
+**Sprint 2 · 11–24 January.** Review the 2-point lifecycle task alongside confirmation and retry. The six stretch views total 6 points. Review use cases, classes and hosting first. Defer pipeline, component or data flow diagrams if they duplicate evidence.
 
-A one-point view answers a bounded question. Two points cover several rules or interactions. Three points allow for reconciling data or screens across multiple stories. Revisit the estimates after the first review.
+Estimate only the remaining review and corrections. Allow one point per draft and two for the lifecycle and recovery review. Re-estimate substantial redesign separately.
 
 ## How to decide where a ticket belongs
 
@@ -149,7 +149,7 @@ Sprint 1 includes KAN-28, KAN-29, KAN-32 and KAN-33 through their parent stories
 1. **Before starting a sprint**, review the current brief, technology constraints and open business rules. Agree whether prescriptions precede fulfilment. Identify who can view each type of record. Decide which models need separate submissions.
 2. **At Sprint 1 planning**, consider the context, BPMN, early ERD and wireframes needed by KAN-4 to KAN-7. The project lead can coordinate business process review, the frontend developer can lead wireframes and the backend developer can lead data and interaction reviews. Confirm ownership with the team.
 3. **At Sprint 2 planning**, refine the models for KAN-8 to KAN-10, especially failure recovery, stock reconciliation and reports. Compare deployment options only after hosting constraints are clear.
-4. **Capacity check.** Each sprint carries 12 story points and 11 shared design points. If review capacity is tight, defer stretch views first. Keep core acceptance checks and record the scope change in Jira.
+4. **Capacity check.** The [refined backlog](../01-project-management/Refined-backlog.md) forecasts 26 points per sprint, including 2 stretch points in Sprint 1 and 6 in Sprint 2. If review capacity is tight, defer stretch views first. Keep core acceptance checks and record the scope change in Jira.
 5. **At each review**, retain the editable source, a legible export, relevant requirement and Jira IDs, reviewer comments and the response to feedback. Link the actual GitHub revision. Accepted documentation uses Done without a production deployment.
 
 [Business requirements](../02-system-analysis/Business-Requirements-and-User-Stories.md) · [Scrum and Gantt plan](../01-project-management/Scrum-and-release-plan.md) · [Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog)
