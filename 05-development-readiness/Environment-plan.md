@@ -1,5 +1,7 @@
 # Development environment plan
 
+[KAN-83 · Environment audit, task estimates and three-person plan](Foundation-audit.md)
+
 [KAN-38 handover](README.md) · [Architecture](../03-system-design/architecture/README.md) · [Deployment](../03-system-design/deployment/README.md) · [API contract](../03-system-design/contracts/README.md)
 
 **Purpose.** A second member should be able to reproduce the same customer, stock and report examples from clean checkouts. This is a preparation plan. No runtime, package, account, secret or hosted service is created by it.

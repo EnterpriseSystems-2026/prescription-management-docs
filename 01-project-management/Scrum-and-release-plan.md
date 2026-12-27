@@ -1,6 +1,8 @@
 # Scrum workflow and release plan
 
-**27 December 2026** · [Jira status and sprint forecast](Refined-backlog.md) · 26 Done, 16 In Refinement and 40 To Do. Design is closed. Both sprints are future plans with 20 and 18 points remaining.
+[KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
+
+**27 December 2026** · [Jira status and sprint forecast](Refined-backlog.md) · 26 Done, 16 In Refinement and 53 To Do. Each future sprint has 36 points remaining.
 
 [Sprint 1 · Delivery subtasks and review evidence](Sprint-1-subtasks.md) · [Sprint 2 · Delivery subtasks and review evidence](Sprint-2-subtasks.md)
 
@@ -26,29 +28,31 @@ Judge Sprint 1 against the revised criteria only. All three integrated checks re
 
 ## Gantt chart
 
-| Future sprint | UK dates | Jira estimate | Design closed before start | Remaining |
-|---|---|---:|---:|---:|
-| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 26 | 6 | **20** |
-| KAN Sprint 2 | 11–24 Jan 2027 | 26 | 8 | **18** |
-| **Total** | | **52** | **14** | **38** |
+| Future sprint | UK dates | Stories | Foundation | Design Done | Jira total | Remaining |
+|---|---|---:|---:|---:|---:|---:|
+| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 20 | 16 | 6 | 42 | **36** |
+| KAN Sprint 2 | 11–24 Jan 2027 | 18 | 18 | 8 | 44 | **36** |
+| **Total** | | **38** | **34** | **14** | **86** | **72** |
 
-Jira retains the original estimates. Exclude the 14 pre-sprint points from velocity and sprint delivery claims. The 40 delivery subtasks and seven sequence subtasks carry no separate points. Both sprints remain unstarted.
+[KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) adds KAN-84–91 in Sprint 1 and KAN-92–95 in Sprint 2. The 14 design points closed before the first sprint and are excluded from velocity. All 47 subtasks remain unestimated. Both sprints are future forecasts. The team has no measured velocity.
 
-The 27 December milestone records design closure. Sprint bars represent future planning windows. The release target and handover buffer remain provisional.
+The 27 December milestone records design closure. Bars show allocation windows. Dependencies govern the actual order. Sprint bars represent future planning windows. The release target and handover buffer remain provisional.
 
 ```mermaid
 gantt
-    title COMP70047 – 38 points remaining
+    title COMP70047 – 72 points remaining
     dateFormat YYYY-MM-DD
     axisFormat %d %b
     tickInterval 1week
     todayMarker off
     section Before Sprint 1
     Design closed (14 pts) :done, milestone, design, 2026-12-27, 0d
-    section Sprint 1
+    section Sprint 1 (36 pts)
+    Setup and integration (16 pts) :t1, 2026-12-28, 14d
     Access, customer, stock and ID (20 pts) :s1, 2026-12-28, 14d
     Review and retrospective :milestone, r1, 2027-01-10, 0d
-    section Sprint 2
+    section Sprint 2 (36 pts)
+    CI, data, Azure and recovery (18 pts) :t2, 2027-01-11, 14d
     Supply, warnings, reports and audit (18 pts) :s2, 2027-01-11, 14d
     Demo and retrospective :milestone, r2, 2027-01-24, 0d
     section Handover
@@ -68,14 +72,15 @@ gantt
 | [KAN-14](https://enterprisesystems-2026.atlassian.net/browse/KAN-14) Reporting | — | [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) Investigate prescriptions (5) |
 | [KAN-15](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) System analysis and design (Done) | KAN-16–19, KAN-21 and KAN-22 (6) | KAN-20, KAN-23–27 and KAN-30 (8) |
 | [KAN-39](https://enterprisesystems-2026.atlassian.net/browse/KAN-39) Staff access and audit | KAN-40 Authentication (3), KAN-41 Authorisation (5) | KAN-42 Audit review (3) |
-| **Original allocation** | **26 points** | **26 points** |
+| [KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) Technical foundation | KAN-84–91 (16) | KAN-92–95 (18) |
+| **Jira total** | **42 points** | **44 points** |
 | Design already Done | 6 | 8 |
-| **Remaining** | **20 points** | **18 points** |
+| **Remaining** | **36 points** | **36 points** |
 
 | Window | Proposed scope | Review question |
 | --- | --- | --- |
-| 28 Dec 2026–10 Jan 2027 | Start KAN-40 and KAN-41 before [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) customer verification, [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) history and [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6) stock. Include [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7) product ID checks. | Can staff identify the right customer and see the right store balance? Check that flagged products prompt staff and unflagged ones do not. |
-| 11–24 Jan | Review audit access in KAN-42. Complete [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) confirmation. Include [KAN-9](https://enterprisesystems-2026.atlassian.net/browse/KAN-9) warnings and [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) reports. | Do refusal, retry and competing requests produce the correct totals? Can another member repeat the demo? |
+| 28 Dec 2026–10 Jan 2027 | Confirm KAN-84 and KAN-85, establish the KAN-86–91 baselines and run KAN-40 and KAN-41 before [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) customer verification, [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) history and [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6) stock. Include [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7) product ID checks. | Can staff identify the right customer and see the right store balance? Check that flagged products prompt staff and unflagged ones do not. |
+| 11–24 Jan | Coordinate KAN-92–95 with integration and release checks. Review audit access in KAN-42. Complete [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) confirmation. Include [KAN-9](https://enterprisesystems-2026.atlassian.net/browse/KAN-9) warnings and [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) reports. | Do refusal, retry and competing requests produce the correct totals? Can another member repeat the demo? |
 | 25 Jan–7 Feb, buffer | Select improvements from actual feedback. Aim to verify the release by 5 Feb, before semester closure on 6 Feb. | What changed because of feedback? Can the team reproduce the release from the recorded revisions? |
 | 8–10 Feb | Verify submission packaging and individual evidence. Both assessments are due 10 February 2027. | Have the team checked the upload time, forms, files and receipts? |
 
