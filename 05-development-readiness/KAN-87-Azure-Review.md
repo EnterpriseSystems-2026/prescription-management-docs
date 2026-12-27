@@ -2,7 +2,7 @@
 
 **27 December 2026 · Provisioning blocked** · [KAN-87](https://enterprisesystems-2026.atlassian.net/browse/KAN-87) · [Workstation checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-85-Setup)
 
-The backend lead can continue independent workstation checks. Hold database creation, migrations and integration tests. The project still requires Azure MySQL only. No local database, paid upgrade or alternative hosting has been approved.
+**Hosting only.** [Local MySQL and Workbench](KAN-87-Local-MySQL.md) now support development. This historic review informs KAN-93. Azure provisioning remains blocked.
 
 ## What the portal showed
 
@@ -52,4 +52,4 @@ The backend lead can continue independent workstation checks. Hold database crea
 - Keep credentials outside Git and browser code. Separate administration, migration and runtime grants. Confirm permitted reads and denied schema changes under the runtime identity. Capture only pass/fail evidence without secrets, hostnames or IPs.
 - Record server patch, InnoDB, character set, collation and time zone. Use an isolated disposable database with synthetic data for KAN-89. Test rollback and recovery before sharing results. Never reset a shared or demonstration target.
 
-KAN-87 stays open until the approved environment passes these checks. No account, network, quota or resource changes were made during this review.
+These hosted checks belong to KAN-93. No account, network, quota or resource changes were made during this review.

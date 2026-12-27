@@ -82,7 +82,7 @@ Use the following as a sketch for Bizagi. Produce a BPMN model separately if the
 | Area | Current position | Decision needed |
 |---|---|---|
 | Backend | Chamara selected C# and ASP.NET Core Web API on .NET 10. | Confirm a separate .NET service is allowed by the current assessment. |
-| Database | Chamara selected Azure Database for MySQL Flexible Server 8.4 for all environments, with EF Core 10 Code First and MySql.EntityFrameworkCore. | The older assignment specifies MySQL 9.2. Confirm 8.4 is acceptable before committing migrations. |
+| Database | Chamara selected local MySQL 8.4 for development and a conditional Azure target for hosting, with EF Core 10 Code First and MySql.EntityFrameworkCore. | The older assignment specifies MySQL 9.2. Confirm 8.4 is acceptable before committing migrations. |
 | Frontend | Next.js with TypeScript, provisional. | The older assignment specifies PHP/HTML. Confirm whether alternatives are permitted before implementation. |
 | Hosting | Team plan for Azure App Service with separate frontend and API apps and a managed database. | Verify subscription access, costs and whether the older Abyss localhost requirement still applies. Keep local setup reproducible. |
 | Repository | [EnterpriseSystems-2026/prescription-management-api](https://github.com/EnterpriseSystems-2026/prescription-management-api) | Keep the initial backend in one repository. Additional repositories are a team decision. |

@@ -55,7 +55,7 @@ Use the [confirmation sequences](../sequences/confirmation/README.md) and indepe
 | Verify | Confirm package and schema versions on the actual target. Check sign-in, Store A restrictions, one fictional confirmation and receipt recovery. Reconcile the balance and history before reopening access. |
 | Record | Attach the target, revision set, approver, timestamp, redacted checks and actual outcome to Jira. Distinguish a local rehearsal, an Azure demo and any separately agreed production target. |
 
-If approval or Azure capacity is missing, hold the database and deployment gates. Record the blocker and continue independent checks only. Follow the [Scrum release criteria](../../01-project-management/Scrum-and-release-plan.md).
+If approval or Azure capacity is missing, hold hosted deployment. Record the blocker and continue independent checks only. Follow the [Scrum release criteria](../../01-project-management/Scrum-and-release-plan.md).
 
 ### Recovery walkthrough
 
