@@ -22,11 +22,13 @@
 
 ## Path B · Design, documentation and test specifications
 
+**27 December 2026 exception.** The project owner waived the separate peer review and walkthrough for the published KAN-15 design package, KAN-16–38. The [closure record](../01-project-management/Refined-backlog.md) covers documents and design evidence only. Keep the checks below for future changes.
+
 - [ ] Compare against the current source materials and Jira scope. Mark assumptions, unresolved decisions and historical examples clearly.
 - [ ] Inspect editable sources and previews where relevant. Validate contract examples, data relationships or report arithmetic when affected. Verify that the published wiki and repository point to the same decision.
 - [ ] A second person follows the walkthrough, records what happened and confirms the deliverable is usable. A planning document needs no live software deployment. Its acceptance cannot close related implementation stories.
 
-For KAN-38, a peer should find the environment order, explain S005 scope, reproduce the A and B opening totals and six report results, and classify KAN-5 AC4 correctly. This is a planned review, not a recorded pass.
+For KAN-38, a peer should find the environment order, explain S005 scope, reproduce the A and B opening totals and six report results, and classify KAN-5 AC4 correctly. This example remains available for later use. No peer pass was recorded.
 
 ## Jira evidence and outcomes
 

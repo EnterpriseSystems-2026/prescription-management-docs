@@ -72,7 +72,7 @@ Use the Daily Scrum to inspect progress towards the goal and adapt the plan. A s
 
 ### Two-sprint capacity review
 
-The [refined backlog](../01-project-management/Refined-backlog.md) forecasts 26 points per sprint, including 2 stretch points in Sprint 1 and 6 in Sprint 2.
+The [refined backlog](../01-project-management/Refined-backlog.md) records 20 and 18 remaining points after pre-sprint design closure. Reforecast if the remaining work exceeds capacity.
 
 - **First review.** Show a verified customer, an ID prompt and isolated store balances. Start a basic report example with known data. Record anything still incomplete.
 - **Second review.** Show a successful deduction, stock warnings, refusals, safe retry, the last-unit race and reconciled reports. Have another member reproduce the demo. Defer optional dashboards, multiple items and extra browsers first.

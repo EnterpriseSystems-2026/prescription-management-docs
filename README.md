@@ -1,5 +1,7 @@
 # Prescription Management System
 
+**27 December 2026** · [Jira status and sprint forecast](01-project-management/Refined-backlog.md) · 26 Done, 16 In Refinement and 40 To Do. Design is closed. Both sprints are future plans with 20 and 18 points remaining.
+
 [Planning Kanban](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) · [Scrum board](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2) · [Sprint backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog)
 
 [Jira board workflow, WIP limits and shared filters](01-project-management/Scrum-and-release-plan.md#jira-workflow)
@@ -20,7 +22,7 @@ Drugs 4U wants to replace paper prescription records across its stores. This rep
 
 ## Reading guide
 
-Start with the [refined backlog](01-project-management/Refined-backlog.md) and [39 acceptance criteria](02-system-analysis/Business-Requirements-and-User-Stories.md). The [design review](03-system-design/Readiness-review.md) records the earlier baseline. Use the [planned verification record](04-testing/Testing-Strategy.md#evidence-record) for results. Published drafts still require team acceptance.
+Start with the [refined backlog](01-project-management/Refined-backlog.md) and [39 acceptance criteria](02-system-analysis/Business-Requirements-and-User-Stories.md). The [design review](03-system-design/Readiness-review.md) records the earlier baseline. Use the [planned verification record](04-testing/Testing-Strategy.md#evidence-record) for results. The design closure covers documentation only.
 
 | Review area | Documents |
 | --- | --- |
