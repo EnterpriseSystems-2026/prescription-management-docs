@@ -1,5 +1,7 @@
 # KAN-19 · High-level system architecture
 
+[KAN-37 walkthrough](../contracts/README.md) · [OpenAPI 3.1](../contracts/openapi.yaml) · [Database conventions](../contracts/Database-conventions.md)
+
 [KAN-36 · Staff sign-in, authorisation and audit](../access/README.md)
 
 Next.js calls the .NET 10 API. A staff identity may have an organisation grant separate from store assignments. Check the active scope for each action. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)

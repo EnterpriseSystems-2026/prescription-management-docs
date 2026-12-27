@@ -1,5 +1,7 @@
 # KAN-21 · Logical data dictionary
 
+[KAN-37 walkthrough](../contracts/README.md) · [OpenAPI 3.1](../contracts/openapi.yaml) · [Database conventions](../contracts/Database-conventions.md)
+
 [KAN-36 · Staff sign-in, authorisation and audit](../access/README.md) extends this model with OrganisationGrant, StaffSession, SessionAssignment and AuditEvent. Identity credentials stay outside the operational schema.
 
 Operational assignments and organisation grants have different scopes. Reject any attempt to use an organisation grant as a supply assignment. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
@@ -8,7 +10,7 @@ Operational assignments and organisation grants have different scopes. Reject an
 
 Every field is required unless its type ends in **?**. **PK** identifies a row, **FK** points to one parent and **UQ** is a unique alternate identifier. Repeated PK marks in StockMovement form one composite key. A parent may have zero or more children except that Request has at most one Completion. The [integrity rules](README.md#integrity-rules) tighten these limits at confirmation.
 
-**ID** is an opaque identifier. **Text** is non-blank Unicode text. **Code** is a controlled value, **Int** a whole number and **Bool** true or false. **Date** is a calendar day. **Time** is an instant recorded in UTC and displayed in the store time zone. Physical sizes and database-specific types remain open.
+**ID** is an opaque identifier. **Text** is non-blank Unicode text. **Code** is a controlled value, **Int** a whole number and **Bool** true or false. **Date** is a calendar day. **Time** is an instant recorded in UTC and displayed in the store time zone. KAN-37 proposes physical types and sizes for review.
 
 ## 01 · People and access
 

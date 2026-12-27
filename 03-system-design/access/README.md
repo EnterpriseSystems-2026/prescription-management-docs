@@ -1,5 +1,7 @@
 # KAN-36 · Staff authentication, authorisation and audit
 
+[KAN-37 walkthrough](../contracts/README.md) · [OpenAPI 3.1](../contracts/openapi.yaml) · [Database conventions](../contracts/Database-conventions.md)
+
 [Design task](https://enterprisesystems-2026.atlassian.net/browse/KAN-36) · [Four-role decision](../Decisions.md) · [Mermaid views](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-KAN-36)
 
 Design for review using synthetic accounts. The case calls for verified customers, store inventory, fraud checks and reports. Staff sign-in and the four roles are team design choices. The customer is an external participant. There is no Guest role, public registration or customer login. No implementation or sprint commitment is implied.

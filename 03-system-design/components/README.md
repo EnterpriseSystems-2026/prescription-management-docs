@@ -1,5 +1,7 @@
 # KAN-27 · UML component diagram
 
+[KAN-37 walkthrough](../contracts/README.md) · [OpenAPI 3.1](../contracts/openapi.yaml) · [Database conventions](../contracts/Database-conventions.md)
+
 The three contracts show the story paths. Keep administrator operations behind a separate organisation policy. Only limited reporting and inventory reads can be reused with that grant. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **Draft for team review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-27) · [Editable two-page draw.io file](KAN-27-Components.drawio) · [KAN-8 confirmation](../sequences/confirmation/README.md)
