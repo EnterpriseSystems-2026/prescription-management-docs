@@ -1,5 +1,7 @@
 # Six-design consistency review
 
+[KAN-85 · Independent tools and Azure-only MySQL plan](../05-development-readiness/KAN-85-Setup.md)
+
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
 
 This historical matrix records the original scope. For ten stories and 39 current criteria see the [refined backlog](../01-project-management/Refined-backlog.md).

@@ -1,8 +1,10 @@
 # Development environment audit and technical forecast
 
+[KAN-85 · Independent tools and Azure-only MySQL plan](KAN-85-Setup.md)
+
 **27 December 2026** · [KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) · [Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) · [Sprint forecast](../01-project-management/Refined-backlog.md) · [Environment plan](Environment-plan.md)
 
-**Decision.** Keep the provisional stack pending KAN-84. Resolve the shared tool paths and missing database before relying on a clean build. The twelve technical tasks add 34 points to 38 points of product work. Both future sprints now have 36 points remaining. No sprint has started.
+**Decision.** Keep the provisional stack pending KAN-84. The audit below records the original baseline. KAN-85 verified independent tools and trusted HTTPS on one workstation. Second-machine verification is pending. KAN-87 covers Azure MySQL only. Sprint 1 is active and Sprint 2 is planned, with 36 points remaining in each.
 
 ## Evidence from the four checkouts
 
@@ -21,7 +23,7 @@ The working trees were clean. Each repository had identical file content on dev 
 |---|---|
 | Git 2.56.1, .NET SDK 10.0.401, ASP.NET Core 10.0.12, Node 24.21.0 and npm 11.19.0 | .NET and Node resolve from another project's tools directory. Demonstrate independent resolution in a clean shell. The trusted localhost certificate expires 25 January 2027. Plan renewal before handover. |
 | Global dotnet-ef 10.0.2 | [Oracle provider 10.0.12](https://www.nuget.org/packages/MySql.EntityFrameworkCore/10.0.12) requires EF Core and Relational 10.0.12 or later for net10.0 and MySql.Data 26.10.0 or later. Align the project tool and Design package with the selected EF patch. Package availability alone cannot prove migration behaviour. |
-| No local MySQL service or listener on 3306 detected. Docker and Podman were unavailable in the audit shell. | Choose one native or container route for MySQL 8.4. Verify InnoDB transactions, isolation, rollback and a repeatable rebuild before relying on the provider. |
+| No local MySQL service or listener on 3306 detected. Docker and Podman were unavailable in the audit shell. | Use Azure Database for MySQL Flexible Server 8.4 only after cost and access approval. Verify InnoDB transactions, isolation, rollback and a repeatable rebuild before relying on the provider. |
 | Registry candidates included Next.js 16.5.3 and Playwright Test 1.66.1. No project runner or default browser cache was found. | Node 24 meets the checked [Next.js minimum](https://nextjs.org/docs/app/getting-started/installation) and fits the [Playwright platform requirements](https://playwright.dev/docs/intro). Confirm React and TypeScript compatibility through a locked build and matching Chromium run. |
 | Azure CLI unavailable in the shell. No subscription inspection performed. | [Azure MySQL version support](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions) includes 8.4. Confirm student credit, region, App Service runtime availability, networking and recovery costs in the portal. No resources were provisioned. |
 
@@ -34,7 +36,7 @@ The [assignment guide](../01-project-management/COMP70047-Assignment-Guide.md) f
 | [KAN-84](https://enterprisesystems-2026.atlassian.net/browse/KAN-84) | Assessment decision | Project | — | 1 | One documented decision. Track external waiting time separately. |
 | [KAN-85](https://enterprisesystems-2026.atlassian.net/browse/KAN-85) | Independent tools and HTTPS | Backend | — | 2 | Two runtime paths and a repeatable HTTPS trust check. |
 | [KAN-86](https://enterprisesystems-2026.atlassian.net/browse/KAN-86) | API and xUnit | Backend | KAN-84, KAN-85 | 2 | One API build and test skeleton. Authentication stays in KAN-43. |
-| [KAN-87](https://enterprisesystems-2026.atlassian.net/browse/KAN-87) | Isolated MySQL | Backend | KAN-84, KAN-85 | 2 | One isolated engine and least-privilege setup. No schema work. |
+| [KAN-87](https://enterprisesystems-2026.atlassian.net/browse/KAN-87) | Isolated Azure MySQL | Backend | KAN-84, KAN-85 | 2 | Check quota and costs before creating restricted Azure access. No schema work. |
 | [KAN-88](https://enterprisesystems-2026.atlassian.net/browse/KAN-88) | Next.js build | Frontend | KAN-84, KAN-85 | 2 | One build toolchain and safe configuration. Login stays in KAN-44. |
 | [KAN-89](https://enterprisesystems-2026.atlassian.net/browse/KAN-89) | Code First compatibility | Backend | KAN-86, KAN-87 | 3 | Provider alignment plus real migration, rollback and recovery checks. |
 | [KAN-90](https://enterprisesystems-2026.atlassian.net/browse/KAN-90) | Playwright and Chromium | Frontend | KAN-85, KAN-88 | 2 | One browser and a smoke test. Product journeys remain in the story tasks. |
@@ -51,7 +53,7 @@ Run KAN-84 and KAN-85 in parallel. After both, coordinate API, database and web 
 | [KAN-94](https://enterprisesystems-2026.atlassian.net/browse/KAN-94) | Synthetic reset | Backend | KAN-89 | 5 | Shared loader, worker isolation and reset safeguards. Feature data mappings stay with their stories. |
 | [KAN-95](https://enterprisesystems-2026.atlassian.net/browse/KAN-95) | Release rehearsal | Project | KAN-92, KAN-93 | 5 | Controlled promotion, failed-release rehearsal and recovery evidence on an approved target. |
 
-Start KAN-93 early in the window. Coordinate KAN-92 and KAN-94 with KAN-8 so a single backend lead is never expected to run three changes at once. Require a testable increment and authorised target before KAN-95. Verify receipt recovery against KAN-8 when available. A local fallback must be labelled accurately.
+Start KAN-93 early in the window. Coordinate KAN-92 and KAN-94 with KAN-8 so a single backend lead is never expected to run three changes at once. Require a testable increment and authorised target before KAN-95. Verify receipt recovery against KAN-8 when available. Pause database work if Azure is unavailable.
 
 ## Three-person capacity
 

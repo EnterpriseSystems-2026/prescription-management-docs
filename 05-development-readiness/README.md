@@ -1,8 +1,10 @@
 # Development readiness · KAN-38
 
+[KAN-85 · Independent tools and Azure-only MySQL plan](KAN-85-Setup.md)
+
 [KAN-83 · Environment audit, task estimates and three-person plan](Foundation-audit.md)
 
-**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 26 Done, 16 In Refinement and 53 To Do. Each future sprint has 36 points remaining.
+**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 26 Done, 16 In Refinement, 1 In Review and 52 To Do. Sprint 1 is active and Sprint 2 is planned. Each sprint has 36 points remaining.
 
 [Planning task](https://enterprisesystems-2026.atlassian.net/browse/KAN-38) · [Wiki handover](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Development-readiness) · [Scrum and release plan](../01-project-management/Scrum-and-release-plan.md)
 

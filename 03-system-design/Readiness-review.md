@@ -81,4 +81,4 @@ An original warning describes the confirmation instant. A fresh inventory result
 
 **LO3 · Reflect individually.** Each member should retain a dated decision, their own contribution, a reviewer’s actual observation, what changed and what evidence challenged their original assumption. Keep individual reflections and peer forms out of this public repository.
 
-**Next meeting.** Check lecturer approval, walk through the counter and manager paths, then revisit [sprint dependencies](../01-project-management/Scrum-and-release-plan.md#acceptance-dependencies). Record who decided what, the evidence, affected Jira keys and revision. Treat unresolved decisions as open. No sprint or implementation has started.
+**Next meeting.** Check lecturer approval, walk through the counter and manager paths, then revisit [sprint dependencies](../01-project-management/Scrum-and-release-plan.md#acceptance-dependencies). Record who decided what, the evidence, affected Jira keys and revision. Treat unresolved decisions as open. At the original review, no sprint or implementation had started. See the [current backlog](../01-project-management/Refined-backlog.md) for live planning context.

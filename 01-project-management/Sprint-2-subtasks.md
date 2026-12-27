@@ -1,5 +1,7 @@
 # Sprint 2 delivery subtasks
 
+[KAN-85 · Independent tools and Azure-only MySQL plan](../05-development-readiness/KAN-85-Setup.md)
+
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
 
 [Refined backlog](Refined-backlog.md) · [Sprint 1 handoff](Sprint-1-subtasks.md) · [Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) · [Acceptance criteria](../02-system-analysis/Business-Requirements-and-User-Stories.md)

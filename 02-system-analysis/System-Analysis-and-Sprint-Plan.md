@@ -1,8 +1,10 @@
 # COMP70047 | System analysis and sprint plan
 
+[KAN-85 · Independent tools and Azure-only MySQL plan](../05-development-readiness/KAN-85-Setup.md)
+
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
 
-**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 26 Done, 16 In Refinement and 53 To Do. Each future sprint has 36 points remaining.
+**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 26 Done, 16 In Refinement, 1 In Review and 52 To Do. Sprint 1 is active and Sprint 2 is planned. Each sprint has 36 points remaining.
 
 Seven store stories and three access stories form the [refined forecast](../01-project-management/Refined-backlog.md). Use preconfigured staff accounts for four roles. Defer the administrator dashboard and repeat entitlements. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
@@ -57,10 +59,10 @@ Agree who takes Product Owner and Scrum Master accountability at the first meeti
 
 **Azure hosting plan.** Deploy the frontend and ASP.NET Core API as separate Azure App Service apps. Only the API connects to the managed database. The frontend and API agree example JSON and errors before building each feature. Next.js with TypeScript is provisional. Check the current brief and subscription limits before provisioning.
 
-**Backend decision approved by Chamara.** Use .NET 10, EF Core 10 and the [MySql.EntityFrameworkCore provider](https://www.nuget.org/packages/MySql.EntityFrameworkCore) with local MySQL 8.4 and [Azure Database for MySQL Flexible Server](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions). Check the version against the current brief before implementation. Plan GitHub Actions for CI/CD.
+**Backend decision approved by Chamara.** Use .NET 10, EF Core 10 and the [MySql.EntityFrameworkCore provider](https://www.nuget.org/packages/MySql.EntityFrameworkCore) with [Azure Database for MySQL Flexible Server 8.4](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions). Check the version against the current brief before implementation. Plan GitHub Actions for CI/CD.
 
 1. Map the agreed ERD to C# entities and DbContext configuration. Generate a migration and review its keys, constraints and indexes.
-2. Apply it to a clean local database and test with fictional records. Commit the migration and model snapshot alongside the API.
+2. Apply it to a fresh isolated Azure test database and test with fictional records. Commit the migration and model snapshot alongside the API.
 3. For Azure, configure API connectivity and credentials outside Git. Generate and review a [migration SQL script](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying) for the target schema version, apply it once during deployment and verify customer lookup and stock confirmation.
 
 For confirmation, recheck access and lock the request. An authorised repeat of a completed request returns its existing receipt. Only Ready at the expected revision can create a new completion. Pending ID cannot proceed. Recheck registration, verification and locked stock. Save the receipt, line balance snapshot, batch deductions and movements in one transaction. Roll back all effects on a confirmed write failure. For an uncertain reply, recover the original request before any retry. See the [readiness review](../03-system-design/Readiness-review.md).
@@ -110,15 +112,15 @@ Assume two weeks per sprint starting Monday 28 December 2026. The confirmed dead
 
 ### Current Jira allocation
 
-| Future sprint | UK dates | Stories | Foundation | Design Done | Jira total | Remaining |
+| Sprint | Planned UK dates | Stories | Foundation | Design Done | Jira total | Remaining |
 |---|---|---:|---:|---:|---:|---:|
 | KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 20 | 16 | 6 | 42 | **36** |
 | KAN Sprint 2 | 11–24 Jan 2027 | 18 | 18 | 8 | 44 | **36** |
 | **Total** | | **38** | **34** | **14** | **86** | **72** |
 
-[KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) adds KAN-84–91 in Sprint 1 and KAN-92–95 in Sprint 2. The 14 design points closed before the first sprint and are excluded from velocity. All 47 subtasks remain unestimated. Both sprints are future forecasts. The team has no measured velocity.
+[KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) adds KAN-84–91 in Sprint 1 and KAN-92–95 in Sprint 2. The 14 design points closed before the first sprint and are excluded from velocity. All 47 subtasks remain unestimated. Jira shows Sprint 1 active from 27 December at 15:46 UTC, one day before the planned window. Sprint 2 remains planned. The team has no measured velocity.
 
-The 27 December milestone records design closure. Bars show allocation windows. Dependencies govern the actual order. Sprint bars represent future planning windows. The release target and handover buffer remain provisional.
+The 27 December milestone records design closure. Bars show allocation windows. Dependencies govern the actual order. Sprint bars show the original planned windows. The release target and handover buffer remain provisional.
 
 ```mermaid
 gantt
