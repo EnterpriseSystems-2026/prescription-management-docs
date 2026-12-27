@@ -6,7 +6,7 @@
 
 **27 December 2026** · [KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) · [Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) · [Sprint forecast](../01-project-management/Refined-backlog.md) · [Environment plan](Environment-plan.md)
 
-**Decision.** Keep the provisional stack pending KAN-84. The audit below records the original baseline. KAN-85 verified independent tools and trusted HTTPS on one workstation. Second-machine verification is pending. KAN-87 verified local MySQL and Workbench. Sprint 1 is active and Sprint 2 is planned, with 36 points remaining in each.
+**Decision.** Keep the provisional stack pending KAN-84. The audit below records the original baseline. KAN-85 verified independent tools and trusted HTTPS on one workstation. Second-machine verification is pending. KAN-87 verified local MySQL and Workbench. Sprint 1 is active and Sprint 2 is planned, with 34 and 36 points remaining respectively.
 
 ## Evidence from the four checkouts
 
@@ -38,7 +38,7 @@ The [assignment guide](../01-project-management/COMP70047-Assignment-Guide.md) f
 | [KAN-84](https://enterprisesystems-2026.atlassian.net/browse/KAN-84) | Assessment decision | Project | — | 1 | One documented decision. Track external waiting time separately. |
 | [KAN-85](https://enterprisesystems-2026.atlassian.net/browse/KAN-85) | Independent tools and HTTPS | Backend | — | 2 | Two runtime paths and a repeatable HTTPS trust check. |
 | [KAN-86](https://enterprisesystems-2026.atlassian.net/browse/KAN-86) | API and xUnit | Backend | KAN-84, KAN-85 | 2 | One API build and test skeleton. Authentication stays in KAN-43. |
-| [KAN-87](https://enterprisesystems-2026.atlassian.net/browse/KAN-87) | Local MySQL and Workbench | Backend | KAN-84, KAN-85 | 2 | Verify restricted access and isolation. Defer Azure checks to KAN-93. |
+| [KAN-87](https://enterprisesystems-2026.atlassian.net/browse/KAN-87) | Local MySQL and Workbench | Backend | KAN-84, KAN-85 | 2 | Done. Verified restricted migration grants, rollback, cross-access denials and guarded cleanup. Defer Azure checks to KAN-93. |
 | [KAN-88](https://enterprisesystems-2026.atlassian.net/browse/KAN-88) | Next.js build | Frontend | KAN-84, KAN-85 | 2 | One build toolchain and safe configuration. Login stays in KAN-44. |
 | [KAN-89](https://enterprisesystems-2026.atlassian.net/browse/KAN-89) | Code First compatibility | Backend | KAN-86, KAN-87 | 3 | Provider alignment plus real migration, rollback and recovery checks. |
 | [KAN-90](https://enterprisesystems-2026.atlassian.net/browse/KAN-90) | Playwright and Chromium | Frontend | KAN-85, KAN-88 | 2 | One browser and a smoke test. Product journeys remain in the story tasks. |
@@ -67,4 +67,4 @@ Start KAN-93 early in the window. Coordinate KAN-92 and KAN-94 with KAN-8 so a s
 
 Points measure team effort. The leads are proposed and do not assign individual quotas. KAN-83 has no estimate of its own. Feature-specific behaviour, schema mappings and acceptance tests remain in their original stories. Count no additional points for subtasks.
 
-**Capacity risk is high.** The remaining forecast rose from 38 to 72 points without measured velocity. Keep development at two items, review at one and QA at one. Check the database proof and clean startup at the first midpoint. If either slips, reforecast dependent stories before accepting them. Use observed Sprint 1 throughput to reconsider Sprint 2. If the approved target or time is insufficient, agree a scope reduction or extra iteration. Protect required reports, access controls, transaction safety and recovery evidence.
+**Capacity risk is high.** The original forecast rose from 38 to 72 points. After KAN-87, 70 remain and velocity is still unknown. Keep development at two items, review at one and QA at one. Check the database proof and clean startup at the first midpoint. If either slips, reforecast dependent stories before accepting them. Use observed Sprint 1 throughput to reconsider Sprint 2. If the approved target or time is insufficient, agree a scope reduction or extra iteration. Protect required reports, access controls, transaction safety and recovery evidence.

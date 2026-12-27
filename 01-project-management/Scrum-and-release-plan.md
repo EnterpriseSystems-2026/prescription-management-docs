@@ -4,7 +4,7 @@
 
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
 
-**27 December 2026** · [Jira status and sprint forecast](Refined-backlog.md) · 26 Done, 16 In Refinement, 1 In Review, 1 In Progress and 51 To Do. Sprint 1 is active and Sprint 2 is planned. Each sprint has 36 points remaining.
+**27 December 2026** · [Jira status and sprint forecast](Refined-backlog.md) · 27 Done, 16 In Refinement, 1 In Review and 51 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 34 points in Sprint 1 and 36 in Sprint 2.
 
 [Sprint 1 · Delivery subtasks and review evidence](Sprint-1-subtasks.md) · [Sprint 2 · Delivery subtasks and review evidence](Sprint-2-subtasks.md)
 
@@ -32,25 +32,25 @@ Judge Sprint 1 against the revised criteria only. All three integrated checks re
 
 | Sprint | Planned UK dates | Stories | Foundation | Design Done | Jira total | Remaining |
 |---|---|---:|---:|---:|---:|---:|
-| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 20 | 16 | 6 | 42 | **36** |
+| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 20 | 16 | 6 | 42 | **34** |
 | KAN Sprint 2 | 11–24 Jan 2027 | 18 | 18 | 8 | 44 | **36** |
-| **Total** | | **38** | **34** | **14** | **86** | **72** |
+| **Total** | | **38** | **34** | **14** | **86** | **70** |
 
-[KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) adds KAN-84–91 in Sprint 1 and KAN-92–95 in Sprint 2. The 14 design points closed before the first sprint and are excluded from velocity. All 47 subtasks remain unestimated. Jira shows Sprint 1 active from 27 December at 15:46 UTC, one day before the planned window. Sprint 2 remains planned. The team has no measured velocity.
+[KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) adds KAN-84–91 in Sprint 1 and KAN-92–95 in Sprint 2. KAN-87 completed two of the 16 Sprint 1 foundation points. The 14 design points closed before the first sprint and are excluded from velocity. All 47 subtasks remain unestimated. Jira shows Sprint 1 active from 27 December at 15:46 UTC, one day before the planned window. Sprint 2 remains planned. The team has no measured velocity.
 
 The 27 December milestone records design closure. Bars show allocation windows. Dependencies govern the actual order. Sprint bars show the original planned windows. The release target and handover buffer remain provisional.
 
 ```mermaid
 gantt
-    title COMP70047 – 72 points remaining
+    title COMP70047 – 70 points remaining
     dateFormat YYYY-MM-DD
     axisFormat %d %b
     tickInterval 1week
     todayMarker off
     section Before Sprint 1
     Design closed (14 pts) :done, milestone, design, 2026-12-27, 0d
-    section Sprint 1 (36 pts)
-    Setup and integration (16 pts) :t1, 2026-12-28, 14d
+    section Sprint 1 (34 pts)
+    Setup and integration (14 pts) :t1, 2026-12-28, 14d
     Access, customer, stock and ID (20 pts) :s1, 2026-12-28, 14d
     Review and retrospective :milestone, r1, 2027-01-10, 0d
     section Sprint 2 (36 pts)
@@ -74,10 +74,11 @@ gantt
 | [KAN-14](https://enterprisesystems-2026.atlassian.net/browse/KAN-14) Reporting | — | [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) Investigate prescriptions (5) |
 | [KAN-15](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) System analysis and design (Done) | KAN-16–19, KAN-21 and KAN-22 (6) | KAN-20, KAN-23–27 and KAN-30 (8) |
 | [KAN-39](https://enterprisesystems-2026.atlassian.net/browse/KAN-39) Staff access and audit | KAN-40 Authentication (3), KAN-41 Authorisation (5) | KAN-42 Audit review (3) |
-| [KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) Technical foundation | KAN-84–91 (16) | KAN-92–95 (18) |
+| [KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) Technical foundation | KAN-84–91 (14 remaining, KAN-87 done) | KAN-92–95 (18) |
 | **Jira total** | **42 points** | **44 points** |
 | Design already Done | 6 | 8 |
-| **Remaining** | **36 points** | **36 points** |
+| KAN-87 local database setup Done | 2 | 0 |
+| **Remaining** | **34 points** | **36 points** |
 
 | Window | Proposed scope | Review question |
 | --- | --- | --- |
