@@ -1,5 +1,7 @@
 # Prescription Management System
 
+[Jira board workflow, WIP limits and shared filters](01-project-management/Scrum-and-release-plan.md#jira-workflow)
+
 [Sprint 1 · Delivery subtasks and review evidence](01-project-management/Sprint-1-subtasks.md) · [Sprint 2 · Delivery subtasks and review evidence](01-project-management/Sprint-2-subtasks.md)
 
 [Development readiness handover](05-development-readiness/README.md) · [Ready](05-development-readiness/Definition-of-Ready.md) · [Done](05-development-readiness/Definition-of-Done.md)
