@@ -1,5 +1,7 @@
 # KAN-22 · Staff wireframes and navigation
 
+[KAN-36 · Staff sign-in, authorisation and audit](../access/README.md) covers W1–W5. After workspace selection, Counter Staff enter 01, Inventory Staff enter 06, managers enter 07 and administrators use the separate oversight view.
+
 Screens 00–09 cover store work. Staff sign in before 00. Screen 01 collects match details and 02 shows a verified profile only. See the separate [administrator wireframe](../access/KAN-15-Access-Administration.png). [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 [Editable draw.io document](KAN-22-HCI.drawio) · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-22) · [KAN-21 review](../erd/README.md#kan-21-review)

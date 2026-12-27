@@ -1,5 +1,7 @@
 # KAN-19 · High-level system architecture
 
+[KAN-36 · Staff sign-in, authorisation and audit](../access/README.md)
+
 Next.js calls the .NET 10 API. A staff identity may have an organisation grant separate from store assignments. Check the active scope for each action. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **Proposed design for team review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-19) · [Editable draw.io file](KAN-19-System-Architecture.drawio) · [Full-size PNG](KAN-19-System-Architecture.png)
@@ -21,7 +23,7 @@ The diagram assumes a server-side web application. Customers deal with staff as 
 | Crossing | Information exchanged | Receiver responsibility |
 | --- | --- | --- |
 | Staff browser ↔ web app | HTTPS forms, selections, prompts and results | Check the staff session, clear stale details after failure and show only the data needed for the task. |
-| Web app ↔ API | JSON over HTTPS with staff identity evidence, store, request reference and relevant fields | Verify the staff identity, role and store independently. Recheck changed details. Return a specific refusal, completion or authorised result. The identity mechanism remains open. |
+| Web app ↔ API | JSON over HTTPS with staff identity evidence, store, request reference and relevant fields | Verify the staff identity, role and store independently. Recheck changed details. Return a specific refusal, completion or authorised result. KAN-36 proposes API-managed opaque sessions with current grant checks. |
 | API ↔ MySQL | EF Core queries and transactional writes over TLS | Restrict application access to the API identity. Keep schema migration privileges separate from routine access. Reject duplicate completion references and roll back an incomplete write. |
 
 ## Walkthrough checks

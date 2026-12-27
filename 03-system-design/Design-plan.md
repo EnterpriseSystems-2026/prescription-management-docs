@@ -1,5 +1,7 @@
 # System analysis and design plan
 
+[KAN-36 · Staff sign-in, authorisation and audit](access/README.md)
+
 The supplementary KAN-15 authority matrix and administrator wireframe extend the shared design without increasing the sprint estimates. [Decision record](Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 [Full design and development readiness review](Readiness-review.md) · [Original six-design review](Consistency-review.md) · [Story and acceptance coverage](Consistency-review.md#story-coverage)
