@@ -1,5 +1,7 @@
 # Six-design consistency review
 
+This historical matrix records the original scope. For ten stories and 39 current criteria see the [refined backlog](../01-project-management/Refined-backlog.md).
+
 This is the original six-model review. The later decisions supersede its open scope questions. [Decision record](Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **Historical baseline.** See the [full review](Readiness-review.md) for the later diagrams, corrections and development decisions. The acceptance matrix below remains the detailed index of US01–US07.
@@ -74,6 +76,6 @@ The Jira descriptions still link to the earlier API copy of the requirements. Us
 | LO2 · Quality and reproducibility | Team later checks N01–N06, including keyboard completion, accessible warnings, 20 warmed lookups against 1,000 fictional records and a clean setup by another member. | Record actual results and environment. Compare latency with the proposed 19 of 20 within two seconds. Link commits and failures to Jira. |
 | LO3 · Individual reflection | Each member keeps their own decision, feedback, change and learning evidence privately. | Each claim should be supported by personal contribution and an observable result. |
 
-**Planning constraint.** Each proposed sprint has 23 points, not a measured velocity. The second carries nine points of stretch design. Protect the core lifecycle and acceptance evidence before extra diagrams. If capacity is tight, defer stretch work through refinement. Keep sequence work within the parent story estimates.
+**Revised forecast.** The [refined backlog](../01-project-management/Refined-backlog.md) forecasts 26 points per sprint, including 2 stretch points in Sprint 1 and 6 in Sprint 2.
 
 **Before implementation.** Confirm the course requirements, seeded records and permitted platform. Walk through the approved role boundaries with synthetic records.

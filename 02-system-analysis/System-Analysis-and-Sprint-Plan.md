@@ -1,6 +1,6 @@
 # COMP70047 | System analysis and sprint plan
 
-The seven stories cover store operations. Use preconfigured staff accounts for four roles. Defer the administrator dashboard and repeat entitlements. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
+Seven store stories and three access stories form the [refined forecast](../01-project-management/Refined-backlog.md). Use preconfigured staff accounts for four roles. Defer the administrator dashboard and repeat entitlements. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **Planning draft** · [Assignment guide and assessment evidence](../01-project-management/COMP70047-Assignment-Guide.md) · Both submissions due **10 February 2027**
 
@@ -63,17 +63,20 @@ For confirmation, recheck access and lock the request. An authorised repeat of a
 
 ## 4. Jira backlog
 
-Use a Scrum board with epics for Customer records, Fulfilment, Inventory, Reporting and System Analysis and Design. The IDs below are planning references. The [Jira allocation and Gantt chart](../01-project-management/Scrum-and-release-plan.md) map the US references to KAN stories and epics. Points are relative estimates for team discussion. Split each story into UI, API, data and acceptance tasks where relevant.
+Use a Scrum board with epics for Customer records, Fulfilment, Inventory, Reporting, Staff access and audit, and System Analysis and Design. The IDs below are planning references. The [Jira allocation and Gantt chart](../01-project-management/Scrum-and-release-plan.md) map the US references to KAN stories and epics. Points are relative estimates for team discussion. Split each story into UI, API, data and acceptance tasks where relevant.
 
 | Story | User story | Acceptance test | Guide | Sprint / points |
 | --- | --- | --- | --- | --- |
 | US01 | As counter staff, I want to identify a registered customer so I can start the right request. | C001 opens a request. An unknown or unverified ID cannot proceed. | R01 | 1 / 3 |
 | US02 | As counter staff, I want to review customer details so I can check the record before proceeding. | Show address, date of birth, age, conditions, allergies and two history items for C001 only. Check age on a birthday. | R02 | 1 / 3 |
-| US03 | As counter staff, I want to see my store's stock so I can tell whether a medicine is available. | Show two batches with different expiry dates in A and a separate balance in B. | R03 | 1 / 3 |
-| US04 | As counter staff, I want a prompt for flagged medicines so I can record the ID decision. | Ordinary items skip the prompt. Missing or failed verification blocks confirmation through the API as well as the UI. | R05 | 1 / 3 |
-| US05 | As counter staff, I want a single confirmation so a retry cannot charge stock twice. | Run the successful, repeated, concurrent and failed-save cases. Check balances and completed records after each. | R01, R03 | 2 / 5 |
+| US03 | As inventory staff, I want to see my store's stock so I can tell whether a medicine is available. | Show two batches with different expiry dates in A and a separate balance in B. | R03 | 1 / 3 |
+| US04 | As counter staff, I want a prompt for flagged medicines so I can record the ID decision. | Ordinary items skip the prompt. Record refusal and invalidate stale checks. US05 verifies direct confirmation denial. | R05 | 1 / 3 |
+| US05 | As counter staff, I want a single confirmation so a retry cannot charge stock twice. | Run the successful, repeated, concurrent and failed-save cases. Check balances and completed records after each. | R01, R03 | 2 / 8 |
 | US06 | As store staff, I want a warning below ten units so I can plan replenishment. | With the agreed store total, 11 and 10 show no warning. 9 and 0 show one. | R06 | 2 / 2 |
 | US07 | As a manager, I want to filter prescriptions so I can investigate a transaction. | Test date, customer and medicine filters individually, then together. Verify empty results and exclude failed requests from completed totals. | R04 | 2 / 5 |
+| US12 | Staff sign-in and sign-out | Restrict a new session, test rejection and invalidate sessions on exit. | N01, N05 | 1 / 3 |
+| US13 | Role and store enforcement | Grant a single context, test revocation, cross-store denial and audit failure. | N01, N05 | 1 / 5 |
+| US14 | Administrator audit review | Inspect E602, record the read and deny non-administrators. | N01, N05 | 2 / 3 |
 
 **Board workflow.** To Do → In Refinement → Ready for Dev → In Development → In Review → In QA → Ready for Deployment → In Production / Done. Flag blocked work with a reason and owner. A story is ready when its rule, sample data, dependencies and expected results are clear. Verify deployment before moving release work to In Production. Use Done for accepted non-release work. Link actual commits, screenshots and test results to the ticket.
 
@@ -103,13 +106,13 @@ Assume two weeks per sprint starting Monday 28 December 2026. The confirmed dead
 
 ### Current Jira allocation
 
-**46 points across two future sprints.** The seven stories account for 24 points. The 13 shared design tasks add 22. The seven sequence subtasks are included in their parent stories. [Design task breakdown](../03-system-design/Design-plan.md)
+**52 points across two future sprints.** Ten stories account for 38 points. The 13 existing design drafts require 14 review points. Seven sequence subtasks carry no separate estimates. Core scope is 44 points. Eight stretch points are the first candidates for deferral.
 
 | Sprint | UK dates | Stories | Core design | Stretch design | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
-| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 12 | 9 | 2 | **23** |
-| KAN Sprint 2 | 11–24 Jan 2027 | 12 | 2 | 9 | **23** |
-| **Total** | | **24** | **11** | **11** | **46** |
+| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 20 | 4 | 2 | **26** |
+| KAN Sprint 2 | 11–24 Jan 2027 | 18 | 2 | 6 | **26** |
+| **Total** | | **38** | **6** | **8** | **52** |
 
 The bars show the Jira planning windows. They do not imply individual task dates or completed work. Review milestones and the release target are proposed. The period after 24 January is a buffer outside the two sprints.
 
@@ -121,14 +124,14 @@ gantt
     tickInterval 1week
     todayMarker off
     section Sprint 1
-    Customer records, stock and ID (12 pts) :s1, 2026-12-28, 14d
-    BPMN, ERD and wireframes (9 pts) :d1, 2026-12-28, 14d
+    Access, customer, stock and ID (20 pts) :s1, 2026-12-28, 14d
+    Review BPMN, ERD and wireframes (4 pts) :d1, 2026-12-28, 14d
     Stretch - context and architecture (2 pts) :x1, 2026-12-28, 14d
     Review and retrospective :milestone, r1, 2027-01-10, 0d
     section Sprint 2
-    Supply, warnings and reports (12 pts) :s2, 2027-01-11, 14d
+    Supply, warnings, reports and audit (18 pts) :s2, 2027-01-11, 14d
     Prescription lifecycle (2 pts) :d2, 2027-01-11, 14d
-    Stretch - six supporting views (9 pts) :x2, 2027-01-11, 14d
+    Stretch - six supporting views (6 pts) :x2, 2027-01-11, 14d
     Demo and retrospective :milestone, r2, 2027-01-24, 0d
     section Handover
     Feedback and release checks :buffer, 2027-01-25, 14d
@@ -142,19 +145,20 @@ gantt
 | Jira epic | Sprint 1 · 28 Dec 2026–10 Jan 2027 | Sprint 2 · 11–24 Jan 2027 |
 | --- | --- | --- |
 | [KAN-11](https://enterprisesystems-2026.atlassian.net/browse/KAN-11) Customer records | [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) Verify customer (3), [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) Review record (3) | — |
-| [KAN-12](https://enterprisesystems-2026.atlassian.net/browse/KAN-12) Fulfilment | [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7) Required ID check (3) | [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) Confirm once (5) |
+| [KAN-12](https://enterprisesystems-2026.atlassian.net/browse/KAN-12) Fulfilment | [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7) Required ID check (3) | [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) Confirm once (8) |
 | [KAN-13](https://enterprisesystems-2026.atlassian.net/browse/KAN-13) Inventory | [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6) Store and batch stock (3) | [KAN-9](https://enterprisesystems-2026.atlassian.net/browse/KAN-9) Low-stock warning (2) |
 | [KAN-14](https://enterprisesystems-2026.atlassian.net/browse/KAN-14) Reporting | — | [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) Investigate prescriptions (5) |
-| [KAN-15](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) System analysis and design | KAN-16–19, KAN-21 and KAN-22 (11) | KAN-20, KAN-23–27 and KAN-30 (11) |
-| **Total** | **23 points** | **23 points** |
+| [KAN-15](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) System analysis and design | KAN-16–19, KAN-21 and KAN-22 (6) | KAN-20, KAN-23–27 and KAN-30 (8) |
+| [KAN-39](https://enterprisesystems-2026.atlassian.net/browse/KAN-39) Staff access and audit | KAN-40 Authentication (3), KAN-41 Authorisation (5) | KAN-42 Audit review (3) |
+| **Total** | **26 points** | **26 points** |
 
-The plan moves the ID check into the first sprint to balance the workload and prepare for confirmation. Use synthetic fixtures for the first review. Verify confirmation-dependent scenarios in Sprint 2, including repeat submissions, updated history and failed checks. Track unfinished checks explicitly. Equal points do not guarantee equal effort. Review availability before starting either sprint.
+The plan keeps the ID check in the first sprint to balance the workload and prepare for confirmation. Use synthetic fixtures for the first review. Verify confirmation-dependent scenarios in Sprint 2, including repeat submissions, updated history and failed checks. Track unfinished checks explicitly. Equal points do not guarantee equal effort. Review availability before starting either sprint.
 
 **Team allocation.** Chamara leads the transaction and database tests. The frontend developer owns the staff journey, errors and one Playwright walkthrough. The project lead maintains the backlog and BPMN, prepares expected report rows, runs acceptance checks and verifies installation. All three review the increment and record their own contributions.
 
 **Scope protection.** Keep all six case requirements represented. Defer multiple items, investigation dashboards, broader browser coverage and Azure deployment if optional. Use seeded data only if acceptable. If maintenance is required, prioritise US08 and US09 over optional infrastructure. If a third sprint becomes available, use observed gaps to choose improvements. Record only sprints actually conducted.
 
-**Test automation.** Add the [Playwright and integration checks](../04-testing/Testing-Strategy.md) as subtasks of US01–US07. Include the work in refinement estimates. Track unimplemented checks separately from passing tests.
+**Test automation.** Add the [Playwright and integration checks](../04-testing/Testing-Strategy.md) within US01–US07 and US12–US14. Include the work in refinement estimates. Track unimplemented checks separately from passing tests.
 
 **Recurring events.** Plan the sprint goal and capacity together on day one. Hold a 15-minute Daily Scrum each working day. Refine upcoming stories mid-sprint. Review the working increment with available stakeholders, then run a retrospective and assign one improvement to check next sprint. Record actual attendance, decisions and changes. If capacity falls, defer optional features first.
 

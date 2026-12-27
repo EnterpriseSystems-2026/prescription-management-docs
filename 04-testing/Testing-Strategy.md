@@ -16,13 +16,16 @@ Use fast unit tests for calculations and decisions. Use the API with a disposabl
 
 | Sprint and story | Requirement | Playwright journey | Backend evidence |
 |---|---|---|---|
+| 1 · US12 | KAN-40 | Sign in, sign out and revisit a protected screen. Verify rejection and expiry. | Reuse the expired session. Check minimal events and failure behaviour. |
+| 1 · US13 | KAN-41 | Switch stores and exercise all four roles. Verify prior data clears. | Revoke a grant mid-session. Reject direct requests and test denial logging. |
 | 1 · US01 | R01 | Find C001, then try an unknown ID. The previous record clears and the request cannot proceed. | Reject unregistered customers without a stock change. |
 | 1 · US02 | R02 | Select two customers with the same name. Only the selected customer's history appears. | Check age on either side of a birthday with a fixed date. Verify history ownership. |
 | 1 · US03 | R03 | Switch stores and compare batches, expiry dates and quantities. | Query the same medicine in two stores. Verify batch isolation. |
-| 1 · US04 | R05 | Compare flagged and ordinary medicines. Fail the ID check and verify no success screen appears. | Submit directly without the required verification. Assert no deduction or completed record. |
-| 2 · US05 | R01, R03 | Pass the check and confirm one unit. Refresh the receipt and verify a single completion. | Retry the same request, race two requests for one unit and force a failed write. Verify balances and transaction counts. |
+| 1 · US04 | R05 | Compare flagged and ordinary medicines. Fail the ID check and verify no success screen appears. | Verify invalidation after an edit and retention of a refusal. |
+| 2 · US05 | R01, R03 | Pass the check and confirm one unit. Refresh the receipt and verify a single completion. | Retry the same request, race two requests for one unit and force a failed write. Verify balances and transaction counts. AC6–8 require mismatch rejection, exactly one history entry after retry and blocked confirmation with missing or invalid ID evidence. |
 | 2 · US06 | R06 | Confirm a change from 10 to 9 in A. Check the warning appears only in A. | Test 11, 10, 9 and 0 against the agreed stock definition. |
 | 2 · US07 | R04 | Filter by date, customer and medicine, then clear filters and try an empty result. | Compare returned IDs to known completed records, including date boundaries and failed requests. |
+| 2 · US14 | KAN-42 | Open a bounded event page as administrator. Verify the other three roles cannot read it. | Check redaction, audit the read and deny access after revocation or audit failure. |
 
 ## First end-to-end demonstration
 
@@ -30,7 +33,7 @@ Seed a registered C001 and flagged M101 with 10 usable units in A and 24 in B. I
 
 ## Evidence record
 
-**Status · Planned and unrun.** Use the [24 acceptance checks](../03-system-design/Consistency-review.md#story-coverage) as the functional index. Mark each criterion separately. A draft diagram or simulated response cannot establish that the implementation passed.
+**Status · Planned and unrun.** Use the [39 acceptance checks](../02-system-analysis/Business-Requirements-and-User-Stories.md) as the functional index. Mark each criterion separately. A draft diagram or simulated response cannot establish that the implementation passed.
 
 | Quality target | Repeatable procedure | Pass condition |
 | --- | --- | --- |

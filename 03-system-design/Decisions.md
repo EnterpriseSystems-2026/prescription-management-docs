@@ -47,7 +47,7 @@ Only staff sign in. There is no Guest role or customer login. Customers particip
 
 ![Proposed administrator workspace for assigning S005 to Store B](access/KAN-15-Access-Administration.png)
 
-**Delivery boundary.** Preconfigure synthetic identities and test all four permission sets. The administration dashboard is a proposed extension outside the seven estimated stories. Keep the assessed warning below ten usable units. Any future configurable threshold needs a versioned policy so recovered receipts retain their meaning. No stock adjustment, role bypass or self-service customer journey is implied.
+**Delivery boundary.** Preconfigure synthetic identities and test all four permission sets. KAN-40–42 cover authentication, authorisation and read-only audit review. Configuration screens remain outside the ten estimated stories. Keep the assessed warning below ten usable units. Any future configurable threshold needs a versioned policy so recovered receipts retain their meaning. No stock adjustment, role bypass or self-service customer journey is implied.
 
 ## Evidence to collect
 
