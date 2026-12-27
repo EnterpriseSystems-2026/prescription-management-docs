@@ -1,5 +1,7 @@
 # KAN-39 · Refined two-sprint backlog
 
+[KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
+
 [Sprint 1 · Delivery subtasks and review evidence](Sprint-1-subtasks.md) · [Sprint 2 · Delivery subtasks and review evidence](Sprint-2-subtasks.md)
 
 [Live Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) · [Staff access and audit epic](https://enterprisesystems-2026.atlassian.net/browse/KAN-39) · [Requirements and acceptance criteria](../02-system-analysis/Business-Requirements-and-User-Stories.md)
@@ -8,21 +10,21 @@
 
 ## Jira status on 27 December 2026
 
-**38 points remain across ten stories.** The [planning Kanban](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) tracks 82 items.
+**72 points remain across ten stories and twelve technical tasks.** The [planning Kanban](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) tracks 95 items.
 
 | Status | Count | Scope |
 |---|---:|---|
 | Done | 26 | KAN-1 and KAN-2 setup, KAN-15 design epic and 23 deliverables KAN-16–38 |
 | In Refinement | 16 | KAN-3 team onboarding, five business epics KAN-11–14 and KAN-39, ten stories KAN-4–10 and KAN-40–42 |
-| To Do | 40 | KAN-43–66 for Sprint 1 and KAN-67–82 for Sprint 2, covering backend, frontend, database and testing |
+| To Do | 53 | 40 delivery subtasks KAN-43–82, technical epic KAN-83 and twelve tasks KAN-84–95 |
 
-| Future sprint | UK dates | Jira estimate | Design closed before start | Remaining |
-|---|---|---:|---:|---:|
-| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 26 | 6 | **20** |
-| KAN Sprint 2 | 11–24 Jan 2027 | 26 | 8 | **18** |
-| **Total** | | **52** | **14** | **38** |
+| Future sprint | UK dates | Stories | Foundation | Design Done | Jira total | Remaining |
+|---|---|---:|---:|---:|---:|---:|
+| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 20 | 16 | 6 | 42 | **36** |
+| KAN Sprint 2 | 11–24 Jan 2027 | 18 | 18 | 8 | 44 | **36** |
+| **Total** | | **38** | **34** | **14** | **86** | **72** |
 
-Jira retains the original estimates. Exclude the 14 pre-sprint points from velocity and sprint delivery claims. The 40 delivery subtasks and seven sequence subtasks carry no separate points. Both sprints remain unstarted.
+[KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) adds KAN-84–91 in Sprint 1 and KAN-92–95 in Sprint 2. The 14 design points closed before the first sprint and are excluded from velocity. All 47 subtasks remain unestimated. Both sprints are future forecasts. The team has no measured velocity.
 
 ### What closed before the sprints
 
@@ -33,6 +35,8 @@ Jira retains the original estimates. Exclude the 14 pre-sprint points from veloc
 The project owner waived the separate peer walkthrough for these published deliverables. Earlier draft and review notes describe the publication history. No peer sign-off, implementation, executed software tests or deployment is claimed. Recheck open lecturer decisions and agree owners, reviewers and demonstration targets before moving stories to Ready for Dev.
 
 ## Sprint 1 · Establish access and verify a request
+
+KAN-84–91 add 16 points before integrated acceptance. Check the platform and toolchain first. KAN-89 precedes KAN-45. KAN-91 brings the four checkouts together.
 
 | Work in recommended order | Points | Direct Jira blockers | Review result |
 |---|---:|---|---|
@@ -46,6 +50,8 @@ The project owner waived the separate peer walkthrough for these published deliv
 After the access boundary, progress KAN-4 and KAN-6 independently. Start the screen and test examples while the API is prepared. Use the completed process, data and screen designs to prepare checks.
 
 ## Sprint 2 · Confirm, reconcile and investigate
+
+KAN-92–95 add 18 points. Verify Azure feasibility early. Coordinate CI and fixture isolation with KAN-8. Rehearse recovery after KAN-92 and KAN-93 on the agreed target.
 
 | Work in recommended order | Points | Direct Jira blockers | Review result |
 |---|---:|---|---|

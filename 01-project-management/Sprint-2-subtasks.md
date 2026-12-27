@@ -1,10 +1,12 @@
 # Sprint 2 delivery subtasks
 
+[KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
+
 [Refined backlog](Refined-backlog.md) · [Sprint 1 handoff](Sprint-1-subtasks.md) · [Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) · [Acceptance criteria](../02-system-analysis/Business-Requirements-and-User-Stories.md)
 
 **11–24 January 2027 · Planned.** Demonstrate that one authorised confirmation produces one reliable receipt, an accurate stock warning and a reconcilable report. Separately prove that only an authorised administrator can inspect protected events.
 
-**18 points remaining.** Of the original 26, 8 design points closed on 27 December before Sprint 1. All four stories are In Refinement. Their 16 delivery subtasks are To Do. The three sequence subtasks are Done. Subtasks have no additional points.
+**36 points remaining.** Four stories in refinement carry 18 points. KAN-92–95 add 18 points for CI, Azure feasibility, synthetic data and release rehearsal. Require KAN-92 and KAN-93 before KAN-95. Eight design points are already Done. The 16 delivery and three sequence subtasks add no points.
 
 ## Three-member handoff
 

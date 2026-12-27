@@ -1,5 +1,7 @@
 # Six-design consistency review
 
+[KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
+
 This historical matrix records the original scope. For ten stories and 39 current criteria see the [refined backlog](../01-project-management/Refined-backlog.md).
 
 This is the original six-model review. The later decisions supersede its open scope questions. [Decision record](Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
@@ -76,6 +78,6 @@ The Jira descriptions still link to the earlier API copy of the requirements. Us
 | LO2 · Quality and reproducibility | Team later checks N01–N06, including keyboard completion, accessible warnings, 20 warmed lookups against 1,000 fictional records and a clean setup by another member. | Record actual results and environment. Compare latency with the proposed 19 of 20 within two seconds. Link commits and failures to Jira. |
 | LO3 · Individual reflection | Each member keeps their own decision, feedback, change and learning evidence privately. | Each claim should be supported by personal contribution and an observable result. |
 
-**Revised forecast.** The [refined backlog](../01-project-management/Refined-backlog.md) records 20 and 18 remaining points after pre-sprint design closure. Reforecast if the remaining work exceeds capacity.
+**Revised forecast.** The [refined backlog](../01-project-management/Refined-backlog.md) records 36 remaining points per sprint including technical preparation. Reforecast if the remaining work exceeds capacity.
 
 **Before implementation.** Confirm the course requirements, seeded records and permitted platform. Walk through the approved role boundaries with synthetic records.
