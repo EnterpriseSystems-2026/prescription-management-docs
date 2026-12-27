@@ -6,7 +6,7 @@
 
 [KAN-83 · Environment audit, task estimates and three-person plan](Foundation-audit.md)
 
-**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 26 Done, 16 In Refinement, 1 In Review, 1 In Progress and 51 To Do. Sprint 1 is active and Sprint 2 is planned. Each sprint has 36 points remaining.
+**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 27 Done, 16 In Refinement, 1 In Review and 51 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 34 points in Sprint 1 and 36 in Sprint 2.
 
 [Planning task](https://enterprisesystems-2026.atlassian.net/browse/KAN-38) · [Wiki handover](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Development-readiness) · [Scrum and release plan](../01-project-management/Scrum-and-release-plan.md)
 
