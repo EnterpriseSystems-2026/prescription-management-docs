@@ -1,6 +1,6 @@
 # Scrum workflow and release plan
 
-[Sprint 1 · Delivery subtasks and review evidence](Sprint-1-subtasks.md)
+[Sprint 1 · Delivery subtasks and review evidence](Sprint-1-subtasks.md) · [Sprint 2 · Delivery subtasks and review evidence](Sprint-2-subtasks.md)
 
 Apply the [Definition of Ready](../05-development-readiness/Definition-of-Ready.md) at refinement and the [Definition of Done](../05-development-readiness/Definition-of-Done.md) at review. KAN-38 is outside the current sprint estimates.
 
