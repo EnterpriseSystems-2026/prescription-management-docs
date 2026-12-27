@@ -1,8 +1,10 @@
 # Scrum workflow and release plan
 
+[KAN-85 · Independent tools and Azure-only MySQL plan](../05-development-readiness/KAN-85-Setup.md)
+
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
 
-**27 December 2026** · [Jira status and sprint forecast](Refined-backlog.md) · 26 Done, 16 In Refinement and 53 To Do. Each future sprint has 36 points remaining.
+**27 December 2026** · [Jira status and sprint forecast](Refined-backlog.md) · 26 Done, 16 In Refinement, 1 In Review and 52 To Do. Sprint 1 is active and Sprint 2 is planned. Each sprint has 36 points remaining.
 
 [Sprint 1 · Delivery subtasks and review evidence](Sprint-1-subtasks.md) · [Sprint 2 · Delivery subtasks and review evidence](Sprint-2-subtasks.md)
 
@@ -28,15 +30,15 @@ Judge Sprint 1 against the revised criteria only. All three integrated checks re
 
 ## Gantt chart
 
-| Future sprint | UK dates | Stories | Foundation | Design Done | Jira total | Remaining |
+| Sprint | Planned UK dates | Stories | Foundation | Design Done | Jira total | Remaining |
 |---|---|---:|---:|---:|---:|---:|
 | KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 20 | 16 | 6 | 42 | **36** |
 | KAN Sprint 2 | 11–24 Jan 2027 | 18 | 18 | 8 | 44 | **36** |
 | **Total** | | **38** | **34** | **14** | **86** | **72** |
 
-[KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) adds KAN-84–91 in Sprint 1 and KAN-92–95 in Sprint 2. The 14 design points closed before the first sprint and are excluded from velocity. All 47 subtasks remain unestimated. Both sprints are future forecasts. The team has no measured velocity.
+[KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) adds KAN-84–91 in Sprint 1 and KAN-92–95 in Sprint 2. The 14 design points closed before the first sprint and are excluded from velocity. All 47 subtasks remain unestimated. Jira shows Sprint 1 active from 27 December at 15:46 UTC, one day before the planned window. Sprint 2 remains planned. The team has no measured velocity.
 
-The 27 December milestone records design closure. Bars show allocation windows. Dependencies govern the actual order. Sprint bars represent future planning windows. The release target and handover buffer remain provisional.
+The 27 December milestone records design closure. Bars show allocation windows. Dependencies govern the actual order. Sprint bars show the original planned windows. The release target and handover buffer remain provisional.
 
 ```mermaid
 gantt
@@ -92,7 +94,7 @@ Include installation and handover in Sprint 2. Verify the ID check again with re
 |---|---|
 | [Planning Kanban · Board 3](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) | Inspect planned and unscheduled work together, including epics and subtasks. No active sprint is required. |
 | [Scrum · Board 2](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2) | Follow active sprint work during delivery. An empty board is expected before the first sprint starts. |
-| [Backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) | Refine stories, check dependencies and compare the point totals for each future sprint. |
+| [Backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) | Refine stories, check dependencies and compare the point totals for each sprint. |
 
 **One set of issues.** Moving a card to another status changes the underlying Jira issue wherever it appears. Use filters for a walkthrough and reserve status changes for actual progress. Count estimates on stories and separately estimated tasks only. The Kanban card count includes unestimated work.
 

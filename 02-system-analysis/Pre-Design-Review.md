@@ -1,5 +1,7 @@
 # COMP70047 | Readiness review before design
 
+[KAN-85 · Independent tools and Azure-only MySQL plan](../05-development-readiness/KAN-85-Setup.md)
+
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
 
 Historical checklist. The team resolved the prescription and access questions in KAN-15. Reopen them only if the current brief changes the scope. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
@@ -15,7 +17,7 @@ This review uses the [case requirements](Business-Requirements-and-User-Stories.
 | When | Already available | Next evidence and proposed owner |
 | --- | --- | --- |
 | Before the first design workshop | Working case, R01–R06, US01–US11, synthetic examples and proposed boundaries | Project lead brings the latest brief if available, notes any changes and identifies who can answer client questions. All three agree which questions can be explored with assumptions. |
-| Before committing a sprint | Initial story points, two calendar options and board workflow | Record each member’s availability, Product Owner and Scrum Master, sprint goal, review participant and dependencies. Confirm who owns database work, browser tests and release packaging. Seven core stories now have Jira keys, parent epics, points and future sprints. See the [allocation](System-Analysis-and-Sprint-Plan.md). |
+| Before committing a sprint | Initial story points, two calendar options and board workflow | Record each member’s availability, Product Owner and Scrum Master, sprint goal, review participant and dependencies. Confirm who owns database work, browser tests and release packaging. Seven core stories now have Jira keys, parent epics, points and sprint allocations. See the [allocation](System-Analysis-and-Sprint-Plan.md). |
 | During design | Process steps, logical entities, screen list and candidate endpoints | Produce reviewable BPMN, ERD and wireframes. Add a system context view and a short interaction sequence for the highest-risk transaction. Agree example requests, responses and error outcomes. |
 | Before developing each story | Acceptance criteria and proposed stack | Confirm data rules, permissions, contract, dependencies and how to reproduce the acceptance example. Resolve stack conflicts before framework-specific implementation. |
 | During development and testing | Test plan and illustrative data | Produce working increments, reviewed changes, repeatable test results, defect records and evidence of feedback. Actual implementation and results are outstanding. |
