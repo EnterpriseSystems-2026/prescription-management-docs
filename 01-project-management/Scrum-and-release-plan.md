@@ -81,19 +81,40 @@ Include installation and handover in Sprint 2. Verify the ID check again with re
 
 ## Jira workflow
 
-| Board column | Jira status | When to move the item here |
-| --- | --- | --- |
-| To Do | To Do | A new story records the user, need and value. It can remain in the backlog without a sprint. |
-| In Refinement | In Refinement | The team is clarifying scope, examples, dependencies and unanswered questions. |
-| Ready for Dev | Ready for Dev | The team understands the acceptance criteria, failure cases, dependencies and estimate. A ready item can still be unscheduled. |
-| In Development | In Progress | Someone has begun the agreed work. Jira retains its shared In Progress status. Link the branch when one exists. |
-| In Review | In Review | The author has provided a reviewable change, evidence of their own checks and a request for peer review. |
-| In QA | In QA | The reviewed increment is available for independent acceptance checks. Record version, expected result, actual result and evidence. |
-| Ready for Deployment | Ready for Deployment | QA passed. The team has identified release revisions, dependencies and recovery steps. This is unfinished work. |
-| In Production / Done | In Production | The release reached the agreed production target and a post-deployment check passed. Record the release and result. |
-| In Production / Done | Done | A non-deployment item, such as a reviewed document, meets its acceptance criteria. Do not use this to bypass a required release. |
+[Board 2](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2) shows active sprint work. Use the [backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) to plan future sprints. An empty board is expected until a sprint starts.
+
+### Column mappings and work in progress
+
+The board has eight columns and nine visible statuses. The final column accepts two statuses. The WIP maximum counts work items. A dash means no configured limit.
+
+| Board column | Jira status | WIP maximum | When to move the item here |
+|---|---|---:|---|
+| To Do | To Do | — | A new story records the user, need and value. It can remain in the backlog without a sprint. |
+| In Refinement | In Refinement | — | The team is clarifying scope, examples, dependencies and unanswered questions. |
+| Ready for Dev | Ready for Dev | — | The team understands the acceptance criteria, failure cases, dependencies and estimate. A ready item can still be unscheduled. |
+| In Development | In Progress | 2 | Someone has begun the agreed work. Jira retains its shared In Progress status. Link the branch when one exists. |
+| In Review | In Review | 1 | The author has provided a reviewable change, evidence of their own checks and a request for peer review. |
+| In QA | In QA | 1 | The reviewed increment is available for independent acceptance checks. Record version, expected result, actual result and evidence. |
+| Ready for Deployment | Ready for Deployment | — | QA passed. The team has identified release revisions, dependencies and recovery steps. This is unfinished work. |
+| In Production / Done | In Production | — | The release reached the agreed production target and a post-deployment check passed. Record the release and result. |
+| In Production / Done | Done | — | A non-deployment item, such as a reviewed document, meets its acceptance criteria. Do not use this to bypass a required release. |
+
+**Daily Scrum.** Two development slots allow one active item per developer. A single review slot and a single QA slot keep handoffs visible. If a column is full, help finish or unblock its work before pulling another item. These limits guide team decisions. They do not change story points or assign work automatically.
 
 **Exceptions.** Return failed reviews and QA failures to In Development with the reason and a reproducible example. Flag blocked work in its current column with the blocker, responsible person and next check. After a rollback, reopen affected work and record what happened. These are team conventions. Column order does not enforce transitions.
+
+### Shared custom filters
+
+Open **Filter** on the board or backlog. Clear active filters before checking the full sprint total. The [custom filter settings](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/settings/boards/2/custom-filters) contain these four saved queries.
+
+| Filter | Saved JQL | Team use |
+|---|---|---|
+| User stories | `issuetype = Story` | Review story scope and estimates. Separate design tasks are excluded, so the story subtotal differs from the sprint total. |
+| Flagged blockers | `Flagged IS NOT EMPTY AND statusCategory != Done` | Discuss flagged unfinished work. A dependency link alone does not set a flag. |
+| Review and QA | `status in ("In Review", "In QA")` | Agree who will review the change or run independent acceptance checks next. |
+| Release candidates | `status = "Ready for Deployment"` | Check release revisions, dependencies and recovery steps before deployment. |
+
+For example, if QA finds a duplicate history entry on a confirmation retry, record the failing case on KAN-8 and return it to In Development. Flag it only if progress is blocked. After correction, repeat peer review and QA before moving it to Ready for Deployment.
 
 ## Two-week Scrum routine
 
