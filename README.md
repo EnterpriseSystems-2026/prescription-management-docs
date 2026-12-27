@@ -1,5 +1,7 @@
 # Prescription Management System
 
+[Planning Kanban](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) · [Scrum board](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2) · [Sprint backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog)
+
 [Jira board workflow, WIP limits and shared filters](01-project-management/Scrum-and-release-plan.md#jira-workflow)
 
 [Sprint 1 · Delivery subtasks and review evidence](01-project-management/Sprint-1-subtasks.md) · [Sprint 2 · Delivery subtasks and review evidence](01-project-management/Sprint-2-subtasks.md)

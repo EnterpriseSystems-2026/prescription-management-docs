@@ -81,11 +81,19 @@ Include installation and handover in Sprint 2. Verify the ID check again with re
 
 ## Jira workflow
 
-[Board 2](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2) shows active sprint work. Use the [backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) to plan future sprints. An empty board is expected until a sprint starts.
+| View | When to use it |
+|---|---|
+| [Planning Kanban · Board 3](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) | Inspect planned and unscheduled work together, including epics and subtasks. No active sprint is required. |
+| [Scrum · Board 2](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2) | Follow active sprint work during delivery. An empty board is expected before the first sprint starts. |
+| [Backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) | Refine stories, check dependencies and compare the point totals for each future sprint. |
+
+**One set of issues.** Moving a card to another status changes the underlying Jira issue wherever it appears. Use filters for a walkthrough and reserve status changes for actual progress. Count estimates on stories and separately estimated tasks only. The Kanban card count includes unestimated work.
+
+The planning board lives under Chamara’s profile. The KAN space has viewer access to [KAN – All project work](https://enterprisesystems-2026.atlassian.net/issues/?filter=10002), which uses `project = KAN ORDER BY Rank ASC`. The Kanban sub-filter includes issues with an unreleased version or no fix version. For a complete historical search, use the saved filter directly.
 
 ### Column mappings and work in progress
 
-The board has eight columns and nine visible statuses. The final column accepts two statuses. The WIP maximum counts work items. A dash means no configured limit.
+Both boards use the same eight columns and nine visible statuses. The final column accepts two statuses. The WIP maximum counts work items. A dash means no configured limit.
 
 | Board column | Jira status | WIP maximum | When to move the item here |
 |---|---|---:|---|
@@ -105,7 +113,7 @@ The board has eight columns and nine visible statuses. The final column accepts 
 
 ### Shared custom filters
 
-Open **Filter** on the board or backlog. Clear active filters before checking the full sprint total. The [custom filter settings](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/settings/boards/2/custom-filters) contain these four saved queries.
+Open **Custom filters** on either board. Clear the selection before comparing totals. The four queries below are saved separately on each board. When changing a filter, compare [Scrum settings](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/settings/boards/2/custom-filters) with **Board settings → Custom filters** on the planning Kanban.
 
 | Filter | Saved JQL | Team use |
 |---|---|---|
