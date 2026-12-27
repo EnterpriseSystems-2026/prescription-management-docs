@@ -1,6 +1,6 @@
 # Prescription Management System
 
-[Sprint 1 · Delivery subtasks and review evidence](01-project-management/Sprint-1-subtasks.md)
+[Sprint 1 · Delivery subtasks and review evidence](01-project-management/Sprint-1-subtasks.md) · [Sprint 2 · Delivery subtasks and review evidence](01-project-management/Sprint-2-subtasks.md)
 
 [Development readiness handover](05-development-readiness/README.md) · [Ready](05-development-readiness/Definition-of-Ready.md) · [Done](05-development-readiness/Definition-of-Done.md)
 
