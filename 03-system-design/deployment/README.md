@@ -1,5 +1,7 @@
 # KAN-25 · Azure deployment and local fallback
 
+[KAN-36 · Staff sign-in, authorisation and audit](../access/README.md)
+
 The provisional web runtime is Next.js with TypeScript. Include four synthetic staff identities in both hosted and local rehearsals. No customer or Guest login. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **Proposed for team review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-25) · [Editable two-page draw.io file](KAN-25-Deployment.drawio) · [KAN-8 confirmation](../sequences/confirmation/README.md)
@@ -15,7 +17,7 @@ The provisional web runtime is Next.js with TypeScript. Include four synthetic s
 | Connection | Proposed configuration and owner | Rehearsal check |
 | --- | --- | --- |
 | Browser to web app | Frontend lead owns HTTPS, session settings and the server-side API address. Use the assigned host name. | Expire a test session and confirm the previous customer disappears. Browser assets contain no database credentials. |
-| Web app to API | Backend lead validates staff identity, role and current store assignment over HTTPS. Treat the API endpoint as publicly reachable. The identity provider and token validation design are open. | A manager limited to A cannot obtain B rows or counts by calling the API directly. Do not trust a store or role supplied by the browser. |
+| Web app to API | Backend lead validates staff identity, role and current store assignment over HTTPS. Treat the API endpoint as publicly reachable. KAN-36 proposes ASP.NET Core Identity and a server-side session store. Validate session persistence and revocation across restarts. | A manager limited to A cannot obtain B rows or counts by calling the API directly. Do not trust a store or role supplied by the browser. |
 | API to MySQL | Backend lead owns the database host, restricted runtime account and TLS certificate validation. Separate schema changes from routine queries. | Verify hostname and certificate trust, then confirm a read and a transaction with the restricted account. No database login is distributed to the web app. |
 
 For the demonstration, restrict the [MySQL public endpoint](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-networking-public) to the API app’s current [outbound address set](https://learn.microsoft.com/en-us/azure/app-service/overview-inbound-outbound-ips). Addresses may be shared and can change. Recheck them after plan changes. Network filtering alone cannot identify the API. Require database authentication and [verified TLS](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/security-tls-how-to-connect). Avoid broad Azure-wide access. If course policy requires private networking, revisit the design and estimate before hosting.

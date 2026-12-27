@@ -1,5 +1,7 @@
 # KAN-15 · Three project decisions
 
+[KAN-36 · Staff sign-in, authorisation and audit](access/README.md)
+
 The team agreed the following scope for the Drugs 4U classroom prototype. The case in Assignment.docx, images 7–8, describes the service. The technology choice and role boundaries are team decisions. The [course evidence](../01-project-management/COMP70047-Assignment-Guide.md) includes an older brief, so lecturer approval remains outstanding.
 
 ## 1 · Technology pending lecturer approval

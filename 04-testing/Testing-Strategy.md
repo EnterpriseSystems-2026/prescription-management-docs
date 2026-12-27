@@ -1,5 +1,7 @@
 # COMP70047 testing strategy
 
+[KAN-36 · Staff sign-in, authorisation and audit](../03-system-design/access/README.md) includes denial, session expiry, logout, revocation and audit failure walkthroughs for all four roles.
+
 Exercise the provisional Next.js and .NET 10 stack against MySQL 8.4 with synthetic records. Test all four staff roles and denied anonymous requests. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **Proposed automation.** Start with C# unit and API integration tests in the API repository. Add Playwright Test with TypeScript in the dedicated `prescription-management-e2e` repository when the first working screen is available. The browser suite can exercise either PHP or Next.js through the real API. Confirm suite ownership with the frontend developer.

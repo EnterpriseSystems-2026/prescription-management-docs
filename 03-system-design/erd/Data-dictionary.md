@@ -1,5 +1,7 @@
 # KAN-21 · Logical data dictionary
 
+[KAN-36 · Staff sign-in, authorisation and audit](../access/README.md) extends this model with OrganisationGrant, StaffSession, SessionAssignment and AuditEvent. Identity credentials stay outside the operational schema.
+
 Operational assignments and organisation grants have different scopes. Reject any attempt to use an organisation grant as a supply assignment. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 [Model and rules](README.md) · [Editable ERD](KAN-21-ERD.drawio)

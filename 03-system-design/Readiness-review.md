@@ -1,10 +1,12 @@
 # COMP70047 · Design consistency and development readiness
 
+[KAN-36 · Staff sign-in, authorisation and audit](access/README.md)
+
 Use the agreed boundaries below for refinement. Course approval remains open. [Decision record](Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **Decision for KAN-15** · Ready for a team walkthrough. The team adopted the completed-request model and four roles. Confirm the current brief and platform with the lecturer before committing. Deployment, implementation and peer validation remain outstanding.
 
-The review covers [the baseline before corrections](https://github.com/EnterpriseSystems-2026/prescription-management-docs/tree/ea817fe748f378c765aa70ea2938d014793553f5) and the accompanying revisions. The seven Jira stories match the [24 acceptance statements](Consistency-review.md#story-coverage) in the requirements. All seven stories, 13 shared design tasks and seven sequence subtasks were To Do at review. The baseline has 19 editable sources and 49 pages because KAN-28 and KAN-29 share one file. The KAN-15 supplement adds two pages, giving 20 sources and 51 pages. File counts demonstrate coverage only.
+The review covers [the baseline before corrections](https://github.com/EnterpriseSystems-2026/prescription-management-docs/tree/ea817fe748f378c765aa70ea2938d014793553f5) and the accompanying revisions. The seven Jira stories match the [24 acceptance statements](Consistency-review.md#story-coverage) in the requirements. All seven stories, 13 shared design tasks and seven sequence subtasks were To Do at review. The baseline has 19 editable sources and 49 pages because KAN-28 and KAN-29 share one file. The KAN-15 supplement adds two pages, giving 20 sources and 51 pages. KAN-36 adds three sources and twelve pages for a total of 23 sources and 63 pages. File counts demonstrate coverage only.
 
 ## Course evidence and limits
 
@@ -62,7 +64,7 @@ An original warning describes the confirmation instant. A fresh inventory result
 | Before stack commitment · project lead | Keep the current technology choices provisional. | Obtain cohort-specific guidance on the case, technology, modelling format, hosted demonstration and submission. If an older platform is mandatory, revise deployment, build and handover plans. |
 | Before schema commitment · backend lead | One completed request counts once. No repeats or partial supply. | Reconcile a split batch and a retry. Confirm whether seeded inventory is sufficient. |
 | Before personal data screens · project and frontend leads | Only a matched Counter encounter permits shared history. | Test a store change and a revoked grant. Confirm no profile is visible to Inventory, Manager or System Administrator. |
-| Before confirmation · backend and frontend leads | Use request ID plus expected revision. Derive actor from the session. An amended line invalidates old checks. | Agree identity mechanism, expiry-day eligibility, acceptable DOB evidence and who handles interrupted handover. If a new rule requires evidence while Ready, block and start a fresh matched attempt only after cancellation is safe. |
+| Before confirmation · backend and frontend leads | Use request ID plus expected revision. Derive actor from the session. An amended line invalidates old checks. | Review the KAN-36 session proposal and agree expiry-day eligibility, acceptable DOB evidence and who handles interrupted handover. If a new rule requires evidence while Ready, block and start a fresh matched attempt only after cancellation is safe. |
 | Before release · whole team | Rehearse locally with separate fictional datasets. | Confirm the assessed target. Retain a clean setup record, release versions, actual tests and recovery evidence. Escalate unresolved outcomes in their original environment. |
 
 ## Evaluate the design at MSc level

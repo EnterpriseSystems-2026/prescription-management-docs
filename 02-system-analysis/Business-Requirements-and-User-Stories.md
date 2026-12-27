@@ -1,5 +1,7 @@
 # Prescription Management System | Business requirements and user stories
 
+[KAN-36 · Staff sign-in, authorisation and audit](../03-system-design/access/README.md)
+
 One completed store request counts once. Four authenticated staff roles use the application. No Guest or customer login. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **COMP70047 Enterprise Systems · Analysis draft 1 · For team and lecturer review**
