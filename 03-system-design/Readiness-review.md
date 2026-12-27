@@ -1,5 +1,7 @@
 # COMP70047 · Design consistency and development readiness
 
+[KAN-38 preparation guides](../05-development-readiness/README.md) cover the environment, coding standards, test profiles and Ready and Done decisions. A proposed setup is not evidence of a working environment.
+
 [KAN-37 walkthrough](contracts/README.md) · [OpenAPI 3.1](contracts/openapi.yaml) · [Database conventions](contracts/Database-conventions.md)
 
 [KAN-36 · Staff sign-in, authorisation and audit](access/README.md)
