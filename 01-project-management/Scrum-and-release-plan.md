@@ -1,5 +1,7 @@
 # Scrum workflow and release plan
 
+Apply the [Definition of Ready](../05-development-readiness/Definition-of-Ready.md) at refinement and the [Definition of Done](../05-development-readiness/Definition-of-Done.md) at review. KAN-38 is outside the current sprint estimates.
+
 Keep the seven-story forecast. Include four-role access checks in refinement. The administration dashboard, repeats and partial dispensing have no sprint allocation. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **COMP70047 · Prescription Management System · Three-person team**

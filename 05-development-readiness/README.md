@@ -1,0 +1,19 @@
+# Development readiness · KAN-38
+
+[Planning task](https://enterprisesystems-2026.atlassian.net/browse/KAN-38) · [Wiki handover](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Development-readiness) · [Scrum and release plan](../01-project-management/Scrum-and-release-plan.md)
+
+**Review draft.** Use these five documents to prepare the first increment. The proposed environment has not been provisioned. Data examples are fictional. No application, migration or sprint starts from this plan.
+
+| When | Team action | Evidence to retain |
+|---|---|---|
+| Before selecting work | Apply the [Definition of Ready](Definition-of-Ready.md) to each candidate. | Story, reviewer, unresolved dependency and planning decision. |
+| Before implementation | Walk through the [environment plan](Environment-plan.md) and confirm the assessed platform. | Approved versions, owners and an agreed demonstration target. |
+| While reviewing a change | Apply the [coding standards](Coding-standards.md) to the affected layers. | Jira-linked PRs, checks and review findings. |
+| Before testing | Choose one [synthetic data profile](Synthetic-test-data.md). | Fixture revision, clock, actor, scope and opening state. |
+| Before claiming credit | Apply the [Definition of Done](Definition-of-Done.md) to the evidence. | Actual results, remaining gaps and delivery or document acceptance. |
+
+## First team walkthrough
+
+Use KAN-5 as the practice item. Ask the frontend lead to explain how C001 differs from the other Alex Example. Ask the backend lead how a refused request stays out of history. The project lead checks whether the team can demonstrate US02 AC4 before KAN-8 is available. A preloaded record can test presentation but cannot prove confirmation adds exactly one line. Record the split or sequencing decision before committing points.
+
+**Still open.** The project lead checks the current brief, assessment target, registration and stock maintenance scope. The developers review the expiry-day policy, session settings, audit retention and interrupted handover. Re-estimate implementation separately from the design tasks. Preserve individual reflection and peer assessment privately.

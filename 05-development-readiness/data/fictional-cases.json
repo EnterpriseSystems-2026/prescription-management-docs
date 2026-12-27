@@ -1,0 +1,468 @@
+{
+  "fixtureVersion": "1.0",
+  "businessDate": "2027-01-15",
+  "clockUtc": "2027-01-15T09:12:43Z",
+  "stores": [
+    {
+      "storeId": "A",
+      "storeName": "Example store A",
+      "timeZone": "Europe/London"
+    },
+    {
+      "storeId": "B",
+      "storeName": "Example store B",
+      "timeZone": "Europe/London"
+    }
+  ],
+  "medicines": [
+    {
+      "medicineId": "M101",
+      "displayName": "Sample item M101",
+      "dobCheck": true
+    },
+    {
+      "medicineId": "M102",
+      "displayName": "Sample item M102",
+      "dobCheck": false
+    },
+    {
+      "medicineId": "M103",
+      "displayName": "Sample item M103",
+      "dobCheck": false
+    },
+    {
+      "medicineId": "M104",
+      "displayName": "Sample item M104",
+      "dobCheck": false
+    },
+    {
+      "medicineId": "M105",
+      "displayName": "Sample item M105",
+      "dobCheck": false
+    }
+  ],
+  "customers": [
+    {
+      "customerId": "C001",
+      "name": "Alex Example",
+      "birthDate": "2000-01-15",
+      "active": true,
+      "address": "14 Example Street, Testford"
+    },
+    {
+      "customerId": "C002",
+      "name": "Alex Example",
+      "birthDate": "1995-03-21",
+      "active": true,
+      "address": "22 Example Street, Testford"
+    },
+    {
+      "customerId": "C003",
+      "name": "Robin Sample",
+      "birthDate": "1988-09-10",
+      "active": false,
+      "address": "3 Example Street, Testford"
+    },
+    {
+      "customerId": "C004",
+      "name": "Lee Fiction",
+      "birthDate": "1991-02-08",
+      "active": true,
+      "address": "4 Example Street, Testford"
+    }
+  ],
+  "staff": [
+    {
+      "staffId": "S001",
+      "displayName": "Alex Staff",
+      "enabled": true,
+      "grants": [
+        {
+          "grantId": "G1",
+          "role": "counter",
+          "storeId": "A"
+        }
+      ]
+    },
+    {
+      "staffId": "S002",
+      "displayName": "Store A stock",
+      "enabled": true,
+      "grants": [
+        {
+          "grantId": "S002G0",
+          "role": "inventory",
+          "storeId": "A"
+        }
+      ]
+    },
+    {
+      "staffId": "S003",
+      "displayName": "A only",
+      "enabled": true,
+      "grants": [
+        {
+          "grantId": "S003G0",
+          "role": "manager",
+          "storeId": "A"
+        }
+      ]
+    },
+    {
+      "staffId": "S004",
+      "displayName": "Store B counter",
+      "enabled": true,
+      "grants": [
+        {
+          "grantId": "S004G0",
+          "role": "counter",
+          "storeId": "B"
+        }
+      ]
+    },
+    {
+      "staffId": "S005",
+      "displayName": "Test inventory",
+      "enabled": true,
+      "grants": [
+        {
+          "grantId": "S005G0",
+          "role": "inventory",
+          "storeId": "B"
+        }
+      ]
+    },
+    {
+      "staffId": "S006",
+      "displayName": "Test manager",
+      "enabled": true,
+      "grants": [
+        {
+          "grantId": "S006G0",
+          "role": "manager",
+          "storeId": "A"
+        },
+        {
+          "grantId": "S006G1",
+          "role": "manager",
+          "storeId": "B"
+        }
+      ]
+    },
+    {
+      "staffId": "S007",
+      "displayName": "Second counter",
+      "enabled": true,
+      "grants": [
+        {
+          "grantId": "S007G0",
+          "role": "counter",
+          "storeId": "A"
+        }
+      ]
+    },
+    {
+      "staffId": "S008",
+      "displayName": "Disabled example",
+      "enabled": false,
+      "grants": [
+        {
+          "grantId": "S008G0",
+          "role": "counter",
+          "storeId": "A"
+        }
+      ]
+    },
+    {
+      "staffId": "S009",
+      "displayName": "Test administrator",
+      "enabled": true,
+      "grants": [
+        {
+          "grantId": "S009G0",
+          "role": "administrator",
+          "storeId": null
+        }
+      ]
+    },
+    {
+      "staffId": "S010",
+      "displayName": "No current grant",
+      "enabled": true,
+      "grants": []
+    },
+    {
+      "staffId": "S011",
+      "displayName": "Switch example",
+      "enabled": true,
+      "grants": [
+        {
+          "grantId": "S011G0",
+          "role": "inventory",
+          "storeId": "A"
+        },
+        {
+          "grantId": "S011G1",
+          "role": "inventory",
+          "storeId": "B"
+        }
+      ]
+    }
+  ],
+  "grantDefaults": {
+    "activeFrom": "2027-01-01T00:00:00Z",
+    "activeUntil": null
+  },
+  "clinical": {
+    "C001": {
+      "allergies": {
+        "status": "recorded",
+        "reviewedAt": "2027-01-15T09:12:43Z",
+        "entries": [
+          "Example A"
+        ]
+      },
+      "conditions": {
+        "status": "recorded",
+        "reviewedAt": "2027-01-15T09:12:43Z",
+        "entries": [
+          "Example B"
+        ]
+      },
+      "history": {
+        "status": "recorded",
+        "reviewedAt": "2027-01-15T09:12:43Z",
+        "entries": [
+          {
+            "source": "prior",
+            "reference": "H02",
+            "medicineName": "Sample item M102",
+            "takenOn": "2026-12-04"
+          },
+          {
+            "source": "prior",
+            "reference": "H01",
+            "medicineName": "Sample item M103",
+            "takenOn": "2026-10-21"
+          }
+        ]
+      }
+    },
+    "C002": {
+      "allergies": {
+        "status": "unknown",
+        "reviewedAt": null,
+        "entries": []
+      },
+      "conditions": {
+        "status": "unknown",
+        "reviewedAt": null,
+        "entries": []
+      },
+      "history": {
+        "status": "unknown",
+        "reviewedAt": null,
+        "entries": []
+      }
+    },
+    "C003": {
+      "allergies": {
+        "status": "unknown",
+        "reviewedAt": null,
+        "entries": []
+      },
+      "conditions": {
+        "status": "unknown",
+        "reviewedAt": null,
+        "entries": []
+      },
+      "history": {
+        "status": "unknown",
+        "reviewedAt": null,
+        "entries": []
+      }
+    },
+    "C004": {
+      "allergies": {
+        "status": "reviewedEmpty",
+        "reviewedAt": "2027-01-15T09:12:43Z",
+        "entries": []
+      },
+      "conditions": {
+        "status": "reviewedEmpty",
+        "reviewedAt": "2027-01-15T09:12:43Z",
+        "entries": []
+      },
+      "history": {
+        "status": "reviewedEmpty",
+        "reviewedAt": "2027-01-15T09:12:43Z",
+        "entries": []
+      }
+    }
+  },
+  "batches": [
+    {
+      "batchId": "A0",
+      "storeId": "A",
+      "medicineId": "M101",
+      "lotCode": "LOT-A0",
+      "expiresOn": "2027-01-14",
+      "onHand": 5
+    },
+    {
+      "batchId": "A1",
+      "storeId": "A",
+      "medicineId": "M101",
+      "lotCode": "LOT-A1",
+      "expiresOn": "2027-01-31",
+      "onHand": 4
+    },
+    {
+      "batchId": "A2",
+      "storeId": "A",
+      "medicineId": "M101",
+      "lotCode": "LOT-A2",
+      "expiresOn": "2027-02-28",
+      "onHand": 6
+    },
+    {
+      "batchId": "B1",
+      "storeId": "B",
+      "medicineId": "M101",
+      "lotCode": "LOT-B1",
+      "expiresOn": "2027-03-31",
+      "onHand": 24
+    },
+    {
+      "batchId": "A3",
+      "storeId": "A",
+      "medicineId": "M102",
+      "lotCode": "LOT-A3",
+      "expiresOn": "2027-05-31",
+      "onHand": 12
+    },
+    {
+      "batchId": "B2",
+      "storeId": "B",
+      "medicineId": "M102",
+      "lotCode": "LOT-B2",
+      "expiresOn": "2027-05-31",
+      "onHand": 14
+    },
+    {
+      "batchId": "A4",
+      "storeId": "A",
+      "medicineId": "M104",
+      "lotCode": "LOT-A4",
+      "expiresOn": "2027-01-14",
+      "onHand": 3
+    },
+    {
+      "batchId": "A5",
+      "storeId": "A",
+      "medicineId": "M105",
+      "lotCode": "LOT-A5",
+      "expiresOn": "2027-01-31",
+      "onHand": 0
+    }
+  ],
+  "reportOnly": [
+    {
+      "reference": "P01",
+      "storeId": "A",
+      "customerId": "C001",
+      "medicineId": "M101",
+      "units": 1,
+      "eventAt": "2027-01-15T00:00:00Z",
+      "state": "completed"
+    },
+    {
+      "reference": "P02",
+      "storeId": "A",
+      "customerId": "C002",
+      "medicineId": "M102",
+      "units": 2,
+      "eventAt": "2027-01-15T23:59:00Z",
+      "state": "completed"
+    },
+    {
+      "reference": "P03",
+      "storeId": "B",
+      "customerId": "C001",
+      "medicineId": "M102",
+      "units": 3,
+      "eventAt": "2027-01-16T00:00:00Z",
+      "state": "completed"
+    },
+    {
+      "reference": "P04",
+      "storeId": "A",
+      "customerId": "C001",
+      "medicineId": "M101",
+      "units": 1,
+      "eventAt": "2027-01-15T12:00:00Z",
+      "state": "refused"
+    }
+  ],
+  "reportChecks": [
+    {
+      "filter": {},
+      "refs": [
+        "P01",
+        "P02",
+        "P03"
+      ],
+      "units": 6
+    },
+    {
+      "filter": {
+        "date": "2027-01-15"
+      },
+      "refs": [
+        "P01",
+        "P02"
+      ],
+      "units": 3
+    },
+    {
+      "filter": {
+        "customerId": "C001"
+      },
+      "refs": [
+        "P01",
+        "P03"
+      ],
+      "units": 4
+    },
+    {
+      "filter": {
+        "medicineId": "M102"
+      },
+      "refs": [
+        "P02",
+        "P03"
+      ],
+      "units": 5
+    },
+    {
+      "filter": {
+        "date": "2027-01-15",
+        "customerId": "C001",
+        "medicineId": "M101"
+      },
+      "refs": [
+        "P01"
+      ],
+      "units": 1
+    },
+    {
+      "filter": {
+        "date": "2027-01-15",
+        "customerId": "C001",
+        "medicineId": "M102"
+      },
+      "refs": [],
+      "units": 0
+    }
+  ]
+}
