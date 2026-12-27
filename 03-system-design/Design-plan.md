@@ -1,5 +1,7 @@
 # System analysis and design plan
 
+[KAN-37 walkthrough](contracts/README.md) · [OpenAPI 3.1](contracts/openapi.yaml) · [Database conventions](contracts/Database-conventions.md)
+
 [KAN-36 · Staff sign-in, authorisation and audit](access/README.md)
 
 The supplementary KAN-15 authority matrix and administrator wireframe extend the shared design without increasing the sprint estimates. [Decision record](Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
