@@ -1,8 +1,10 @@
 # Prescription Management System
 
+[KAN-85 · Independent tools and Azure-only MySQL plan](05-development-readiness/KAN-85-Setup.md)
+
 [KAN-83 · Environment audit, task estimates and three-person plan](05-development-readiness/Foundation-audit.md)
 
-**27 December 2026** · [Jira status and sprint forecast](01-project-management/Refined-backlog.md) · 26 Done, 16 In Refinement and 53 To Do. Each future sprint has 36 points remaining.
+**27 December 2026** · [Jira status and sprint forecast](01-project-management/Refined-backlog.md) · 26 Done, 16 In Refinement, 1 In Review and 52 To Do. Sprint 1 is active and Sprint 2 is planned. Each sprint has 36 points remaining.
 
 [Planning Kanban](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) · [Scrum board](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2) · [Sprint backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog)
 
@@ -20,7 +22,7 @@ Start with the team decisions and the four-role access model. The stack awaits l
 
 **COMP70047 · Enterprise Systems · MSc group project**
 
-Drugs 4U wants to replace paper prescription records across its stores. This repository brings together the project plan, requirements, process models and proposed tests. The **dev** branch holds review drafts. The team has not started implementation or a sprint.
+Drugs 4U wants to replace paper prescription records across its stores. This repository brings together the project plan, requirements, process models and proposed tests. The **dev** branch holds review drafts. The team has not started application implementation.
 
 ## Reading guide
 
@@ -48,7 +50,7 @@ Start with the system boundary, then compare the paper workflow with the propose
 | [KAN-20 · UML use cases and descriptions](03-system-design/use-cases/README.md) | [Staff roles and goals](03-system-design/use-cases/KAN-20-Use-Cases.png) | [draw.io](03-system-design/use-cases/KAN-20-Use-Cases.drawio) |
 | [KAN-23 · Prescription lifecycle](03-system-design/lifecycle/README.md) | [Request states](03-system-design/lifecycle/KAN-23-Lifecycle-Request.png) · [Recovery](03-system-design/lifecycle/KAN-23-Lifecycle-Recovery.png) | [draw.io, two pages](03-system-design/lifecycle/KAN-23-Lifecycle.drawio) |
 | [KAN-24 · UML domain classes](03-system-design/domain/README.md) | [People and access](03-system-design/domain/KAN-24-Domain-People.png) · [Supply rules](03-system-design/domain/KAN-24-Domain-Supply.png) | [draw.io, two pages](03-system-design/domain/KAN-24-Domain.drawio) |
-| [KAN-25 · Deployment](03-system-design/deployment/README.md) | [Azure demo](03-system-design/deployment/KAN-25-Deployment-Azure.png) · [Local fallback](03-system-design/deployment/KAN-25-Deployment-Local.png) | [draw.io, two pages](03-system-design/deployment/KAN-25-Deployment.drawio) |
+| [KAN-25 · Deployment](03-system-design/deployment/README.md) | [Azure demo](03-system-design/deployment/KAN-25-Deployment-Azure.png) · [superseded local database option](03-system-design/deployment/KAN-25-Deployment-Local.png) | [draw.io, two pages](03-system-design/deployment/KAN-25-Deployment.drawio) |
 | [KAN-26 · CI/CD pipeline](03-system-design/pipeline/README.md) | [Integration](03-system-design/pipeline/KAN-26-Pipeline-Integration.png) · [Release](03-system-design/pipeline/KAN-26-Pipeline-Release.png) | [draw.io, two pages](03-system-design/pipeline/KAN-26-Pipeline.drawio) |
 | [KAN-27 · UML components](03-system-design/components/README.md) | [Contracts](03-system-design/components/KAN-27-Components-Contracts.png) · [Persistence](03-system-design/components/KAN-27-Components-Persistence.png) | [draw.io, two pages](03-system-design/components/KAN-27-Components.drawio) |
 | [KAN-30 · Data flows](03-system-design/data-flow/README.md) | [Counter](03-system-design/data-flow/KAN-30-Data-Flow-Counter.png) · [Reporting and inventory](03-system-design/data-flow/KAN-30-Data-Flow-Reporting.png) | [draw.io, two pages](03-system-design/data-flow/KAN-30-Data-Flow.drawio) |

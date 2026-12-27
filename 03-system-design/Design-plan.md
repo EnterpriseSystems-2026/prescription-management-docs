@@ -1,8 +1,10 @@
 # System analysis and design plan
 
+[KAN-85 · Independent tools and Azure-only MySQL plan](../05-development-readiness/KAN-85-Setup.md)
+
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
 
-**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 26 Done, 16 In Refinement and 53 To Do. Each future sprint has 36 points remaining.
+**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 26 Done, 16 In Refinement, 1 In Review and 52 To Do. Sprint 1 is active and Sprint 2 is planned. Each sprint has 36 points remaining.
 
 [KAN-37 walkthrough](contracts/README.md) · [OpenAPI 3.1](contracts/openapi.yaml) · [Database conventions](contracts/Database-conventions.md)
 
@@ -122,7 +124,7 @@ The earlier Assignment.docx images 12, 13 and 18 identify BPMN, an ERD and HCI w
 | [KAN-19](https://enterprisesystems-2026.atlassian.net/browse/KAN-19) | High-level architecture diagram | [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4), [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8), [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) | Identify responsibilities, interfaces and trust boundaries. Explain one architectural alternative and record any outstanding technology approvals. |
 | [KAN-24](https://enterprisesystems-2026.atlassian.net/browse/KAN-24) | UML domain class diagram | [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5), [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6), [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) | Show domain responsibilities, associations, multiplicities and business invariants. Explain where the domain model differs from the ERD. |
 | [KAN-23](https://enterprisesystems-2026.atlassian.net/browse/KAN-23) | Prescription lifecycle state machine | [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7), [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) | Identify permitted transitions, guards, failure paths and terminal states. Check verification changes and repeated confirmation against the sequence diagrams. |
-| [KAN-25](https://enterprisesystems-2026.atlassian.net/browse/KAN-25) | Azure deployment diagram | [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) | Map intended environments, runtime boundaries, network access and configuration ownership. Record the local fallback, student quota assumptions and unverified dependencies. No provisioning. |
+| [KAN-25](https://enterprisesystems-2026.atlassian.net/browse/KAN-25) | Azure deployment diagram | [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) | Map intended environments, runtime boundaries, network access and configuration ownership. Record the superseded local database option, student quota assumptions and unverified dependencies. No provisioning. |
 
 ### Conditional views
 
