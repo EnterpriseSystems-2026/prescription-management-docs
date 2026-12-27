@@ -76,6 +76,6 @@ The Jira descriptions still link to the earlier API copy of the requirements. Us
 | LO2 · Quality and reproducibility | Team later checks N01–N06, including keyboard completion, accessible warnings, 20 warmed lookups against 1,000 fictional records and a clean setup by another member. | Record actual results and environment. Compare latency with the proposed 19 of 20 within two seconds. Link commits and failures to Jira. |
 | LO3 · Individual reflection | Each member keeps their own decision, feedback, change and learning evidence privately. | Each claim should be supported by personal contribution and an observable result. |
 
-**Revised forecast.** The [refined backlog](../01-project-management/Refined-backlog.md) forecasts 26 points per sprint, including 2 stretch points in Sprint 1 and 6 in Sprint 2.
+**Revised forecast.** The [refined backlog](../01-project-management/Refined-backlog.md) records 20 and 18 remaining points after pre-sprint design closure. Reforecast if the remaining work exceeds capacity.
 
 **Before implementation.** Confirm the course requirements, seeded records and permitted platform. Walk through the approved role boundaries with synthetic records.

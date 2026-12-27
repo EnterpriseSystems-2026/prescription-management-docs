@@ -1,5 +1,7 @@
 # System analysis and design plan
 
+**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 26 Done, 16 In Refinement and 40 To Do. Design is closed. Both sprints are future plans with 20 and 18 points remaining.
+
 [KAN-37 walkthrough](contracts/README.md) · [OpenAPI 3.1](contracts/openapi.yaml) · [Database conventions](contracts/Database-conventions.md)
 
 [KAN-36 · Staff sign-in, authorisation and audit](access/README.md)
@@ -63,7 +65,7 @@ This walkthrough checks consistency between drafts. Team acceptance and implemen
 
 ## Design work by sprint
 
-The [Scrum plan and Gantt chart](../01-project-management/Scrum-and-release-plan.md) include 14 review points alongside 38 points for ten stories. Both sprints are future plans. Suggested leads coordinate review and do not imply Jira assignments.
+The [Scrum plan and Gantt chart](../01-project-management/Scrum-and-release-plan.md) retain the original allocation below for traceability. All 13 estimated tasks and seven embedded sequences are Done. The 14 design points closed before Sprint 1. Core and stretch are historical priorities.
 
 | Sprint | Task | Deliverable | Scope | Points | Suggested lead |
 | --- | --- | --- | --- | ---: | --- |
@@ -81,11 +83,11 @@ The [Scrum plan and Gantt chart](../01-project-management/Scrum-and-release-plan
 | 2 | [KAN-27](https://enterprisesystems-2026.atlassian.net/browse/KAN-27) | Component diagram | Stretch | 1 | Backend lead |
 | 2 | [KAN-30](https://enterprisesystems-2026.atlassian.net/browse/KAN-30) | Data flow diagram | Stretch | 1 | Project lead |
 
-**Sprint 1 · 28 December–10 January.** Prioritise the paper and digital processes, data relationships and staff screens. The four core tasks total 4 points. Context and architecture add 2 stretch points.
+**Sprint 1 allocation.** Six points closed before the sprint across process, scope, architecture, data and interface design.
 
-**Sprint 2 · 11–24 January.** Review the 2-point lifecycle task alongside confirmation and retry. The six stretch views total 6 points. Review use cases, classes and hosting first. Defer pipeline, component or data flow diagrams if they duplicate evidence.
+**Sprint 2 allocation.** Eight points closed before the sprint across the lifecycle and six supporting views.
 
-Estimate only the remaining review and corrections. Allow one point per draft and two for the lifecycle and recovery review. Re-estimate substantial redesign separately.
+The project owner waived peer walkthroughs for the published package. Estimate later redesign separately and retain the original design as evidence.
 
 ## How to decide where a ticket belongs
 
@@ -149,7 +151,7 @@ Sprint 1 includes KAN-28, KAN-29, KAN-32 and KAN-33 through their parent stories
 1. **Before starting a sprint**, review the current brief, technology constraints and open business rules. Agree whether prescriptions precede fulfilment. Identify who can view each type of record. Decide which models need separate submissions.
 2. **At Sprint 1 planning**, consider the context, BPMN, early ERD and wireframes needed by KAN-4 to KAN-7. The project lead can coordinate business process review, the frontend developer can lead wireframes and the backend developer can lead data and interaction reviews. Confirm ownership with the team.
 3. **At Sprint 2 planning**, refine the models for KAN-8 to KAN-10, especially failure recovery, stock reconciliation and reports. Compare deployment options only after hosting constraints are clear.
-4. **Capacity check.** The [refined backlog](../01-project-management/Refined-backlog.md) forecasts 26 points per sprint, including 2 stretch points in Sprint 1 and 6 in Sprint 2. If review capacity is tight, defer stretch views first. Keep core acceptance checks and record the scope change in Jira.
+4. **Capacity check.** The [refined backlog](../01-project-management/Refined-backlog.md) records 20 and 18 remaining points after pre-sprint design closure. Reforecast if the remaining work exceeds capacity.
 5. **At each review**, retain the editable source, a legible export, relevant requirement and Jira IDs, reviewer comments and the response to feedback. Link the actual GitHub revision. Accepted documentation uses Done without a production deployment.
 
 [Business requirements](../02-system-analysis/Business-Requirements-and-User-Stories.md) · [Scrum and Gantt plan](../01-project-management/Scrum-and-release-plan.md) · [Jira backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog)

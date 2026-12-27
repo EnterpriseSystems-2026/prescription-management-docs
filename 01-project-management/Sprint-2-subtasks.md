@@ -4,7 +4,7 @@
 
 **11–24 January 2027 · Planned.** Demonstrate that one authorised confirmation produces one reliable receipt, an accurate stock warning and a reconcilable report. Separately prove that only an authorised administrator can inspect protected events.
 
-Four stories carry **18 points**. The KAN-23 lifecycle review adds two core points. Six stretch reviews bring the forecast to **26 points**. The 16 delivery subtasks and existing KAN-31, KAN-34 and KAN-35 sequence subtasks add no points.
+**18 points remaining.** Of the original 26, 8 design points closed on 27 December before Sprint 1. All four stories are In Refinement. Their 16 delivery subtasks are To Do. The three sequence subtasks are Done. Subtasks have no additional points.
 
 ## Three-member handoff
 
@@ -18,9 +18,9 @@ Use `project = KAN AND labels = s2-delivery` in Jira. Confirm individual assignm
 
 ## Order and dependencies
 
-1. Check [readiness](../05-development-readiness/Definition-of-Ready.md) for KAN-8 against KAN-5 and KAN-7. Review the lifecycle with KAN-23. Prioritise confirmation on the backend while the team prepares recovery and failure cases.
+1. Check [readiness](../05-development-readiness/Definition-of-Ready.md) for KAN-8 against KAN-5 and KAN-7. Use the completed KAN-23 lifecycle as a reference. Prioritise confirmation on the backend while the team prepares recovery and failure cases.
 2. KAN-42 depends on KAN-41. Use KAN-40 sign-in and KAN-41 denial events. Audit review can proceed independently of supply. Keep one implementation story active per developer.
-3. Prepare boundary and reporting fixtures early. KAN-9 and KAN-10 both need a live KAN-8 result for acceptance. After confirmation they can proceed independently. Defer stretch reviews first if integration runs late.
+3. Prepare boundary and reporting fixtures early. KAN-9 and KAN-10 both need a live KAN-8 result for acceptance. After confirmation they can proceed independently. Reforecast with the team if integration runs late.
 
 ## Jira work map
 
