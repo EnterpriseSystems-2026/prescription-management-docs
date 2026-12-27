@@ -1,5 +1,7 @@
 # Prescription Management System
 
+[KAN-36 · Staff sign-in, authorisation and audit](03-system-design/access/README.md)
+
 Start with the team decisions and the four-role access model. The stack awaits lecturer confirmation. [Decision record](03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **COMP70047 · Enterprise Systems · MSc group project**

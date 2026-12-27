@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net" pages="1">
+  <diagram id="D1" name="D1 Store grants, sessions and audit evidence">
+    <mxGraphModel page="1" pageWidth="1600" pageHeight="1150" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v1" value="DRUGS 4U     /     ENTERPRISE SYSTEMS                                     KAN-36     /     STAFF ACCESS" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=none;strokeColor=none;fontColor=#006C64;fontStyle=1;fontSize=17;">
+          <mxGeometry x="36" y="18" width="970" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v2" value="D1     /     DESIGN REVIEW" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=right;fillColor=none;strokeColor=none;fontColor=#496176;fontStyle=1;fontSize=17;">
+          <mxGeometry x="1180" y="18" width="380" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="v3" value="Store grants, sessions and audit evidence" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=none;strokeColor=none;fontColor=#122F46;fontStyle=1;fontSize=42;">
+          <mxGeometry x="34" y="60" width="1510" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="v4" value="One active context per session. A manager may select several assigned stores. Organisation authority is independent of store grants." vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=none;strokeColor=none;fontColor=#496176;fontStyle=0;fontSize=21;">
+          <mxGeometry x="36" y="127" width="1510" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="entity0" value="" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#EDF3F8;strokeColor=none;fontColor=#122F46;fontStyle=0;fontSize=20;strokeColor=#B6C9D4;">
+          <mxGeometry x="630" y="439" width="355" height="207" as="geometry" />
+        </mxCell>
+        <mxCell id="v5" value="Staff" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#122F46;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=21;">
+          <mxGeometry x="630" y="439" width="355" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="v6" value="staff_id  ·  PK&#xA;identity_ref  ·  unique&#xA;display_name" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#EDF3F8;strokeColor=none;fontColor=#122F46;fontStyle=0;fontSize=18;spacingTop=4;">
+          <mxGeometry x="630" y="506" width="355" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="entity1" value="" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#EDF3F8;strokeColor=none;fontColor=#122F46;fontStyle=0;fontSize=20;strokeColor=#B6C9D4;">
+          <mxGeometry x="1185" y="215" width="355" height="207" as="geometry" />
+        </mxCell>
+        <mxCell id="v7" value="Assignment" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#122F46;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=21;">
+          <mxGeometry x="1185" y="215" width="355" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="v8" value="assignment_id  ·  PK&#xA;staff_id, store_id  ·  FK&#xA;role, active_from, active_until" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#EDF3F8;strokeColor=none;fontColor=#122F46;fontStyle=0;fontSize=18;spacingTop=4;">
+          <mxGeometry x="1185" y="282" width="355" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="entity2" value="" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#EDF3F8;strokeColor=none;fontColor=#122F46;fontStyle=0;fontSize=20;strokeColor=#B6C9D4;">
+          <mxGeometry x="60" y="834" width="355" height="207" as="geometry" />
+        </mxCell>
+        <mxCell id="v9" value="OrganisationGrant" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#006C64;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=21;">
+          <mxGeometry x="60" y="834" width="355" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="v10" value="grant_id  ·  PK&#xA;staff_id  ·  FK&#xA;role, active_from, active_until" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#EDF3F8;strokeColor=none;fontColor=#122F46;fontStyle=0;fontSize=18;spacingTop=4;">
+          <mxGeometry x="60" y="901" width="355" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="entity3" value="" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#EDF3F8;strokeColor=none;fontColor=#122F46;fontStyle=0;fontSize=20;strokeColor=#B6C9D4;">
+          <mxGeometry x="630" y="833" width="355" height="207" as="geometry" />
+        </mxCell>
+        <mxCell id="v11" value="StaffSession" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#006C64;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=21;">
+          <mxGeometry x="630" y="833" width="355" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="v12" value="session_id  ·  PK&#xA;staff_id  ·  FK&#xA;context_version, grant_id?&#xA;expires_at, last_seen, revoked_at?" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#EDF3F8;strokeColor=none;fontColor=#122F46;fontStyle=0;fontSize=18;spacingTop=4;">
+          <mxGeometry x="630" y="900" width="355" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="entity4" value="" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#EDF3F8;strokeColor=none;fontColor=#122F46;fontStyle=0;fontSize=20;strokeColor=#B6C9D4;">
+          <mxGeometry x="1185" y="833" width="355" height="207" as="geometry" />
+        </mxCell>
+        <mxCell id="v13" value="SessionAssignment" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#006C64;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=21;">
+          <mxGeometry x="1185" y="833" width="355" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="v14" value="session_id  ·  PK / FK&#xA;assignment_id  ·  PK / FK&#xA;One row per selected store grant" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#EDF3F8;strokeColor=none;fontColor=#122F46;fontStyle=0;fontSize=18;spacingTop=4;">
+          <mxGeometry x="1185" y="900" width="355" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="entity5" value="" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#EDF3F8;strokeColor=none;fontColor=#122F46;fontStyle=0;fontSize=20;strokeColor=#B6C9D4;">
+          <mxGeometry x="60" y="439" width="355" height="207" as="geometry" />
+        </mxCell>
+        <mxCell id="v15" value="AuditEvent" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#006C64;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=21;">
+          <mxGeometry x="60" y="439" width="355" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="v16" value="event_id  ·  PK&#xA;actor_staff_id?  ·  FK&#xA;scope, action, outcome, reason&#xA;target_ref?, correlation_id, at_utc" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#EDF3F8;strokeColor=none;fontColor=#122F46;fontStyle=0;fontSize=18;spacingTop=4;">
+          <mxGeometry x="60" y="506" width="355" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="v17" value="DARK    /    Existing operational record&#xA;&#xA;TEAL    /    Proposed supporting record" vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#E3F5EF;strokeColor=none;fontColor=#006C64;fontStyle=1;fontSize=17;">
+          <mxGeometry x="60" y="220" width="385" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="v18" value="Exactly one current role.&#xA;Clear the previous match when switching contexts. Never log a session key." vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=#E3F5EF;strokeColor=none;fontColor=#006C64;fontStyle=0;fontSize=18;">
+          <mxGeometry x="630" y="220" width="355" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="v19" value="Each line shows the number of related records at its two ends. Anonymous failures have no actor. Audit events survive session removal." vertex="1" parent="1" style="rounded=1;arcSize=7;whiteSpace=wrap;html=0;fontFamily=Arial;spacingLeft=14;spacingRight=14;verticalAlign=middle;align=left;fillColor=none;strokeColor=none;fontColor=#496176;fontStyle=0;fontSize=18;">
+          <mxGeometry x="60" y="1060" width="1480" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="link0" parent="1" edge="1" source="entity0" target="entity1" value="0..* per staff" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=.25;entryX=0;entryY=.5;strokeWidth=2;strokeColor=#466174;endArrow=none;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link1" parent="1" edge="1" source="entity0" target="entity2" value="0..* grants per staff" style="edgeStyle=orthogonalEdgeStyle;exitX=.18;exitY=1;entryX=.73;entryY=0;strokeWidth=2;strokeColor=#466174;endArrow=none;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link2" parent="1" edge="1" source="entity2" target="entity3" value="0..1   selects   0..*" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=.5;entryX=0;entryY=.5;strokeWidth=2;strokeColor=#466174;endArrow=none;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link3" parent="1" edge="1" source="entity0" target="entity3" value="1   opens   0..*" style="edgeStyle=orthogonalEdgeStyle;exitX=.5;exitY=1;entryX=.5;entryY=0;strokeWidth=2;strokeColor=#466174;endArrow=none;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link4" parent="1" edge="1" source="entity1" target="entity4" value="1   used in   0..*" style="edgeStyle=orthogonalEdgeStyle;exitX=.5;exitY=1;entryX=.5;entryY=0;strokeWidth=2;strokeColor=#466174;endArrow=none;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link5" parent="1" edge="1" source="entity3" target="entity4" value="1   contains   0..*" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=.5;entryX=0;entryY=.5;strokeWidth=2;strokeColor=#466174;endArrow=none;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link6" parent="1" edge="1" source="entity0" target="entity5" value="0..* events   /   0..1 actor" style="edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=.5;entryX=1;entryY=.5;strokeWidth=2;strokeColor=#466174;endArrow=none;fontSize=17;fontFamily=Arial;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
