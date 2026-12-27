@@ -1,6 +1,8 @@
 # Development readiness · KAN-38
 
-**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 26 Done, 16 In Refinement and 40 To Do. Design is closed. Both sprints are future plans with 20 and 18 points remaining.
+[KAN-83 · Environment audit, task estimates and three-person plan](Foundation-audit.md)
+
+**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 26 Done, 16 In Refinement and 53 To Do. Each future sprint has 36 points remaining.
 
 [Planning task](https://enterprisesystems-2026.atlassian.net/browse/KAN-38) · [Wiki handover](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Development-readiness) · [Scrum and release plan](../01-project-management/Scrum-and-release-plan.md)
 

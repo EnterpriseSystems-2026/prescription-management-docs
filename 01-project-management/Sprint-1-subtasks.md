@@ -1,10 +1,12 @@
 # Sprint 1 delivery subtasks
 
+[KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
+
 [Refined backlog](Refined-backlog.md) · [Jira Sprint 1](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) · [Acceptance criteria](../02-system-analysis/Business-Requirements-and-User-Stories.md)
 
 **28 December 2026 to 10 January 2027 · Planned.** The goal is a restricted staff session, a verified customer and a store-specific stock and ID decision. A completed supply belongs to Sprint 2.
 
-**20 points remaining.** Of the original 26, 6 design points closed on 27 December before Sprint 1. All six stories are In Refinement. Their 24 delivery subtasks are To Do. The four sequence subtasks are Done. Subtasks have no additional points.
+**36 points remaining.** Six stories in refinement carry 20 points. KAN-84–91 add 16 points for the assessment decision, tools, component setup and integration rehearsal. Run KAN-89 before KAN-45 and KAN-91 before integrated acceptance. Six design points are already Done. The 24 delivery and four sequence subtasks add no points.
 
 ## Three-member handoff
 

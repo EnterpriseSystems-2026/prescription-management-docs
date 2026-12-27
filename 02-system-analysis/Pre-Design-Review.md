@@ -1,5 +1,7 @@
 # COMP70047 | Readiness review before design
 
+[KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
+
 Historical checklist. The team resolved the prescription and access questions in KAN-15. Reopen them only if the current brief changes the scope. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
 **25 December 2026 · Three-person team · Recommendations for discussion**
@@ -72,7 +74,7 @@ Use the Daily Scrum to inspect progress towards the goal and adapt the plan. A s
 
 ### Two-sprint capacity review
 
-The [refined backlog](../01-project-management/Refined-backlog.md) records 20 and 18 remaining points after pre-sprint design closure. Reforecast if the remaining work exceeds capacity.
+The [refined backlog](../01-project-management/Refined-backlog.md) records 36 remaining points per sprint including technical preparation. Reforecast if the remaining work exceeds capacity.
 
 - **First review.** Show a verified customer, an ID prompt and isolated store balances. Start a basic report example with known data. Record anything still incomplete.
 - **Second review.** Show a successful deduction, stock warnings, refusals, safe retry, the last-unit race and reconciled reports. Have another member reproduce the demo. Defer optional dashboards, multiple items and extra browsers first.
