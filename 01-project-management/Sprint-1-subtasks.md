@@ -1,0 +1,95 @@
+# Sprint 1 delivery subtasks
+
+[Refined backlog](Refined-backlog.md) · [Jira Sprint 1](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog) · [Acceptance criteria](../02-system-analysis/Business-Requirements-and-User-Stories.md)
+
+**28 December 2026 to 10 January 2027 · Planned.** The goal is a restricted staff session, a verified customer and a store-specific stock and ID decision. A completed supply belongs to Sprint 2.
+
+Each story has four delivery subtasks. The six stories carry **20 points**. Four core and two stretch review points bring the forecast to **26**. The 24 delivery subtasks and existing diagram subtasks KAN-28, KAN-29, KAN-32 and KAN-33 carry no additional points. Review evidence separately from delivery progress.
+
+## Three-member handoff
+
+| Lead and Jira label | Responsibility | Handoff |
+|---|---|---|
+| Chamara · `backend-lead` | Six backend and six database subtasks | Keep one EF migration history in the API repository. Share fixture expectations and database checks in the DB repository. Supply API and persistence results. |
+| Frontend lead · `frontend-lead` | Six frontend subtasks | Prepare screens against the [contract](../03-system-design/contracts/README.md), integrate with the API and supply browser evidence. |
+| Project lead · `project-lead` | Six testing subtasks | Prepare [synthetic cases](../05-development-readiness/Synthetic-test-data.md), coordinate independent checks and reconcile results with both developers. |
+
+Labels record proposed ownership. Confirm individual assignees at planning. Filter Jira with `project = KAN AND labels = s1-delivery` and add a lead label to see one person's work. The number of tickets measures neither effort nor individual performance.
+
+## Recommended order
+
+1. Review the [Ready checklist](../05-development-readiness/Definition-of-Ready.md) and agree the session and grant relationships together. Deliver KAN-40 before KAN-41. Use synthetic policy inputs while business routes are pending.
+2. After KAN-41, KAN-4 and KAN-6 can proceed independently. Prioritise KAN-4 on the backend to release KAN-5. Prepare stock fixtures and screens in parallel. Keep one implementation story active per developer.
+3. KAN-5 needs KAN-4. KAN-7 needs both KAN-4 and KAN-6. Recheck permissions on each integrated route. Defer stretch reviews first if shared backend work delays integration.
+4. Apply the [Done checklist](../05-development-readiness/Definition-of-Done.md) per story. Link each criterion to the revision, actor, store, fixture, expected and actual result, reviewer and any defect. Keep failures open.
+
+## Jira work map
+
+Each row links the story and its four delivery subtasks. The detailed checks below are planned evidence.
+
+| Story | Points | Backend | Frontend | Database | Testing |
+|---|---:|---|---|---|---|
+| [KAN-40](https://enterprisesystems-2026.atlassian.net/browse/KAN-40) · Sign-in and session lifecycle | 3 | [KAN-43](https://enterprisesystems-2026.atlassian.net/browse/KAN-43) | [KAN-44](https://enterprisesystems-2026.atlassian.net/browse/KAN-44) | [KAN-45](https://enterprisesystems-2026.atlassian.net/browse/KAN-45) | [KAN-46](https://enterprisesystems-2026.atlassian.net/browse/KAN-46) |
+| [KAN-41](https://enterprisesystems-2026.atlassian.net/browse/KAN-41) · Role and store authorisation | 5 | [KAN-47](https://enterprisesystems-2026.atlassian.net/browse/KAN-47) | [KAN-48](https://enterprisesystems-2026.atlassian.net/browse/KAN-48) | [KAN-49](https://enterprisesystems-2026.atlassian.net/browse/KAN-49) | [KAN-50](https://enterprisesystems-2026.atlassian.net/browse/KAN-50) |
+| [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) · Customer verification | 3 | [KAN-51](https://enterprisesystems-2026.atlassian.net/browse/KAN-51) | [KAN-52](https://enterprisesystems-2026.atlassian.net/browse/KAN-52) | [KAN-53](https://enterprisesystems-2026.atlassian.net/browse/KAN-53) | [KAN-54](https://enterprisesystems-2026.atlassian.net/browse/KAN-54) |
+| [KAN-6](https://enterprisesystems-2026.atlassian.net/browse/KAN-6) · Store stock availability | 3 | [KAN-55](https://enterprisesystems-2026.atlassian.net/browse/KAN-55) | [KAN-56](https://enterprisesystems-2026.atlassian.net/browse/KAN-56) | [KAN-57](https://enterprisesystems-2026.atlassian.net/browse/KAN-57) | [KAN-58](https://enterprisesystems-2026.atlassian.net/browse/KAN-58) |
+| [KAN-5](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) · Customer history | 3 | [KAN-59](https://enterprisesystems-2026.atlassian.net/browse/KAN-59) | [KAN-60](https://enterprisesystems-2026.atlassian.net/browse/KAN-60) | [KAN-61](https://enterprisesystems-2026.atlassian.net/browse/KAN-61) | [KAN-62](https://enterprisesystems-2026.atlassian.net/browse/KAN-62) |
+| [KAN-7](https://enterprisesystems-2026.atlassian.net/browse/KAN-7) · Product ID checks | 3 | [KAN-63](https://enterprisesystems-2026.atlassian.net/browse/KAN-63) | [KAN-64](https://enterprisesystems-2026.atlassian.net/browse/KAN-64) | [KAN-65](https://enterprisesystems-2026.atlassian.net/browse/KAN-65) | [KAN-66](https://enterprisesystems-2026.atlassian.net/browse/KAN-66) |
+
+## KAN-40 · Sign-in and session lifecycle
+
+| Delivery task | Review evidence |
+|---|---|
+| [Backend · Restrict sessions and record sign-in outcomes](https://enterprisesystems-2026.atlassian.net/browse/KAN-43) | Show a rejected stale cookie and a redacted sign-in event. |
+| [Frontend · Build sign-in and locked session states](https://enterprisesystems-2026.atlassian.net/browse/KAN-44) | Demonstrate two tabs, an interrupted logout and recovery without stale data. |
+| [Database · Persist staff sessions and minimal events](https://enterprisesystems-2026.atlassian.net/browse/KAN-45) | Rebuild a clean MySQL fixture and verify expiry, revocation and retained events. |
+| [Testing · Exercise authentication and session failures](https://enterprisesystems-2026.atlassian.net/browse/KAN-46) | Record AC1–4 outcomes with redacted writer evidence and no raw secrets. |
+
+## KAN-41 · Role and store authorisation
+
+| Delivery task | Review evidence |
+|---|---|
+| [Backend · Enforce role and store policies](https://enterprisesystems-2026.atlassian.net/browse/KAN-47) | Show denied elevation, ungranted totals, administrator supply and unmatched clinical reads with policy fixtures. |
+| [Frontend · Constrain workspace selection and clear stale views](https://enterprisesystems-2026.atlassian.net/browse/KAN-48) | Demonstrate a late store A response after switching to B and a revoked grant. |
+| [Database · Constrain active grants and assignments](https://enterprisesystems-2026.atlassian.net/browse/KAN-49) | Check duplicate, expired and revoked assignments and an organisation-only session. |
+| [Testing · Verify the four-role access matrix](https://enterprisesystems-2026.atlassian.net/browse/KAN-50) | Record allow and deny pairs, event references and withheld output for AC1–4. |
+
+## KAN-4 · Customer verification
+
+| Delivery task | Review evidence |
+|---|---|
+| [Backend · Gate encounters on a current customer match](https://enterprisesystems-2026.atlassian.net/browse/KAN-51) | Demonstrate C001 success and no profile, history or draft on a failed match. |
+| [Frontend · Clear prior customer details on a failed match](https://enterprisesystems-2026.atlassian.net/browse/KAN-52) | Switch from C001 to an unknown customer and show no prior details or enabled request. |
+| [Database · Prepare customer lookup and match fixtures](https://enterprisesystems-2026.atlassian.net/browse/KAN-53) | Verify distinct same-name records, no unknown match and no draft on failed verification. |
+| [Testing · Check match success and failed selection](https://enterprisesystems-2026.atlassian.net/browse/KAN-54) | Record AC1–3 with cleared UI and no draft. Direct confirmation rejection belongs to KAN-8 AC6. |
+
+## KAN-6 · Store stock availability
+
+| Delivery task | Review evidence |
+|---|---|
+| [Backend · Calculate scoped availability and batch detail](https://enterprisesystems-2026.atlassian.net/browse/KAN-55) | Verify A totals 15 physical and 10 usable, B totals 24 usable and a forged store is denied. |
+| [Frontend · Display scoped quantities and expiry states](https://enterprisesystems-2026.atlassian.net/browse/KAN-56) | Demonstrate three batches in A, then B without A rows and the zero-usable case. |
+| [Database · Isolate batch balances by store and medicine](https://enterprisesystems-2026.atlassian.net/browse/KAN-57) | Reconcile the three A batches and B independently against the synthetic profile without a stock write. |
+| [Testing · Reconcile quantities and store isolation](https://enterprisesystems-2026.atlassian.net/browse/KAN-58) | Record AC1–3 with the fixture date, expected totals, API results and browser observations. |
+
+## KAN-5 · Customer history
+
+| Delivery task | Review evidence |
+|---|---|
+| [Backend · Return matched history and derived age](https://enterprisesystems-2026.atlassian.net/browse/KAN-59) | Verify birthday boundaries and rejected reads after loss of authority. |
+| [Frontend · Present verified details and allergy states](https://enterprisesystems-2026.atlassian.net/browse/KAN-60) | Demonstrate the two same-name records and verify no old details remain after denial. |
+| [Database · Prepare isolated completed and refused histories](https://enterprisesystems-2026.atlassian.net/browse/KAN-61) | Verify joins preserve one row per completed line and exclude refusals and other customers. |
+| [Testing · Verify history isolation and birthday boundaries](https://enterprisesystems-2026.atlassian.net/browse/KAN-62) | Record AC1–4 using fixtures. Live confirmation and retry remain KAN-8 AC7. |
+
+## KAN-7 · Product ID checks
+
+| Delivery task | Review evidence |
+|---|---|
+| [Backend · Bind verification to the current request revision](https://enterprisesystems-2026.atlassian.net/browse/KAN-63) | Show M101 pending, M102 exempt and a previous pass invalid after quantity change. |
+| [Frontend · Guide staff through required ID checks](https://enterprisesystems-2026.atlassian.net/browse/KAN-64) | Show no prompt for M102 and a fresh check when replaced with M101. |
+| [Database · Preserve revision-specific verification outcomes](https://enterprisesystems-2026.atlassian.net/browse/KAN-65) | Show a retained refused outcome, unchanged stock and no reusable pass on a new revision. |
+| [Testing · Check flagged items, refusal and edits](https://enterprisesystems-2026.atlassian.net/browse/KAN-66) | Record AC1–3 and refusal evidence. Direct confirmation bypass tests remain KAN-8 AC8. |
+
+## Carry forward to Sprint 2
+
+Keep [KAN-8](https://enterprisesystems-2026.atlassian.net/browse/KAN-8) AC6–8 open for direct confirmation after a mismatch, one live history addition after retry and rejection of missing or stale ID evidence. KAN-40 and KAN-41 provide events for [KAN-42](https://enterprisesystems-2026.atlassian.net/browse/KAN-42). The administrator audit reader remains in Sprint 2.
