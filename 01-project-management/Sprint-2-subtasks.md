@@ -1,6 +1,6 @@
 # Sprint 2 delivery subtasks
 
-[KAN-85 · Independent tools and Azure-only MySQL plan](../05-development-readiness/KAN-85-Setup.md)
+[KAN-85 · Independent development tools](../05-development-readiness/KAN-85-Setup.md)
 
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
 

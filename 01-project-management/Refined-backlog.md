@@ -1,6 +1,6 @@
 # KAN-39 · Refined two-sprint backlog
 
-[KAN-85 · Independent tools and Azure-only MySQL plan](../05-development-readiness/KAN-85-Setup.md)
+[KAN-85 · Independent development tools](../05-development-readiness/KAN-85-Setup.md)
 
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
 
@@ -19,7 +19,8 @@
 | Done | 26 | KAN-1 and KAN-2 setup, KAN-15 design epic and 23 deliverables KAN-16–38 |
 | In Refinement | 16 | KAN-3 team onboarding, five business epics KAN-11–14 and KAN-39, ten stories KAN-4–10 and KAN-40–42 |
 | In Review | 1 | KAN-85 passed on one workstation. Second-machine verification remains open. |
-| To Do | 52 | 40 delivery subtasks, KAN-83 and eleven other technical tasks |
+| In Progress | 1 | KAN-87 local MySQL and Workbench, isolation checks pending |
+| To Do | 51 | 40 delivery subtasks, KAN-83 and ten other technical tasks |
 
 | Sprint | Planned UK dates | Stories | Foundation | Design Done | Jira total | Remaining |
 |---|---|---:|---:|---:|---:|---:|

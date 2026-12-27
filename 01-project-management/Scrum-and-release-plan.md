@@ -1,10 +1,10 @@
 # Scrum workflow and release plan
 
-[KAN-85 · Independent tools and Azure-only MySQL plan](../05-development-readiness/KAN-85-Setup.md)
+[KAN-85 · Independent development tools](../05-development-readiness/KAN-85-Setup.md)
 
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
 
-**27 December 2026** · [Jira status and sprint forecast](Refined-backlog.md) · 26 Done, 16 In Refinement, 1 In Review and 52 To Do. Sprint 1 is active and Sprint 2 is planned. Each sprint has 36 points remaining.
+**27 December 2026** · [Jira status and sprint forecast](Refined-backlog.md) · 26 Done, 16 In Refinement, 1 In Review, 1 In Progress and 51 To Do. Sprint 1 is active and Sprint 2 is planned. Each sprint has 36 points remaining.
 
 [Sprint 1 · Delivery subtasks and review evidence](Sprint-1-subtasks.md) · [Sprint 2 · Delivery subtasks and review evidence](Sprint-2-subtasks.md)
 

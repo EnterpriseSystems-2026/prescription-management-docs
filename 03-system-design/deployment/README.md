@@ -6,7 +6,7 @@ The provisional web runtime is Next.js with TypeScript. Include four synthetic s
 
 **Proposed for team review** · [Jira task](https://enterprisesystems-2026.atlassian.net/browse/KAN-25) · [Editable two-page draw.io file](KAN-25-Deployment.drawio) · [KAN-8 confirmation](../sequences/confirmation/README.md)
 
-**Decision.** Run the API locally against approved Azure MySQL only. Use one small Azure demonstration environment if the course permits it and the student subscription passes the checks below. No resources have been provisioned or tested. The design uses fictional records only.
+**Decision.** Run the API locally against local MySQL 8.4. Use one small Azure demonstration environment if the course permits it and the student subscription passes the checks below. No Azure resources have been provisioned or tested. The design uses fictional records only.
 
 ## 01 · Azure demonstration
 
@@ -34,13 +34,13 @@ The team reports an Azure for Students subscription. The table compares public a
 | [App Service Free limits](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#app-service-limits) include 60 CPU minutes daily and three CPU minutes per five-minute interval. Free has no staging slots. | Two apps on one compatible [App Service plan](https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans). Keep builds and repeated browser tests off the demo plan. | Verify availability, frontend runtime, .NET 10 and combined load. Rehearse a cold start. CPU time differs from elapsed demonstration time. |
 | The [student MySQL offer](https://azure.microsoft.com/en-us/free/students/) lists a 12-month benefit of 750 B1ms hours per month, 32 GB storage and 32 GB backup storage for eligible accounts. | One continuously running server in a 31-day month uses 744 hours. That leaves six hours before other eligible usage. No second cloud database is assumed. | Check the benefit is active, prior usage, region, SKU, storage, backup and [MySQL 8.4 support](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions) together. Test the EF provider against that version. |
 
-Before spending, the project lead and subscription owner should record a redacted estimate covering compute, database, backups, logs and traffic, an agreed ceiling and a cleanup date. [Budget alerts](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) notify the owner. They do not enforce a cap. If an allowance is unavailable or the estimate exceeds the ceiling, pause database work and reassess. Do not assume the hosting cost is zero.
+Before spending, the project lead and subscription owner should record a redacted estimate covering compute, database, backups, logs and traffic, an agreed ceiling and a cleanup date. [Budget alerts](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) notify the owner. They do not enforce a cap. If an allowance is unavailable or the estimate exceeds the ceiling, pause hosted work and reassess. Do not assume the hosting cost is zero.
 
-## 02 · Local API and Azure MySQL
+## 02 · Local API and MySQL
 
-[Historical local database diagram, superseded by KAN-85](KAN-25-Deployment-Local.png)
+![Local API with isolated MySQL](KAN-25-Deployment-Local.png)
 
-Use the [KAN-85 setup](../../05-development-readiness/KAN-85-Setup.md). Connect the local API over verified TLS to a dedicated Azure development database. Keep demo and test data separate. Resolve any timeout against the original request before retrying.
+Use the [KAN-87 local setup](../../05-development-readiness/KAN-87-Local-MySQL.md). The future API connects to 127.0.0.1 over TLS. Keep test and demo databases separate.
 
 ### Rehearsal checklist
 
