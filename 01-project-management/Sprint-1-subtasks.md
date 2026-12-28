@@ -72,7 +72,7 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 ## KAN-4 · Customer verification
 
-[KAN-53 · Customer persistence and disposable MySQL checks](../05-development-readiness/KAN-53-Customer-Persistence.md)
+[KAN-53 · Local pms_dev installation and disposable MySQL checks](../05-development-readiness/KAN-53-Customer-Persistence.md)
 
 [KAN-4 · Customer verification, persistence and planned checks](../05-development-readiness/KAN-4-Customer-Verification.md)
 
