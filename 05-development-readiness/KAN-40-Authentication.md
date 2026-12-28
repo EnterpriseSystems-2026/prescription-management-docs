@@ -6,7 +6,7 @@
 
 [Sprint 1 story KAN-40](https://enterprisesystems-2026.atlassian.net/browse/KAN-40) · US12 · N01 and N05 · 3 points including all four subtasks
 
-**US12 remains in refinement.** KAN-45 persistence checks passed in isolation. The cases below still require integrated acceptance. A staff member who leaves the counter must be able to end access for every tab in that browser session. The next person must authenticate and select their own workspace.
+**US12 remains in refinement.** KAN-45 persistence and KAN-43 backend checks passed on disposable databases. KAN-44 and KAN-46 remain open. The cases below still require integrated acceptance. A staff member who leaves the counter must be able to end access for every tab in that browser session. The next person must authenticate and select their own workspace.
 
 [Access design and W1/W4](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/access/README.md) · [OpenAPI](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/contracts/openapi.yaml) · [Database conventions](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/contracts/Database-conventions.md) · [Fixtures](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/05-development-readiness/Synthetic-test-data.md)
 

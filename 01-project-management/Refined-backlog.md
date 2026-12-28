@@ -18,10 +18,9 @@
 
 | Status | Count | Scope |
 |---|---:|---|
-| Done | 30 | [KAN-45 session mappings](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-45-Session-Persistence), KAN-86 API foundation, KAN-89 provider test, KAN-87 database setup, KAN-1 and KAN-2 setup, KAN-15 design epic and 23 deliverables KAN-16–38 |
+| Done | 31 | [KAN-43 backend sessions](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-43-Backend-Sessions), [KAN-45 session mappings](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-45-Session-Persistence), KAN-86 API foundation, KAN-89 provider test, KAN-87 database setup, KAN-1 and KAN-2 setup, KAN-15 design epic and 23 deliverables KAN-16–38 |
 | In Refinement | 16 | KAN-3 team onboarding, five business epics KAN-11–14 and KAN-39, ten stories KAN-4–10 and KAN-40–42 |
 | In Review | 1 | KAN-85 passed on one workstation. Second-machine verification remains open. |
-| In Progress | 1 | [KAN-43 backend sessions](https://enterprisesystems-2026.atlassian.net/browse/KAN-43) |
 | To Do | 47 | 38 delivery subtasks, KAN-83 and eight other technical tasks |
 
 | Sprint | Planned UK dates | Stories | Foundation | Design Done | Jira total | Remaining |

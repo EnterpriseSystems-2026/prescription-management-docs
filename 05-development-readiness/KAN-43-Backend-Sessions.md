@@ -2,7 +2,7 @@
 
 28 December 2026 · [Jira KAN-43](https://enterprisesystems-2026.atlassian.net/browse/KAN-43) · [API review](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/9) · [Session acceptance plan](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-40-Authentication)
 
-**In Progress** on `feature/KAN-43-staff-sessions`. KAN-40 retains its three points. These results cover the .NET backend on disposable MySQL only. No frontend work, workspace activation, production deployment or pms_dev upgrade is included.
+**Done · Backend only.** [PR #9](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/9) merged into dev and [API promotion](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/10) published the same files on main. KAN-40 retains its three points. These results cover the .NET backend on disposable MySQL only. No frontend work, workspace activation, production deployment or pms_dev upgrade is included.
 
 ## What the browser will need
 
@@ -23,7 +23,7 @@ The HTTP test account receives SELECT only on staff_accounts alongside the publi
 
 ## Backend evidence for KAN-46
 
-[Tests](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/e4b4f19a5fdf63d38f3ad52616db0c3f6b7835b4/tests/PrescriptionManagement.Api.Tests/SessionApiTests.cs) · [Run order and isolation](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/e4b4f19a5fdf63d38f3ad52616db0c3f6b7835b4/README.md)
+[Tests](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/a1b45ce8ffe7d17bf2c80b5306e667623a045f00/tests/PrescriptionManagement.Api.Tests/SessionApiTests.cs) · [Run order and isolation](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/a1b45ce8ffe7d17bf2c80b5306e667623a045f00/README.md)
 
 | Scope | Observed result |
 | --- | --- |
@@ -32,10 +32,16 @@ The HTTP test account receives SELECT only on staff_accounts alongside the publi
 | T06–T08 | Polling at minute 14 did not prevent expiry at 15. An artificially recent activity timestamp did not bypass the eight-hour ceiling. Replaced and revoked cookie replays failed. Stamp change and disabled account invalidated access. Browser tabs, network interruption and UI warnings remain untested. |
 | T09–T10 | A test interceptor simulated failed audit saves during login, read and logout. No new session survived the failed login and logout still revoked access. Checked persisted audit data for synthetic password and cookie values. This does not simulate a full server outage. |
 
-Revision `e4b4f19a5f` passed locked restore, Release build with warnings as errors, formatting and migration drift checks. Eight offline tests passed. All three gated checks passed separately on both databases. All temporary schemas and users were removed and cleanup was verified.
+Revision `a1b45ce8ff` passed locked restore, Release build with warnings as errors, formatting and migration drift checks. Nine offline tests passed. All three gated checks passed separately on both databases. All temporary schemas and users were removed and cleanup was verified.
 
 The test host uses HTTPS semantics in process and real MySQL 8.4 on loopback with CA verification. Each target upgraded the KAN-45 schema, applied migrations again and ran persistence and HTTP checks with separate accounts. Target A also rolled back and rebuilt before seeding. Use the local KAN43-local.ps1 harness only on the prepared workstation. No admin credential belongs in API configuration.
 
+## Merge review
+
+The original throttle cleared later reservations if they shared the timestamp of an earlier successful attempt. The fix orders attempts under the existing lock. A regression test verifies that four later failures survive the earlier success and that the next failure reaches the cap.
+
+One verification run stopped when a temporary account ownership check returned no value. Cleanup was confirmed before a fresh run passed on both targets with the ownership checks intact. No separate teammate approval is recorded.
+
 ## Before broader use
 
-Review the branch before applying the second migration to pms_dev. Supply the runtime account with SELECT only on the new table and provision synthetic credentials separately. The host never migrates or seeds automatically. Rate counters reset on restart and use the connection address. Plan trusted proxy handling, shared counters and protected shared keys before multi-instance hosting. KAN-41 owns workspace policy. KAN-44 and KAN-46 retain client and independent acceptance work.
+The second migration is pending on pms_dev. Review the pending SQL before applying it. Supply the runtime account with SELECT only on the new table and provision synthetic credentials separately. The host never migrates or seeds automatically. Rate counters reset on restart and use the connection address. Plan trusted proxy handling, shared counters and protected shared keys before multi-instance hosting. KAN-41 owns workspace policy. KAN-44 and KAN-46 retain client and independent acceptance work.
