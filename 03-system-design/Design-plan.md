@@ -4,7 +4,7 @@
 
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
 
-**28 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 32 Done, 16 In Refinement, 1 In Review and 46 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
+**28 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 32 Done, 16 In Refinement, 1 In Review, 1 In Progress and 45 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
 
 [KAN-37 walkthrough](contracts/README.md) · [OpenAPI 3.1](contracts/openapi.yaml) · [Database conventions](contracts/Database-conventions.md)
 

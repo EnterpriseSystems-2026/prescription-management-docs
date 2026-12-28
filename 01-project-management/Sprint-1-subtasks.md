@@ -1,5 +1,7 @@
 # Sprint 1 delivery subtasks
 
+[KAN-47 · Workspace API and four-role policy checks](../05-development-readiness/KAN-47-Workspace-Authorisation.md)
+
 [KAN-49 · Grant integrity and database evidence](../05-development-readiness/KAN-49-Grant-Integrity.md)
 
 [KAN-43 · Backend session checks and handover](../05-development-readiness/KAN-43-Backend-Sessions.md)
