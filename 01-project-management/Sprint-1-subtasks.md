@@ -42,6 +42,8 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 ## KAN-40 · Sign-in and session lifecycle
 
+[KAN-40 · Staff sign-in, database mappings and acceptance tests](../05-development-readiness/KAN-40-Authentication.md)
+
 | Delivery task | Review evidence |
 |---|---|
 | [Backend · Restrict sessions and record sign-in outcomes](https://enterprisesystems-2026.atlassian.net/browse/KAN-43) | Show a rejected stale cookie and a redacted sign-in event. |

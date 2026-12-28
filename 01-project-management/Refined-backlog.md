@@ -1,5 +1,7 @@
 # KAN-39 · Refined two-sprint backlog
 
+[KAN-40 · Staff sign-in, database mappings and acceptance tests](../05-development-readiness/KAN-40-Authentication.md)
+
 [KAN-85 · Independent development tools](../05-development-readiness/KAN-85-Setup.md)
 
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
