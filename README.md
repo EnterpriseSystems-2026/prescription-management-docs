@@ -1,5 +1,7 @@
 # Prescription Management System
 
+[KAN-5 · Medication history refinement and MH01–09](05-development-readiness/KAN-5-Medication-History.md)
+
 [KAN-51 · Live pms_dev results and disposable encounter tests](05-development-readiness/KAN-51-Customer-Verification.md)
 
 [KAN-53 · Local pms_dev installation and disposable MySQL checks](05-development-readiness/KAN-53-Customer-Persistence.md)

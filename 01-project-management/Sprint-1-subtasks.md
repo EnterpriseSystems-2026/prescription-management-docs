@@ -96,6 +96,10 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 ## KAN-5 · Customer history
 
+[KAN-5 · Medication history refinement and MH01–09](../05-development-readiness/KAN-5-Medication-History.md)
+
+KAN-4 remains a dependency. Resolve the handoff and schema ownership before KAN-61, then implement KAN-59. KAN-62 covers independent acceptance.
+
 | Delivery task | Review evidence |
 |---|---|
 | [Backend · Return matched history and derived age](https://enterprisesystems-2026.atlassian.net/browse/KAN-59) | Verify birthday boundaries and rejected reads after loss of authority. |
