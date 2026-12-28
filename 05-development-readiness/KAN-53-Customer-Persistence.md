@@ -2,7 +2,7 @@
 
 [Database subtask](https://enterprisesystems-2026.atlassian.net/browse/KAN-53) · [API review](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/15) · [Fixture guide](https://github.com/EnterpriseSystems-2026/prescription-management-db/pull/3) · [Tests](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/7365fca6f2e8a83d388c04d5d4d81d0d0aa7a15f/tests/PrescriptionManagement.Api.Tests/CustomerPersistenceTests.cs) · [Migration](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/7365fca6f2e8a83d388c04d5d4d81d0d0aa7a15f/src/PrescriptionManagement.Api/Migrations/20261228222823_CustomerPersistence.cs)
 
-**28 December 2026 · Done · Persistence review complete.** Sprint 1, US01, R01. KAN-4 stays in refinement at three points. Backend matching and throttling remain KAN-51 work. All row counts refer to isolated, synthetic MySQL 8.4 schemas. No migration, seed or permission change was applied to pms_dev.
+**28 December 2026 · Done · Persistence review complete.** Sprint 1, US01, R01. KAN-4 stays in refinement at three points. Backend matching and throttling remain KAN-51 work. Local installation followed the disposable database review. The two sets of row counts are recorded separately.
 
 ## What the migration supports
 
@@ -19,9 +19,36 @@
 
 The incremental script adds six tables and leaves the existing tables unchanged. The review rerun passed 16 offline tests and six integration checks on each of two fresh MySQL targets. Cleanup was verified. The reverse migration drops the six tables and their data. Use it only on an isolated disposable target.
 
-The application database remains on its previous schema. Local installation and runtime grants require a separate step. No customer endpoint or user interface was added.
+## Local pms_dev installation · 28 December 2026
 
-## Reproduction and observations
+The local MySQL 8.4.13 instance now has 15 InnoDB tables and three EF migrations. The incremental SQL from [API main ac7ebe0](https://github.com/EnterpriseSystems-2026/prescription-management-api/commit/ac7ebe065d6e9241b0340001b81cbeadae5f9a40) matched the reviewed script byte for byte. The separate migration account applied 20261228222823_CustomerPersistence after StaffCredentials. No application migration runs at startup.
+
+Before the change, the local operator saved a restricted logical dump of all nine existing tables, its SHA-256 digest and the runtime grants outside Git. The dump was checked for completion and table count. No restore drill was run. Checksums for the eight existing application tables matched before and after. Only migration history gained a record among the original tables. Back up the current database before any later change. Do not run the reverse migration on populated data.
+
+### Runtime grants and checks
+
+| Tables | Allowed operations |
+| --- | --- |
+| customers, allergies, customer_conditions | SELECT |
+| prescription_requests, verifications | SELECT and INSERT |
+| session_encounters | SELECT, INSERT and UPDATE |
+
+Existing staff and session grants were preserved. With the runtime account over verified-CA TLS 1.3, a shared-lock read succeeded. Zero-row inserts for requests, evidence and encounters and a zero-row encounter update were accepted in a rolled-back transaction. Nine forbidden probes returned MySQL 1142. They covered customer update and delete, allergy and condition updates, request update, verification update and delete, encounter delete and audit reads. These are permission checks only.
+
+### Synthetic baseline
+
+The four rows match the [fictional cases](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/05-development-readiness/data/fictional-cases.json) and start at identity version 1. The review timestamp is the fixture clock of 15 January 2027 at 09:12:43 UTC, independent of the installation date.
+
+| Customer | Registration | Expected distinction |
+| --- | --- | --- |
+| C001 | Active | Alex Example, born 2000-01-15. One allergy Example A and one condition Example B. |
+| C002 | Active | Same full name, born 1995-03-21. Review timestamps are null. |
+| C003 | Inactive | Retained for refusal testing. |
+| C004 | Active | Review timestamps set with no clinical entries. |
+
+C999 and lowercase c001 were absent. The installation left zero requests, verification events, encounters and live sessions. No medication history, draft or successful match was fabricated. KAN-51 still owns matching, throttling and HTTP authorisation. No frontend work or acceptance result is implied.
+
+## Disposable schemas · Reproduction and observations
 
 Follow the [API README](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/7365fca6f2e8a83d388c04d5d4d81d0d0aa7a15f/README.md) with isolated accounts and two fresh schemas. The local provisioning helper is outside Git. Run the six filters separately in order. The normal offline run intentionally skips all six gated tests.
 

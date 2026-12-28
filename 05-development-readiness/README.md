@@ -1,6 +1,6 @@
 # Development readiness · KAN-38
 
-[KAN-53 · Customer persistence and disposable MySQL checks](KAN-53-Customer-Persistence.md)
+[KAN-53 · Local pms_dev installation and disposable MySQL checks](KAN-53-Customer-Persistence.md)
 
 [KAN-4 · Customer verification, persistence and planned checks](KAN-4-Customer-Verification.md)
 
