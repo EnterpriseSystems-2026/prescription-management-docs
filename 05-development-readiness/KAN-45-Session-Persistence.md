@@ -36,4 +36,4 @@ Verified the local server UUID and empty pms_dev on MySQL 8.4.13. Regenerated th
 
 ## Remaining boundaries
 
-The disposable runtime had table-level fixture privileges and only INSERT on audit_events. Development now has narrower reference-table access than the fixture account. KAN-49 still needs overlapping grant intervals, current scope and revocation rules. KAN-43 has not started. Account enablement, protected tickets, cookie handling, real idle enforcement, error redaction, two-tab logout and integrated audit outage behaviour remain unverified. These tests do not accept KAN-40.
+The disposable runtime had table-level fixture privileges and only INSERT on audit_events. Development now has narrower reference-table access than the fixture account. KAN-49 still needs overlapping grant intervals, current scope and revocation rules. See the KAN-43 backend checks for later authentication evidence. Browser acceptance remains separate. These tests do not accept KAN-40.
