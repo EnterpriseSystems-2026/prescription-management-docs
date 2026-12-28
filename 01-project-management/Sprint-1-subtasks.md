@@ -80,7 +80,7 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 |---|---|
 | [Backend · Gate encounters on a current customer match](https://enterprisesystems-2026.atlassian.net/browse/KAN-51) | Demonstrate C001 success and no profile, history or draft on a failed match. |
 | [Frontend · Clear prior customer details on a failed match](https://enterprisesystems-2026.atlassian.net/browse/KAN-52) | Switch from C001 to an unknown customer and show no prior details or enabled request. |
-| [Database · Prepare customer lookup and match fixtures](https://enterprisesystems-2026.atlassian.net/browse/KAN-53) | Verify distinct same-name records, no unknown match and no draft on failed verification. |
+| [Database · Done · Prepare customer lookup and match fixtures](https://enterprisesystems-2026.atlassian.net/browse/KAN-53) | Verify distinct same-name records, no unknown match and no draft on failed verification. |
 | [Testing · Check match success and failed selection](https://enterprisesystems-2026.atlassian.net/browse/KAN-54) | Record AC1–3 with cleared UI and no draft. Direct confirmation rejection belongs to KAN-8 AC6. |
 
 ## KAN-6 · Store stock availability

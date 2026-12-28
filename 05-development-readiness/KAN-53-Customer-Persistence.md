@@ -2,9 +2,9 @@
 
 [Database subtask](https://enterprisesystems-2026.atlassian.net/browse/KAN-53) · [API review](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/15) · [Fixture guide](https://github.com/EnterpriseSystems-2026/prescription-management-db/pull/3) · [Tests](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/7365fca6f2e8a83d388c04d5d4d81d0d0aa7a15f/tests/PrescriptionManagement.Api.Tests/CustomerPersistenceTests.cs) · [Migration](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/7365fca6f2e8a83d388c04d5d4d81d0d0aa7a15f/src/PrescriptionManagement.Api/Migrations/20261228222823_CustomerPersistence.cs)
 
-**28 December 2026 · In Progress · Review pending.** Sprint 1, US01, R01. KAN-4 stays in refinement at three points. Backend matching and throttling remain KAN-51 work. All row counts refer to isolated, synthetic MySQL 8.4 schemas. No migration, seed or permission change was applied to pms_dev.
+**28 December 2026 · Done · Persistence review complete.** Sprint 1, US01, R01. KAN-4 stays in refinement at three points. Backend matching and throttling remain KAN-51 work. All row counts refer to isolated, synthetic MySQL 8.4 schemas. No migration, seed or permission change was applied to pms_dev.
 
-## What the database now supports on the branch
+## What the migration supports
 
 | Decision | Persistence coverage | Remaining enforcement |
 | --- | --- | --- |
@@ -12,6 +12,14 @@
 | Five attempts in a rolling minute | No persistent counter or customer-specific limit. | KAN-51 must share the staff window across initial checks and rechecks and clear the old binding before a throttled response. |
 | Identity version | Positive BIGINT starts at 1. Tracked EF changes to name, birth date or registration increment the concurrency token. Save all changes to one customer together in a single SaveChanges call per transaction. The runtime identity cannot edit customer rows. | Bulk writes and raw SQL bypass EF stamping. Any future writer must enforce the same rule. Revalidate version at access time. |
 | Session-bound encounter | One slot per staff session. A binding is empty or complete. A composite FK ties evidence to the request, revision and checking assignment. Generation and context are concurrency tokens. Deleting the parent session cascades to the slot and leaves the request and verification. | KAN-51 must authorise the live scope and successful outcome, commit clearance, advance generation and atomically commit a valid draft with the audit event. |
+
+## Review and merge
+
+[API #15](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/15) and [database #3](https://github.com/EnterpriseSystems-2026/prescription-management-db/pull/3) merged into dev. The [API promotion](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/16) and [database promotion](https://github.com/EnterpriseSystems-2026/prescription-management-db/pull/4) brought those changes to main. [Docs #93](https://github.com/EnterpriseSystems-2026/prescription-management-docs/pull/93) records this review.
+
+The incremental script adds six tables and leaves the existing tables unchanged. The review rerun passed 16 offline tests and six integration checks on each of two fresh MySQL targets. Cleanup was verified. The reverse migration drops the six tables and their data. Use it only on an isolated disposable target.
+
+The application database remains on its previous schema. Local installation and runtime grants require a separate step. No customer endpoint or user interface was added.
 
 ## Reproduction and observations
 
