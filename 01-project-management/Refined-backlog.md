@@ -10,24 +10,24 @@
 
 **Decision for planning.** Keep the two existing fortnightly windows. Start with staff access and a verified counter journey. In the second sprint, reconcile actual confirmations, reports, warnings and protected audit reads. The windows show the original plan. The team has no measured velocity.
 
-## Jira status on 27 December 2026
+## Jira status on 28 December 2026
 
-**67 points remain across ten stories and ten technical tasks.** The [planning Kanban](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) tracks 95 items.
+**65 points remain across ten stories and nine technical tasks.** The [planning Kanban](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) tracks 95 items.
 
 | Status | Count | Scope |
 |---|---:|---|
-| Done | 28 | KAN-89 provider test, KAN-87 database setup, KAN-1 and KAN-2 setup, KAN-15 design epic and 23 deliverables KAN-16–38 |
+| Done | 29 | KAN-86 API foundation, KAN-89 provider test, KAN-87 database setup, KAN-1 and KAN-2 setup, KAN-15 design epic and 23 deliverables KAN-16–38 |
 | In Refinement | 16 | KAN-3 team onboarding, five business epics KAN-11–14 and KAN-39, ten stories KAN-4–10 and KAN-40–42 |
 | In Review | 1 | KAN-85 passed on one workstation. Second-machine verification remains open. |
-| To Do | 50 | 40 delivery subtasks, KAN-83 and nine other technical tasks |
+| To Do | 49 | 40 delivery subtasks, KAN-83 and eight other technical tasks |
 
 | Sprint | Planned UK dates | Stories | Foundation | Design Done | Jira total | Remaining |
 |---|---|---:|---:|---:|---:|---:|
-| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 20 | 16 | 6 | 42 | **31** |
+| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 20 | 16 | 6 | 42 | **29** |
 | KAN Sprint 2 | 11–24 Jan 2027 | 18 | 18 | 8 | 44 | **36** |
-| **Total** | | **38** | **34** | **14** | **86** | **67** |
+| **Total** | | **38** | **34** | **14** | **86** | **65** |
 
-[KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) adds KAN-84–91 in Sprint 1 and KAN-92–95 in Sprint 2. KAN-87 and KAN-89 completed five of the 16 Sprint 1 foundation points. The 14 design points closed before the first sprint and are excluded from velocity. All 47 subtasks remain unestimated. Jira shows Sprint 1 active from 27 December at 15:46 UTC, one day before the planned window. Sprint 2 remains planned. The team has no measured velocity.
+[KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) adds KAN-84–91 in Sprint 1 and KAN-92–95 in Sprint 2. KAN-86, KAN-87 and KAN-89 completed seven of the 16 Sprint 1 foundation points. The 14 design points closed before the first sprint and are excluded from velocity. All 47 subtasks remain unestimated. Jira shows Sprint 1 active from 27 December at 15:46 UTC, one day before the planned window. Sprint 2 remains planned. The team has no measured velocity.
 
 ### What closed before the sprints
 
@@ -39,7 +39,7 @@ The project owner waived the separate peer walkthrough for these published deliv
 
 ## Sprint 1 · Establish access and verify a request
 
-KAN-84–91 total 16 points. KAN-87 and KAN-89 are complete and 11 technical points remain. Check the platform and toolchain first. KAN-89 precedes KAN-45. KAN-91 brings the four checkouts together.
+KAN-84–91 total 16 points. KAN-86, KAN-87 and KAN-89 are complete and 9 technical points remain. Check the platform and toolchain first. KAN-89 precedes KAN-45. KAN-91 brings the four checkouts together.
 
 | Work in recommended order | Points | Direct Jira blockers | Review result |
 |---|---:|---|---|

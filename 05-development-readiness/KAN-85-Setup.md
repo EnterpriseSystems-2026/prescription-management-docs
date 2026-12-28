@@ -1,5 +1,7 @@
 # KAN-85 · Independent development tools
 
+[KAN-86 · API foundation and test results](KAN-86-API-Foundation.md)
+
 **Development database** · [KAN-87 local MySQL and Workbench](KAN-87-Local-MySQL.md) · [Deferred Azure hosting](KAN-87-Azure-Review.md) · [KAN-89 EF Core migration results](KAN-89-EF-MySQL.md)
 
 **27 December 2026 · In Review** · [KAN-85](https://enterprisesystems-2026.atlassian.net/browse/KAN-85) · [Local database task](https://enterprisesystems-2026.atlassian.net/browse/KAN-87)
