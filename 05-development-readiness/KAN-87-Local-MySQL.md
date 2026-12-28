@@ -8,7 +8,7 @@ The backend workstation now uses local MySQL. The student subscription was disab
 
 1. After restarting Windows, run **PMS MySQL - Start** from Start. The server runs on demand.
 2. Launch **MySQL Workbench - PMS**. Open **PMS Local - pms_dev** once. Check for **Connected** and look for **pms_dev** under **Schemas**.
-3. Reconnect and refresh Schemas after a permission change. KAN-45 installed seven application tables. The runtime account cannot read EF migration history. **PMS MySQL - Open** provides command-line access.
+3. Reconnect and refresh Schemas after a permission change. KAN-45 and KAN-43 installed eight application tables. The runtime account cannot read EF migration history. **PMS MySQL - Open** provides command-line access.
 4. Close sessions before running **PMS MySQL - Stop**. For connection failures check server startup, port ownership and CA location before changing client settings.
 
 ## Verified settings
@@ -32,13 +32,13 @@ The public CA here is `%LOCALAPPDATA%\EnterpriseSystems-2026\MySQL84\data\ca.pem
 
 **Passed on 27 December 2026.** Both identities require SSL and connect from loopback. The migration login negotiated TLS 1.3 with CA verification. Its Windows-encrypted credential is separate from the runtime credential and stored outside Git. Workbench remains on the restricted account.
 
-## Current permissions after KAN-45
+## Current permissions after KAN-43
 
-[Local migration evidence](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-45-Session-Persistence) · Both accounts require TLS on loopback. The development schema has no application data at installation.
+[Local migration evidence](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-45-Session-Persistence) · Both accounts require TLS on loopback. [KAN-43 local HTTPS checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-43-Backend-Sessions) cover four synthetic accounts and two stores.
 
 | Identity | Scope | Granted privileges |
 |---|---|---|
-| pms_dev | staff, stores, staff_assignments, organisation_grants | SELECT |
+| pms_dev | staff_accounts, staff, stores, staff_assignments, organisation_grants | SELECT |
 | pms_dev | staff_sessions | SELECT, INSERT, UPDATE, DELETE |
 | pms_dev | session_assignments | SELECT, INSERT, DELETE |
 | pms_dev | audit_events | INSERT only |
