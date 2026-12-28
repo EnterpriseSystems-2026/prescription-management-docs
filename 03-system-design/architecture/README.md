@@ -72,3 +72,13 @@ This desk review checks responsibility and data flow. The identity mechanism, tr
 - **Hosting check.** The diagram proposes two Azure App Service apps and Azure Database for MySQL Flexible Server. Verify student subscription quota, region, runtime compatibility and cost before provisioning. Retain a local demonstration plan. See the [pre-design review](../../02-system-analysis/Pre-Design-Review.md).
 
 The walkthroughs are planned checks. Record peer feedback and decisions on KAN-19 before acceptance. To edit, download the raw draw.io file, open it from your device in draw.io and export the PNG alongside it.
+
+## KAN-4 · Customer verification boundary
+
+The browser submits ID, name and date of birth together. Only the API can establish authority. No profile lookup precedes the match. An authenticated Counter assignment and valid proof are required before changing a slot.
+
+1. Lock the session and commit the next generation with its binding cleared. Count attempts in an atomic in-memory rolling window per staff ID shared by both match routes. A throttled attempt leaves the slot empty and performs no customer lookup. Return the remaining whole seconds rounded up. Do not queue, lock the account or extend the window for rejected requests. The single-process limit resets on restart. Multiple instances would require shared enforcement.
+2. For an admitted attempt apply exact ID and birth date plus normalised full name. Recheck session, assignment, context, generation, active registration and identity version before committing. A new match writes draft, pass, binding and audit atomically. A recheck binds the current revision of the same request. A late result cannot create a draft or overwrite a newer binding.
+3. Validate the binding again before profile, history and protected processing. Clear it on customer change, failed match, switch, revocation, logout, expiry or terminal outcome. Check version equality even before cleanup. Keep the generation and evidence. Session expiry governs the maximum lifetime. Receipt recovery remains separately authorised.
+
+[Four agreed decisions and checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-4-Customer-Verification)

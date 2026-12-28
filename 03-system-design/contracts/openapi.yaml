@@ -323,7 +323,7 @@ paths:
         - Customers
       operationId: getCustomer
       summary: Read a verified profile
-      description: Require the same active match, customer, staff assignment and request context. Never return the
+      description: Require the same active match, identity version, customer, staff assignment and request context. Never return the
         stored answers before matching. Derive age at the store business date. Require a current context
         version.
       x-jira:
@@ -577,7 +577,9 @@ paths:
       summary: Match the customer and open a draft
       description: Use the active counter store and supplied answers. Invalidate the previous encounter first.
         Unknown, inactive and mismatched customers receive the same matchFailed with no profile or draft. On
-        success record the initial customer match for revision one. No stock reservation. Require a current
+        success record the initial customer match for revision one. Match exact ID and birth date plus normalised full name.
+        Allow five attempts per staff ID per rolling 60 seconds including customer rechecks. Clear the binding
+        before throttling. Bind only the latest generation and current identity version. No stock reservation. Require a current
         context version.
       x-jira:
         - KAN-4
@@ -809,7 +811,9 @@ paths:
         - Supply
       operationId: verifyRequest
       summary: Recheck customer or record product evidence
-      description: After a change, compare supplied customer answers on the server. Re-evaluate the current rule.
+      description: Customer rechecks share the initial match limit and require the latest lookup generation.
+        Compare normalised name and exact birth date for the request customer. Bind the current identity version.
+        Re-evaluate the current rule.
         Only a flagged line in pendingId accepts productDob. A fail or unavailable outcome closes as
         refused. Never accept document images or client-declared customer passes. Require a current context
         version.

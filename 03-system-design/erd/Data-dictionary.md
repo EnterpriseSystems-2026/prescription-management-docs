@@ -25,6 +25,7 @@ One registered person. Match the identifier and confirmed details, never the nam
 | address | — | Text | Current contact address. |
 | birth_date | — | Date | Cannot be in the future. Derive age in completed years on the business date. |
 | registration | — | Code | Active or inactive. Only an active match may proceed. |
+| identity_version | — | Long | Positive BIGINT, default 1. See section 03 for update rules. |
 | allergy_reviewed_at | — | Time? | Last review of allergies. Missing means no confirmed review. |
 | condition_reviewed_at | — | Time? | Last review of conditions. |
 | history_reviewed_at | — | Time? | Last review of earlier medication records. |
@@ -181,3 +182,24 @@ One deduction from one batch for a completed line.
 | item_id | PK FK | ID | RequestItem.item_id |
 | batch_id | PK FK | ID | StockBatch.batch_id |
 | units | — | Int | Positive deduction. The pair of foreign keys identifies one allocation. |
+
+## 03 · SessionEncounter
+
+[Editable ERD, page 3](KAN-21-ERD.drawio) · [Design decisions](../Decisions.md)
+
+A staff session owns zero or one session_encounters row. Create it on first authorised lookup. Retain an empty row after a failed attempt so an older asynchronous response cannot bind. Match FK types and collations to their parents. Long denotes signed BIGINT.
+
+| Field | Key | Type | Constraint or source |
+| --- | --- | --- | --- |
+| session_id | PK, FK | ID | staff_sessions.session_id. Only session cleanup can cascade to this row. |
+| lookup_generation | — | Long | Positive, starts at 1 for the first attempt. Increment atomically within the session. Never reset on clearance. |
+| context_version | — | Int | Copy the current workspace version. Require equality on every use. |
+| request_id | FK | ID? | prescription_requests.request_id. Derive customer through the request. |
+| verification_id | FK | ID? | verifications.event_id for a passing customerMatch on this request and revision. |
+| assignment_id | FK | ID? | staff_assignments.assignment_id belonging to the current Counter staff member at the owning store. |
+| request_revision | — | Int? | Positive snapshot of the current request revision. |
+| identity_version | — | Long? | Positive snapshot of customers.identity_version when the match passed. |
+
+The last five fields must be all null or all populated. Index child FKs and restrict historical deletes. A foreign key alone cannot prove that evidence belongs to the same request, revision and checking assignment. Check these relationships, active registration and version equality under lock. Do not copy customer answers into this row. A failed initial match has no request and creates no verification row.
+
+For customers.identity_version use a server-controlled positive BIGINT with default 1. Every permitted writer increments once within the same transaction for changes to full_name, birth_date or registration. Rollback leaves the value unchanged. Never increment for contact or clinical updates. A later reversal is another change. A mismatch requires fresh verification.

@@ -103,3 +103,7 @@ Use the independent reporting dataset with both stores granted. P04 is refused. 
 | 15 January, C001, M102 | None | 0 | 0 |
 
 **Review before implementation.** Frontend and backend leads should agree the status codes, one-line limit and examples, then record any changes on KAN-37. Use a new major path for breaking changes after adoption. Confirm the current brief, expiry day, identity settings and demonstration target. No provider, live API or database has been tested by validating this description.
+
+## Customer verification decisions
+
+[Four agreed decisions and checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-4-Customer-Verification) · Match and customerMatch recheck share one staff limit. Refuse the sixth attempt in a rolling 60 seconds with 429 and Retry-After. Keep identity_version and lookup_generation internal. The productDob operation does not consume this allowance.

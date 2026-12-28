@@ -4,7 +4,7 @@
 
 One shared customer record can contribute completed lines from several stores. Stock and request records retain store ownership. Administrator authority comes from staff identity, outside the three store role codes. [Decision record](../Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
-**Draft for team review** · [Jira](https://enterprisesystems-2026.atlassian.net/browse/KAN-21) · [Editable two-page ERD](KAN-21-ERD.drawio) · [Field definitions and keys](Data-dictionary.md)
+**Draft for team review** · [Jira](https://enterprisesystems-2026.atlassian.net/browse/KAN-21) · [Editable three-page ERD](KAN-21-ERD.drawio) · [Field definitions and keys](Data-dictionary.md)
 
 **What counts as one prescription?** For the prototype, a customer makes a request at a store. A completed request counts once, even when several batches supply it. A refusal has a request reference but no receipt. This interpretation follows the [working case and report examples](../../02-system-analysis/Business-Requirements-and-User-Stories.md#6-information-and-reporting) and is the agreed prototype boundary.
 
@@ -63,7 +63,7 @@ The sample uses separate revision and receipt identifiers. A quantity or medicin
 
 **Consistency check.** The completed state and the existence of a receipt express the same fact. Derive report inclusion from Completion. If Request.state is persisted, change both together and flag either mismatch during reconciliation. Check for movements on an incomplete request, missing movements on completed lines and any difference between line units and the sum of its movements. Preserve assignment identifiers after access ends.
 
-The two diagram pages agree with the dictionary across 14 entities, 65 fields and 17 relationships. The [wireframes](../wireframes/README.md) use the following distinctions.
+Pages 1 and 2 describe the operational model. Page 3 connects the session to the current verification. The [wireframes](../wireframes/README.md) use the following distinctions.
 
 | Review case | Decision for the screens |
 | --- | --- |
@@ -80,4 +80,10 @@ Separate history rows avoid lists in a customer field. The movement quantity dep
 
 Assignment.docx images 7–8 supply the working case. Images 12 and 18 request an ERD. The [source register](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies the older material. The Bizagi lecture's participants and decision paths inform [KAN-16](../to-be/README.md), while the entity split and constraints are proposed design decisions. Issued records, repeats and partial supply are deferred. Confirm expiry-day policy and interrupted handover before approval.
 
-Download the raw draw.io file and open it from your device. Keep both page exports and the dictionary aligned after edits. These walkthroughs describe expected results, with peer review and implementation tests still pending.
+Download the raw draw.io file and open it from your device. Keep all three page exports and the dictionary aligned after edits. These walkthroughs describe expected results, with peer review and implementation tests still pending.
+
+## 03 · Current customer authority
+
+![Session encounter, parent references and nullable binding](KAN-21-ERD-Encounter.png)
+
+[Field constraints](Data-dictionary.md#03--sessionencounter) · [Four agreed decisions and checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-4-Customer-Verification)
