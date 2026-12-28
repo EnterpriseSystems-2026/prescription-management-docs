@@ -1,5 +1,7 @@
 # Development environment plan
 
+[KAN-86 · API foundation and test results](KAN-86-API-Foundation.md)
+
 **Development database** · [KAN-87 local MySQL and Workbench](KAN-87-Local-MySQL.md) · [Deferred Azure hosting](KAN-87-Azure-Review.md) · [KAN-89 EF Core migration results](KAN-89-EF-MySQL.md)
 
 [KAN-85 · Independent development tools](KAN-85-Setup.md)
@@ -32,7 +34,7 @@ Keep the five repositories as sibling checkouts under EnterpriseSystems-2026. Re
 | Integration and browser tests | Fresh isolated local test database per run or worker, independent credentials and a controlled test clock | Exercise migrations, role denials and transactions. Run competing requests against the same isolated final unit only for that test. |
 | Assessed demonstration | Separate Azure demo database and approved apps | Record actual target, exact release, restore point, access scope and smoke result. Never point a test reset at this target. |
 
-Proposed local addresses are HTTPS localhost on port 3000 for the browser-facing web app and 7100 for the API, with verified TLS to 127.0.0.1 on port 3306. Treat these as team defaults. Resolve conflicts in local settings, update all consumers and record deviations. Use trusted development certificates. The browser uses the web origin and /api/v1. Next.js forwards permitted operations to the API. Only the API connects to MySQL for normal requests.
+The API Development profile serves https://localhost:7100. Port 3000 is proposed for the browser-facing web app. The future database connection will use verified TLS to 127.0.0.1 on port 3306. Resolve conflicts in local settings, update all consumers and record deviations. Use trusted development certificates. The browser uses the web origin and /api/v1. Next.js forwards permitted operations to the API. Only the API connects to MySQL for normal requests.
 
 ## Configuration inventory
 
@@ -52,7 +54,7 @@ Use local user-secret storage or excluded local configuration during development
 
 1. **Record the baseline.** Confirm the approved platform and a clean working tree. Capture OS, tool versions, branch revisions, contract and fixture version. Confirm HTTPS trust and available ports.
 2. **Prepare storage.** Check the approved local host, environment and disposable database identifier. Stop on any mismatch. Apply reviewed API-owned migrations using the migration identity. Verify the schema revision before loading one [fixture profile](Synthetic-test-data.md). Never reset a shared target.
-3. **Start the API.** Check provider connectivity, store-local clock and audit availability. Verify an anonymous protected read is rejected. Select a test grant and verify allowed and denied scopes. If startup fails, inspect configuration and schema compatibility without exposing connection strings.
+3. **Start the API.** For KAN-86 verify GET /health/ready without a database. For the later integrated rehearsal, check provider connectivity, store-local clock and audit availability. Verify an anonymous protected read is rejected. Select a test grant and verify allowed and denied scopes. If startup fails, inspect configuration and schema compatibility without exposing connection strings.
 4. **Start the web app.** Confirm same-origin routing, staff sign-in, active context version, customer match and sign-out. A failed match must remove the previous profile. If session renewal fails, check origin, HTTPS trust and token refresh before changing policy.
 5. **Rehearse QA.** Compare A and B, then run the confirmation and report examples in independent profiles. A second member follows the component instructions without borrowing developer-specific settings. Record every missing prerequisite.
 6. **Close the rehearsal.** Revoke test sessions, stop local services and remove only disposable resources owned by that run. Reconcile residual costs and keep sanitised evidence.

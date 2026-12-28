@@ -8,7 +8,7 @@
 
 **28 December 2026 to 10 January 2027 · Planned.** The goal is a restricted staff session, a verified customer and a store-specific stock and ID decision. A completed supply belongs to Sprint 2.
 
-**31 points remaining.** Six stories in refinement carry 20 points. KAN-87 and KAN-89 closed five of the 16 foundation points. The other six tasks carry 11 points for the assessment decision, tools, component setup and integration rehearsal. Recheck the KAN-89 pins in the KAN-86 API baseline before KAN-45 and KAN-91 before integrated acceptance. Six design points are already Done. The 24 delivery and four sequence subtasks add no points.
+**29 points remaining.** Six stories in refinement carry 20 points. KAN-86, KAN-87 and KAN-89 closed seven of the 16 foundation points. The other five tasks carry nine points for the assessment decision, tools, component setup and integration rehearsal. KAN-86 verified the KAN-89 pins. Complete KAN-91 before integrated acceptance. Six design points are already Done. The 24 delivery and four sequence subtasks add no points.
 
 ## Three-member handoff
 

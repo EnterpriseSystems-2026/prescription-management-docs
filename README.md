@@ -1,12 +1,14 @@
 # Prescription Management System
 
+[KAN-86 · API foundation and test results](05-development-readiness/KAN-86-API-Foundation.md)
+
 **Development database** · [KAN-87 local MySQL and Workbench](05-development-readiness/KAN-87-Local-MySQL.md) · [Deferred Azure hosting](05-development-readiness/KAN-87-Azure-Review.md) · [KAN-89 EF Core migration results](05-development-readiness/KAN-89-EF-MySQL.md)
 
 [KAN-85 · Independent development tools](05-development-readiness/KAN-85-Setup.md)
 
 [KAN-83 · Environment audit, task estimates and three-person plan](05-development-readiness/Foundation-audit.md)
 
-**27 December 2026** · [Jira status and sprint forecast](01-project-management/Refined-backlog.md) · 28 Done, 16 In Refinement, 1 In Review and 50 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 31 points in Sprint 1 and 36 in Sprint 2.
+**28 December 2026** · [Jira status and sprint forecast](01-project-management/Refined-backlog.md) · 29 Done, 16 In Refinement, 1 In Review and 49 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
 
 [Planning Kanban](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) · [Scrum board](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2) · [Sprint backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog)
 
@@ -24,7 +26,7 @@ Start with the team decisions and the four-role access model. The stack awaits l
 
 **COMP70047 · Enterprise Systems · MSc group project**
 
-Drugs 4U wants to replace paper prescription records across its stores. This repository brings together the project plan, requirements, process models and proposed tests. The **dev** branch holds review drafts. The team has not started application implementation.
+Drugs 4U wants to replace paper prescription records across its stores. This repository brings together the project plan, requirements, process models and proposed tests. The **dev** branch holds review drafts. The API host is available for local verification. Business functionality has not started.
 
 ## Reading guide
 

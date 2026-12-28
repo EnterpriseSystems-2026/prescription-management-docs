@@ -2,7 +2,7 @@
 
 **27 December 2026 · Standalone provider test** · [KAN-89](https://enterprisesystems-2026.atlassian.net/browse/KAN-89) · [Local MySQL setup](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-87-Local-MySQL)
 
-The following combination passed on the backend workstation against MySQL Community Server 8.4.13. This exercise used a disposable .NET console project outside the source repositories. KAN-86 remains open. The application still needs its own package pins, lock file, tool manifest, configuration and integration checks before KAN-45.
+The following combination passed on the backend workstation against MySQL Community Server 8.4.13. This exercise used a disposable .NET console project outside the source repositories. KAN-86 subsequently verified the API package pins, locks and tool manifest. Database integration remains outside the host baseline.
 
 ## Tested versions
 
