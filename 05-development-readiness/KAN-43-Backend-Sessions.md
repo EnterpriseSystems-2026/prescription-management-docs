@@ -2,7 +2,7 @@
 
 28 December 2026 · [Jira KAN-43](https://enterprisesystems-2026.atlassian.net/browse/KAN-43) · [API review](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/9) · [Session acceptance plan](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-40-Authentication)
 
-**Done · Backend only.** [PR #9](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/9) merged into dev and [API promotion](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/10) published the same files on main. KAN-40 retains its three points. These results cover the .NET backend on disposable MySQL only. No frontend work, workspace activation, production deployment or pms_dev upgrade is included.
+**Done · Backend only.** [PR #9](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/9) merged into dev and [API promotion](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/10) published the same files on main. KAN-40 retains its three points. The backend was tested on disposable MySQL and then on local pms_dev. Frontend work, workspace activation and production deployment remain separate.
 
 ## What the browser will need
 
@@ -42,6 +42,28 @@ The original throttle cleared later reservations if they shared the timestamp of
 
 One verification run stopped when a temporary account ownership check returned no value. Cleanup was confirmed before a fresh run passed on both targets with the ownership checks intact. No separate teammate approval is recorded.
 
+## Local HTTPS verification · 28 December 2026
+
+Applied only `20261228082626_StaffCredentials` to the KAN-45 baseline using pms_migrate. Confirmed two EF history rows on local MySQL 8.4.13. The runtime account negotiated CA-verified TLS 1.3 and gained SELECT only on staff_accounts. MySQL denied INSERT, UPDATE and DELETE on that table and reads of audit_events and EF history (1142). The audit writer retains INSERT only.
+
+The migration account provisioned two fictional stores and four staff accounts from the fixture. Each has its own random password and security stamp. Only Identity password hashes are stored in the credential table. The local grants start at installation UTC so they work with the actual server clock before the fixture date of 1 January 2027. No patient or prescription records were loaded.
+
+| Staff | Login | Grants returned | Result |
+| --- | --- | --- | --- |
+| S001 | s001.example | Counter at A | Pass |
+| S002 | s002.example | Inventory at A | Pass |
+| S006 | s006.example | Manager at A and B | Pass |
+| S009 | s009.example | System Administrator, organisation only | Pass |
+
+The first launcher configuration omitted the CA path and password, resulting in 503. After correcting the local connection builder, the Release API ran at https://localhost:7100 with a trusted development certificate. Each account used an independent cookie jar. Obtain proof from GET /api/v1/session/csrf, then POST credentials with matching Origin and X-CSRF-Token. Refresh proof after login.
+
+- All four logins and session reads returned 200 with the expected grants, version 1 and an empty active scope. Each cookie was Secure and HttpOnly.
+- The pre-workspace guard returned 403 for the customers path. No role-specific business action was exercised.
+- All four logout calls returned 204 and each previous cookie returned 401 on replay. Four revoked sessions and zero live sessions remained.
+- Missing proof returned 403 and an incorrect password returned 401. The database recorded four successful logins, four session reads, four logout revocations and one credential rejection.
+
+Passwords remain in Windows account-protected local storage outside Git. Do not attach them or session cookies to Jira or the wiki. Keep independent browser and workspace acceptance separate.
+
 ## Before broader use
 
-The second migration is pending on pms_dev. Review the pending SQL before applying it. Supply the runtime account with SELECT only on the new table and provision synthetic credentials separately. The host never migrates or seeds automatically. Rate counters reset on restart and use the connection address. Plan trusted proxy handling, shared counters and protected shared keys before multi-instance hosting. KAN-41 owns workspace policy. KAN-44 and KAN-46 retain client and independent acceptance work.
+The host never migrates or seeds automatically. Rate counters reset on restart and use the connection address. Plan trusted proxy handling, shared counters and protected shared keys before multi-instance hosting. KAN-41 owns workspace policy. KAN-44 and KAN-46 retain client and independent acceptance work.
