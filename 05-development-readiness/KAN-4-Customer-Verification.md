@@ -8,7 +8,7 @@
 
 [Story](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) · [KAN-53 persistence](https://enterprisesystems-2026.atlassian.net/browse/KAN-53) · [KAN-51 API](https://enterprisesystems-2026.atlassian.net/browse/KAN-51) · [Contract](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/contracts/openapi.yaml) · [Data dictionary](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/erd/Data-dictionary.md) · [Fixtures](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/05-development-readiness/Synthetic-test-data.md)
 
-A Counter staff member confirms the registered ID, full name and date of birth before opening a prescription at the active store. A failed lookup must leave no usable previous match. KAN-51 implements the backend on a feature branch. See KAN-53 for the underlying database checks.
+A Counter staff member confirms the registered ID, full name and date of birth before opening a prescription at the active store. A failed lookup must leave no usable previous match. KAN-51 delivered the backend through dev to main. See KAN-53 for the underlying database checks.
 
 ## Delivery boundary
 

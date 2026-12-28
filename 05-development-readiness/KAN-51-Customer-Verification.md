@@ -1,8 +1,10 @@
 # KAN-51 · Customer verification and encounter management
 
-[Work item](https://enterprisesystems-2026.atlassian.net/browse/KAN-51) · [API review](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/17) · [HTTP tests](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/239a6c89e4076727e4b564079bf038bb7143fe59/tests/PrescriptionManagement.Api.Tests/CustomerApiTests.cs) · [Setup and grants](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/239a6c89e4076727e4b564079bf038bb7143fe59/README.md)
+[Work item](https://enterprisesystems-2026.atlassian.net/browse/KAN-51) · [API PR #17](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/17) · [HTTP tests](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/239a6c89e4076727e4b564079bf038bb7143fe59/tests/PrescriptionManagement.Api.Tests/CustomerApiTests.cs) · [Setup and grants](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/239a6c89e4076727e4b564079bf038bb7143fe59/README.md)
 
-**28 December 2026 · Sprint 1 · In Progress.** KAN-51 is a backend subtask of KAN-4. Its estimate is included in the story. The implementation is on a feature branch for review.
+**28 December 2026 · Sprint 1 · Done.** KAN-51 covers the backend for US01 and R01. KAN-4 remains in refinement at three points. KAN-52 and KAN-54 remain open. Completing this subtask leaves 29 points in Sprint 1 and 36 in Sprint 2.
+
+**Review outcome.** API PR #17 merged into dev and [API PR #18](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/18) promoted the same tree to main. [Docs PR #97](https://github.com/EnterpriseSystems-2026/prescription-management-docs/pull/97) records the review. No blocking issue was found in the three routes. The Debug rerun passed all 18 offline checks and all seven integration checks on each of two fresh schemas. Cleanup was verified. The single-process limit and untested recovery scenarios below remain constraints.
 
 ## What gives a Counter permission to read a profile?
 
