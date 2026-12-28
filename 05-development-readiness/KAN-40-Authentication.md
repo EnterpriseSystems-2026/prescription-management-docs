@@ -1,14 +1,16 @@
 # Staff sign-in at a shared counter
 
+[KAN-45 · Session mappings and disposable MySQL results](KAN-45-Session-Persistence.md)
+
 [Sprint 1 story KAN-40](https://enterprisesystems-2026.atlassian.net/browse/KAN-40) · US12 · N01 and N05 · 3 points including all four subtasks
 
-**Refinement only.** A staff member who leaves the counter must be able to end access for every tab in that browser session. The next person must authenticate and select their own workspace. The tests below are planned. No implementation, migration or test result is implied.
+**US12 remains in refinement.** KAN-45 persistence checks passed in isolation. The cases below still require integrated acceptance. A staff member who leaves the counter must be able to end access for every tab in that browser session. The next person must authenticate and select their own workspace.
 
 [Access design and W1/W4](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/access/README.md) · [OpenAPI](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/contracts/openapi.yaml) · [Database conventions](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/contracts/Database-conventions.md) · [Fixtures](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/05-development-readiness/Synthetic-test-data.md)
 
 ## Delivery order and boundaries
 
-1. Chamara starts with [KAN-45](https://enterprisesystems-2026.atlassian.net/browse/KAN-45). Agree the grant references with KAN-41, inspect existing mappings and rehearse the schema on disposable MySQL 8.4. Keep EF Core 10 migration history in the API alone. The database repository owns reset and reconciliation guidance.
+1. Chamara completed [KAN-45](https://enterprisesystems-2026.atlassian.net/browse/KAN-45). Agree the grant references with KAN-41, inspect existing mappings and rehearse the schema on disposable MySQL 8.4. Keep EF Core 10 migration history in the API alone. The database repository owns reset and reconciliation guidance.
 2. Chamara uses those mappings in [KAN-43](https://enterprisesystems-2026.atlassian.net/browse/KAN-43). The .NET 10 host handles HTTPS, request validation, antiforgery and cookie transport. A session service coordinates a clock, throttle, Identity verifier, grant reader, ticket store and event writer. EF Core owns the transaction. Keep policy decisions out of HTTP handlers. Use the existing host without introducing a separate identity service.
 3. The frontend lead owns W1/W4 in KAN-44. The project lead independently exercises KAN-46 with both developers. Agree the warning clock, retry display and failure examples before moving to Ready for Dev. Use policy tests until real business routes exist. Repeat against integrated routes before claiming end-to-end coverage.
 4. KAN-41 owns workspace activation, version checks and scope changes. It and KAN-42 reuse the writer. Audit browsing belongs to KAN-42. Guest access, customer accounts, registration, password recovery UI and clinical operations are outside this story.
