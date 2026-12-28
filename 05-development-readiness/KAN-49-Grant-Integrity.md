@@ -1,8 +1,8 @@
 # KAN-49 · Database grant integrity
 
-[Database subtask](https://enterprisesystems-2026.atlassian.net/browse/KAN-49) · [API review](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/11) · [KAN-41 acceptance matrix](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-41-Workspace-Authorisation) · [Tests](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/5467a925be6865275a4bdd6903c1acd5a3a3af69/tests/PrescriptionManagement.Api.Tests/GrantIntegrityTests.cs)
+[Database subtask](https://enterprisesystems-2026.atlassian.net/browse/KAN-49) · [API review](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/11) · [KAN-41 acceptance matrix](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-41-Workspace-Authorisation) · [Tests](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/348370ac7ab4c2f2f38fb967cb9a295d8f641e85/tests/PrescriptionManagement.Api.Tests/GrantIntegrityTests.cs)
 
-**In Progress · Sprint 1 · US13.** Persistence work is on feature/KAN-49-grant-integrity for review. The five points stay on KAN-41. The application host has no new routes or service registrations. No changes to pms_dev or frontend.
+**Done · Sprint 1 · US13.** [API PR #11](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/11) merged into dev and [PR #12](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/12) promoted the same files to main. All five points remain on KAN-41. No host, frontend or pms_dev changes.
 
 ## What is enforced where
 
@@ -26,7 +26,11 @@ Verified on two disposable local MySQL 8.4 targets. Tests used separate connecti
 | W09 | Two connections tried to replace version 6. Only one reached version 7, with one link and one committed change event for the race. |
 | W10 | An injected audit failure preserved the original administrator selection during a failed switch. Ending one Manager grant cleared both links even when the audit sink failed. Four successful selection events survived deletion of the test session. |
 
-**Reproduction.** Follow the [API README](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/5467a925be6865275a4bdd6903c1acd5a3a3af69/README.md) in a fresh disposable environment. Run ApplyToEmptySchemaTwice, VerifyRuntimeMappings, SessionHttpRoundTrip and GrantIntegrityRoundTrip in that order on each target. The workstation-only KAN49-local.ps1 harness prepares temporary identities, applies the restricted grants and checks cleanup. The runtime account was denied assignment updates and organisation grant deletion. Release build and nine offline tests passed. EF detected no pending model changes.
+**Reproduction.** Follow the [API README](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/348370ac7ab4c2f2f38fb967cb9a295d8f641e85/README.md) in a fresh disposable environment. Run ApplyToEmptySchemaTwice, VerifyRuntimeMappings, SessionHttpRoundTrip and GrantIntegrityRoundTrip in that order on each target. The workstation-only KAN49-local.ps1 harness prepares temporary identities, applies the restricted grants and checks cleanup. The runtime account was denied assignment updates and organisation grant deletion. Release build and ten offline tests passed. EF detected no pending model changes.
+
+## Merge review
+
+Revision `348370ac7a` rejects identifiers outside the API contract and instants outside [MySQL DATETIME](https://dev.mysql.com/doc/refman/8.4/en/datetime.html) precision and range before connecting. A regression test covers malformed, overlong and invalid leading characters, fractional precision and an out-of-range year. All four integration checks passed on both disposable databases and cleanup was verified. No separate teammate approval is recorded.
 
 ## Remaining work
 
