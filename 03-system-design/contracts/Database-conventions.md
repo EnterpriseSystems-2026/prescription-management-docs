@@ -1,5 +1,7 @@
 # KAN-37 · Database development conventions
 
+[KAN-40 · Staff sign-in, database mappings and acceptance tests](../../05-development-readiness/KAN-40-Authentication.md)
+
 [API contract](openapi.yaml) · [Operational dictionary](../erd/Data-dictionary.md) · [Staff and audit extension](../access/README.md) · [Testing strategy](../../04-testing/Testing-Strategy.md)
 
 **Proposed physical conventions for review.** Use EF Core 10 Code First with MySql.EntityFrameworkCore and MySQL 8.4 InnoDB, subject to the current brief. No schema, migration, environment or deployment is created here. All fixtures are fictional.

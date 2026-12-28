@@ -1,5 +1,7 @@
 # Development readiness · KAN-38
 
+[KAN-40 · Staff sign-in, database mappings and acceptance tests](KAN-40-Authentication.md)
+
 [KAN-86 · API foundation and test results](KAN-86-API-Foundation.md)
 
 **Development database** · [KAN-87 local MySQL and Workbench](KAN-87-Local-MySQL.md) · [Deferred Azure hosting](KAN-87-Azure-Review.md) · [KAN-89 EF Core migration results](KAN-89-EF-MySQL.md)

@@ -1,5 +1,7 @@
 # KAN-36 · Staff authentication, authorisation and audit
 
+[KAN-40 · Staff sign-in, database mappings and acceptance tests](../../05-development-readiness/KAN-40-Authentication.md)
+
 [KAN-37 walkthrough](../contracts/README.md) · [OpenAPI 3.1](../contracts/openapi.yaml) · [Database conventions](../contracts/Database-conventions.md)
 
 [Design task](https://enterprisesystems-2026.atlassian.net/browse/KAN-36) · [Four-role decision](../Decisions.md) · [Mermaid views](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-KAN-36)
@@ -36,7 +38,7 @@ The browser uses the Next.js origin over HTTPS. Server-side Next.js forwards onl
 1. **Sign in.** Protect login and state changes with an antiforgery token and origin checks. Throttle repeated attempts. Use the same rejection for bad credentials, unknown or disabled accounts. Announce the message, keep visible labels and focus the error summary. Clear the password. No persistent sign-in on shared counters.
 2. **Select scope.** After success, issue a new opaque server-backed cookie limited to workspace selection and logout. Use Secure, HttpOnly, SameSite=Lax, path / and no Domain. Forward only the intended session cookie. Keep no bearer token or customer record in browser storage. When no grant is active, offer support and logout. Bind a chosen grant to its owner and current dates. Rotate the session on activation and switching. Invalidate its previous handle and customer match.
 3. **Operate.** On every call, verify the session, account status, context version, action, current grants and target ownership. A stale tab must supply the expected version and cannot act under a newly selected scope. Discard late replies for an earlier context. Return 401 for missing or expired authentication and 403 for denied scope. Do not return protected fields or counts. A denied operation alone does not revoke a valid role.
-4. **Leave.** Proposed demo values are 15 minutes idle and eight hours absolute, with a warning before idle expiry. Server time controls both limits. Polling must not extend idle time. Revoke on logout, disablement or password reset. Recheck permissions after assignment changes. Clear screens, in-memory state and other tabs on exit. Use no-store responses and check access again on browser restore. If logout cannot be confirmed, lock locally and retry. Never replay a pending supply on sign-in.
+4. **Leave.** Configurable demo defaults are 15 minutes idle and eight hours absolute, with a warning two minutes before the earlier deadline. Server time controls both limits. Polling must not extend idle time. Revoke on logout, disablement or password reset. Recheck permissions after assignment changes. Clear screens, in-memory state and other tabs on exit. Use no-store responses and check access again on browser restore. If logout cannot be confirmed, lock locally and retry. Never replay a pending supply on sign-in.
 
 A server-side session adds a lookup but lets a store revoke access before the next operation. A long-lived token carrying roles alone would leave stale authority until expiry. Test the extra lookup against N04. Confirm platform support, reset procedures and stronger administrator authentication before any use beyond the classroom.
 

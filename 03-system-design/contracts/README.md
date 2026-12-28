@@ -1,5 +1,7 @@
 # KAN-37 · API contract and database conventions
 
+[KAN-40 · Staff sign-in, database mappings and acceptance tests](../../05-development-readiness/KAN-40-Authentication.md)
+
 [Backlog trace](../../01-project-management/Refined-backlog.md) · KAN-40–42 deliver the KAN-36 session, permission and audit design. KAN-8 AC6–8 cover confirmation after a mismatch, history after retry and the ID gate.
 
 [OpenAPI 3.1 YAML](openapi.yaml) · [Database conventions](Database-conventions.md) · [Jira design task](https://enterprisesystems-2026.atlassian.net/browse/KAN-37) · [Wiki walkthrough](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/API-and-database)
