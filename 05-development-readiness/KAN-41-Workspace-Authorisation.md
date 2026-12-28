@@ -6,7 +6,7 @@
 
 [Sprint 1 story](https://enterprisesystems-2026.atlassian.net/browse/KAN-41) · US13 · N01 and N05 · 5 points including all four subtasks
 
-**Workspace design.** Authentication establishes who signed in. Selecting a workspace determines the role and stores for this session. The server must check both on every protected call. The KAN-47 feature branch adds workspace activation to the KAN-43 baseline. See the backend evidence above. End-to-end browser and clinical acceptance remain open.
+**Workspace design.** Authentication establishes who signed in. Selecting a workspace determines the role and stores for this session. The server must check both on every protected call. KAN-47 adds workspace activation to the KAN-43 baseline. See the backend evidence above. End-to-end browser and clinical acceptance remain open.
 
 [Access design](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/access/README.md) · [OpenAPI](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/contracts/openapi.yaml) · [Synthetic fixtures](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/05-development-readiness/Synthetic-test-data.md) · [KAN-43 evidence](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-43-Backend-Sessions)
 
@@ -72,6 +72,6 @@ Use the existing Problem shape with correlationId. Test each error with other pr
 | W09 | 2, 4 | Race two switches from version 1. Expect one version 2, one committed change event and no merged scope. Reject the losing request with stale version or invalid handle as applicable. |
 | W10 | 4 | Force event-write failure on selection and protected read. Verify no new cookie, no partial links or leaked counts. Repeat during revocation and prove the lost grant stays unusable. |
 
-**Handoff.** KAN-40 remains the Jira dependency. KAN-43 and KAN-45 supply the backend baseline. Review KAN-49 invariants before KAN-47 integration. KAN-48 owns W2/W3 client behaviour and KAN-50 independently verifies the four-role matrix. Keep S005 overrides separate from the baseline. Record revision, fixture, UTC boundary, redacted response, before/after rows and event references. Use policy fixtures for unavailable routes and repeat on each real endpoint in its owning story. No partial story points or browser acceptance are claimed.
+**Handoff.** KAN-40 remains the Jira dependency. KAN-43 and KAN-45 supply the backend baseline. KAN-47 reuses the KAN-49 grant checks. KAN-48 owns W2/W3 client behaviour and KAN-50 independently verifies the four-role matrix. Keep S005 overrides separate from the baseline. Record revision, fixture, UTC boundary, redacted response, before/after rows and event references. Use policy fixtures for unavailable routes and repeat on each real endpoint in its owning story. No partial story points or browser acceptance are claimed.
 
 The access review follows [OWASP authorisation guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html). The role matrix and test cases are project decisions.

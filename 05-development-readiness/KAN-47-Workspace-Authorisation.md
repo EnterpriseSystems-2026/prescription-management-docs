@@ -2,7 +2,7 @@
 
 [Backend subtask](https://enterprisesystems-2026.atlassian.net/browse/KAN-47) · [API review](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/13) · [US13 scope and cases](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-41-Workspace-Authorisation) · [Test source](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/2117628ecd667baebccb327105ad4805ed9cef58/tests/PrescriptionManagement.Api.Tests/WorkspaceTests.cs)
 
-**In Progress · Sprint 1 · Review pending.** The API feature branch is `feature/KAN-47-workspace-authorisation`. KAN-41 retains its five points. All verification below used a test host and disposable local MySQL. No frontend, live pms_dev upgrade or deployment.
+**Done · Sprint 1 · 28 December 2026.** [API #13](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/13) merged into dev and [API promotion](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/14) merged into main. [Docs #85](https://github.com/EnterpriseSystems-2026/prescription-management-docs/pull/85) records the review. The source branch was `feature/KAN-47-workspace-authorisation`. KAN-41 retains its five points. All verification below used a test host and disposable local MySQL. No frontend, live pms_dev upgrade or deployment.
 
 ## Selection and session recovery
 
@@ -30,6 +30,19 @@ Follow the [API README](https://github.com/EnterpriseSystems-2026/prescription-m
 - Release build with warnings as errors, formatting and EF drift checks passed. Fifteen offline tests passed. All five gated checks ran separately on each of two fresh databases.
 - The workspace HTTP suite added ten committed selection events on each target after the four persistence changes. A failed audit save withheld protected output and rolled back selection. The previously valid version could be used again. The S005 denied history event was found. Zero live sessions remained. Cleanup verified removal of the temporary schemas and users.
 - No new migration was needed. Test results cover role decisions and permitted store sets. Actual report totals, inventory rows, prescription transitions, identity evidence and clinical retrieval belong to their own stories.
+
+## Merge review
+
+The review checked that the live grants bound the requested stores, the prior cookie stopped working after a switch, and a failed audit write withheld the response. The rerun passed all 15 offline tests and all five checks on each of two disposable databases. Both were removed.
+
+| Synthetic request | Expected and observed result |
+| --- | --- |
+| S006 with A selected asks for A+B | 403 without report data |
+| S006 loses B while A+B is active | 403 contextRevoked, then an empty selection at version 4 |
+| S005 replays the cookie from before the role switch | 401 |
+| S009 attempts supply | 403 |
+
+The workspace HTTP test checks the persisted denial for S005 medication history. The test databases are disposable. No live clinical evidence or browser acceptance is claimed.
 
 ## Integration obligations
 
