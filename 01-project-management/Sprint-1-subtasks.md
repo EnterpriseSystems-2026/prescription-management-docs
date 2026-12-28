@@ -72,6 +72,8 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 ## KAN-4 · Customer verification
 
+[KAN-4 · Customer verification, persistence and planned checks](../05-development-readiness/KAN-4-Customer-Verification.md)
+
 | Delivery task | Review evidence |
 |---|---|
 | [Backend · Gate encounters on a current customer match](https://enterprisesystems-2026.atlassian.net/browse/KAN-51) | Demonstrate C001 success and no profile, history or draft on a failed match. |
