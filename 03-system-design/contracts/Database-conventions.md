@@ -1,5 +1,7 @@
 # KAN-37 · Database development conventions
 
+[KAN-4 · Customer verification, persistence and planned checks](../../05-development-readiness/KAN-4-Customer-Verification.md)
+
 [KAN-40 · Staff sign-in, database mappings and acceptance tests](../../05-development-readiness/KAN-40-Authentication.md)
 
 [API contract](openapi.yaml) · [Operational dictionary](../erd/Data-dictionary.md) · [Staff and audit extension](../access/README.md) · [Testing strategy](../../04-testing/Testing-Strategy.md)
