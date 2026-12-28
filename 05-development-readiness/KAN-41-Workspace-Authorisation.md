@@ -1,6 +1,6 @@
 # KAN-41 · Workspace selection and cross-store access
 
-[KAN-47 · Workspace API and four-role policy checks](KAN-47-Workspace-Authorisation.md)
+[KAN-47 · Live workspace checks on pms_dev and four-role policy tests](KAN-47-Workspace-Authorisation.md)
 
 [KAN-49 · Grant integrity and database evidence](KAN-49-Grant-Integrity.md)
 
