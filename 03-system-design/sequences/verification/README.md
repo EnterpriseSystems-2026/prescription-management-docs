@@ -54,3 +54,7 @@ The [source register](../../../01-project-management/COMP70047-Assignment-Guide.
 **Team review pending.** Ask a reviewer to demonstrate the difference between silence and unavailable evidence, then explain why the old pass fails after an edit. Confirm acceptable evidence, the refusal policy and the current brief. Record actual feedback and the resulting decision on KAN-33 with KAN-7.
 
 To edit, open the raw draw.io file from your device. Export the Prompt, Decision and Revision pages to their corresponding PNG files after changes.
+
+## Current customer evidence
+
+[Four agreed decisions and checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-4-Customer-Verification) · Recheck the encounter, live assignment, revision and customer identity version under lock. A customer recheck shares the five-attempt rolling minute with initial matching. Product DOB evidence is separate. A terminal outcome clears processing authority while preserving the audit trail.

@@ -74,3 +74,7 @@ Compared with [KAN-23](../../lifecycle/README.md) and [KAN-24](../../domain/READ
 Peer review is pending. Walk through the final-unit exercise and the failure after deduction with the KAN-8 reviewers. Record their feedback, decision and any revised page on KAN-31 before acceptance.
 
 To edit, download the raw draw.io file and open it from your device. Export each page to its corresponding PNG after revisions.
+
+## Current customer evidence
+
+[Four agreed decisions and checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-4-Customer-Verification) · Recheck the encounter, live assignment, revision and customer identity version under lock. A customer recheck shares the five-attempt rolling minute with initial matching. Product DOB evidence is separate. A terminal outcome clears processing authority while preserving the audit trail.

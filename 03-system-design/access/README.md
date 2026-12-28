@@ -91,3 +91,13 @@ Record sign-in outcomes, grant selection and changes, access denials, profile re
 Capture actual outcomes, reviewer, date, revision and discrepancies in the [testing evidence](../../04-testing/Testing-Strategy.md). No software test or peer acceptance is claimed. Refine login, permission enforcement and audit delivery separately from the dashboard before estimating work.
 
 Design references include OWASP guidance on [authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [authorisation](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [CSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) and [logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).
+
+## KAN-4 · Customer verification boundary
+
+The browser submits ID, name and date of birth together. Only the API can establish authority. No profile lookup precedes the match. An authenticated Counter assignment and valid proof are required before changing a slot.
+
+1. Lock the session and commit the next generation with its binding cleared. Count attempts in an atomic in-memory rolling window per staff ID shared by both match routes. A throttled attempt leaves the slot empty and performs no customer lookup. Return the remaining whole seconds rounded up. Do not queue, lock the account or extend the window for rejected requests. The single-process limit resets on restart. Multiple instances would require shared enforcement.
+2. For an admitted attempt apply exact ID and birth date plus normalised full name. Recheck session, assignment, context, generation, active registration and identity version before committing. A new match writes draft, pass, binding and audit atomically. A recheck binds the current revision of the same request. A late result cannot create a draft or overwrite a newer binding.
+3. Validate the binding again before profile, history and protected processing. Clear it on customer change, failed match, switch, revocation, logout, expiry or terminal outcome. Check version equality even before cleanup. Keep the generation and evidence. Session expiry governs the maximum lifetime. Receipt recovery remains separately authorised.
+
+[Four agreed decisions and checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-4-Customer-Verification)

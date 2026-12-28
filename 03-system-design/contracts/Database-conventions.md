@@ -36,7 +36,7 @@ Only allow null where the dictionary or D1 permits it. A missing history review 
 
 ## Keys, invariants and access paths
 
-The [ERD](../erd/README.md) defines the 14 operational entities. D1 adds four supporting records. The identity provider owns credential storage. Use restrictive deletes for historical references. Deactivate or end-date rather than deleting a staff member, assignment, medicine or customer referenced by an event. Keep an independent retention policy for transient session data.
+The [ERD](../erd/README.md) defines the 14 operational entities. D1 adds four supporting records. [KAN-4](../erd/Data-dictionary.md#03--sessionencounter) adds session_encounters and a customer identity_version. Use one committed increment per identity-changing transaction and one durable generation increment per authorised lookup. The identity provider owns credential storage. Use restrictive deletes for historical references. Deactivate or end-date rather than deleting a staff member, assignment, medicine or customer referenced by an event. Keep an independent retention policy for transient session data.
 
 | Records | Required invariant | Proposed query index or key |
 |---|---|---|
