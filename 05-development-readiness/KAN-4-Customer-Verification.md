@@ -1,12 +1,14 @@
 # KAN-4 · Verify a registered customer
 
+[KAN-51 · Customer verification and encounter tests](KAN-51-Customer-Verification.md)
+
 [KAN-53 · Local pms_dev installation and disposable MySQL checks](KAN-53-Customer-Persistence.md)
 
 **Sprint 1 · US01 · R01 · 3 points · In Refinement**
 
 [Story](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) · [KAN-53 persistence](https://enterprisesystems-2026.atlassian.net/browse/KAN-53) · [KAN-51 API](https://enterprisesystems-2026.atlassian.net/browse/KAN-51) · [Contract](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/contracts/openapi.yaml) · [Data dictionary](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/erd/Data-dictionary.md) · [Fixtures](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/05-development-readiness/Synthetic-test-data.md)
 
-A Counter staff member confirms the registered ID, full name and date of birth before opening a prescription at the active store. A failed lookup must leave no usable previous match. This refinement defines planned behaviour. See the separate KAN-53 evidence for database checks. The customer endpoints remain planned.
+A Counter staff member confirms the registered ID, full name and date of birth before opening a prescription at the active store. A failed lookup must leave no usable previous match. KAN-51 implements the backend on a feature branch. See KAN-53 for the underlying database checks.
 
 ## Delivery boundary
 
@@ -72,7 +74,7 @@ Use two fresh disposable MySQL 8.4 schemas, the synthetic counter fixture and a 
 | CV08 · Resilience | Fail audit after match, interrupt commit and overlap a slow valid attempt with a later mismatch. | No leaked data or resurrected match. Known rollback leaves zero new rows. Reconcile any uncertain commit separately. |
 | CV09 · Abuse | Missing proof, wrong Origin, sixth attempt inside the window, then retry after expiry. | 403 before mutation, 429 with Retry-After, then normal checks. Verify redaction and no-store. |
 
-Before implementation confirm the recovery procedure for a failed clearance with the reviewer. KAN-54 records independent results. The complete HTTP and acceptance cases remain unrun.
+Review the clearance recovery procedure in KAN-51. Backend HTTP checks are separate from independent acceptance under KAN-54.
 
 ## KAN-4 · Agreed customer verification rules
 

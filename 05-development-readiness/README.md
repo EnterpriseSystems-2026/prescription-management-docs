@@ -1,5 +1,7 @@
 # Development readiness · KAN-38
 
+[KAN-51 · Customer verification and encounter tests](KAN-51-Customer-Verification.md)
+
 [KAN-53 · Local pms_dev installation and disposable MySQL checks](KAN-53-Customer-Persistence.md)
 
 [KAN-4 · Customer verification, persistence and planned checks](KAN-4-Customer-Verification.md)
@@ -24,7 +26,7 @@
 
 [KAN-83 · Environment audit, task estimates and three-person plan](Foundation-audit.md)
 
-**28 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 34 Done, 16 In Refinement, 1 In Review and 44 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
+**28 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 34 Done, 16 In Refinement, 1 In Review, 1 In Progress and 43 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
 
 [Planning task](https://enterprisesystems-2026.atlassian.net/browse/KAN-38) · [Wiki handover](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Development-readiness) · [Scrum and release plan](../01-project-management/Scrum-and-release-plan.md)
 
