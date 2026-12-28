@@ -72,13 +72,15 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 ## KAN-4 · Customer verification
 
+[KAN-51 · Customer verification and encounter tests](../05-development-readiness/KAN-51-Customer-Verification.md)
+
 [KAN-53 · Local pms_dev installation and disposable MySQL checks](../05-development-readiness/KAN-53-Customer-Persistence.md)
 
 [KAN-4 · Customer verification, persistence and planned checks](../05-development-readiness/KAN-4-Customer-Verification.md)
 
 | Delivery task | Review evidence |
 |---|---|
-| [Backend · Gate encounters on a current customer match](https://enterprisesystems-2026.atlassian.net/browse/KAN-51) | Demonstrate C001 success and no profile, history or draft on a failed match. |
+| [Backend · Done · Gate encounters on a current customer match](https://enterprisesystems-2026.atlassian.net/browse/KAN-51) | C001 opened a draft. A failed match denied the previous profile and created no new draft. History remains separate. |
 | [Frontend · Clear prior customer details on a failed match](https://enterprisesystems-2026.atlassian.net/browse/KAN-52) | Switch from C001 to an unknown customer and show no prior details or enabled request. |
 | [Database · Done · Prepare customer lookup and match fixtures](https://enterprisesystems-2026.atlassian.net/browse/KAN-53) | Verify distinct same-name records, no unknown match and no draft on failed verification. |
 | [Testing · Check match success and failed selection](https://enterprisesystems-2026.atlassian.net/browse/KAN-54) | Record AC1–3 with cleared UI and no draft. Direct confirmation rejection belongs to KAN-8 AC6. |
