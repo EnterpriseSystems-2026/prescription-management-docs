@@ -46,3 +46,9 @@ The [assignment guide](../../../01-project-management/COMP70047-Assignment-Guide
 Check the match, shared history boundary and derived age with fictional records. Ask a teammate to alternate between same-name records, trigger a failed lookup and explain the difference between denial, unknown and reviewed empty. Record feedback and decisions separately on KAN-28 and KAN-29. Peer review remains pending.
 
 Edit the shared file in draw.io and export Match, Reject and History to their corresponding PNG files.
+
+## KAN-4 · Concurrency and failure
+
+[Four agreed decisions and checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-4-Customer-Verification) · The success path submits all three fields together. Clear the prior binding before applying the shared staff limit. A sixth attempt returns 429 and Retry-After without reading customer data. A mismatch returns 403 matchFailed. When a newer attempt fails, a delayed older success must never restore the old customer.
+
+[Race diagram](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-KAN-28#04-concurrent-lookups)

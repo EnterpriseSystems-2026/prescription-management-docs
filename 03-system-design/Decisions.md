@@ -39,7 +39,7 @@ Only staff sign in. There is no Guest role or customer login. Customers particip
 
 **Sign-in walkthrough.** Authenticate a staff identity. Reject disabled accounts. Choose an active role and, for store work, an assigned store. The API derives authority from the current identity on every operation. A store selector or URL never grants access. A person holding several roles selects one context at a time. Switching roles or stores, expiry or logout clears customer details and cached results. Recheck access at confirmation and retrieval.
 
-**Customer boundary.** At B, Counter Staff may enter C001 and ask the customer for their name and birth date. Return at most a masked summary before the API matches those values to an active record. Bind the match to that staff assignment, customer and request. Only then show the profile, allergies, conditions, prior medicines and completed lines across stores for C001. Clear the view on mismatch or revocation. A product-specific DOB check still applies separately. This shared view avoids duplicate registrations but exposes more history than a local view. Limit it to the verified encounter and audit access.
+**Customer boundary.** At B, Counter Staff may enter C001 and ask the customer for their name and birth date. Return no customer information before the API matches all three fields to an active record. Bind the match to that staff assignment, customer and request. Only then show the profile, allergies, conditions, prior medicines and completed lines across stores for C001. Clear the view on mismatch or revocation. A product-specific DOB check still applies separately. This shared view avoids duplicate registrations but exposes more history than a local view. Limit it to the verified encounter and audit access.
 
 **Store boundary.** A supply at B cannot change A. A manager assigned only to A cannot see B rows or totals. A manager assigned to A and B may compare both. Filter scope before counting. An administrator can inspect the same limited reports across stores. Return reference, time, store, customer ID, medicine and units only. No address, medical profile or ID evidence.
 
@@ -52,3 +52,18 @@ Only staff sign in. There is no Guest role or customer login. Customers particip
 ## Evidence to collect
 
 Walk through the [permission checks](../04-testing/Testing-Strategy.md#role-and-store-checks) with two stores. Record observed outcomes separately from expected results. The [readiness review](Readiness-review.md) retains the outstanding course and operational checks. No approval, provisioned Azure resource, executed software test or sprint start follows from these decisions.
+
+## KAN-4 · Agreed customer verification rules
+
+These are design decisions for the prototype. KAN-53 owns persistence and KAN-51 owns enforcement. No live customer processing is claimed.
+
+| Decision | Agreed rule | Why |
+| --- | --- | --- |
+| 1 · Match | Require an active registration, exact case-sensitive ID and exact birth date. Compare the full name after NFC normalisation, trimming, collapsing whitespace and ordinal case-insensitive comparison. Preserve accents, punctuation and name order. | C001 and C002 share a name. Never disclose a profile or masked hint before matching all fields. |
+| 2 · Throttle | Admit five attempts per staff ID in any rolling 60 seconds across initial matches and customer rechecks. Count successes and failures. A sixth returns 429 with Retry-After until the oldest attempt expires. | One staff member cannot exhaust another's allowance. Switching store, browser or session does not reset it. |
+| 3 · Version | Start customers.identity_version at 1. Increment once per committed change to name, birth date or registration, including reactivation. The ID is immutable. Exclude address, allergy, condition and medication changes. | An old match stays invalid even if corrected values are later restored. |
+| 4 · Bind | One optional session_encounters row per session. Keep the generation when clearing the binding. Only the latest lookup can attach a verified request. | Session authority expires independently of historical evidence. A delayed match cannot replace a newer failure. |
+
+All four rules apply on the server. Product ID evidence remains separate. A failed lookup never permits supply or reserves stock.
+
+[Four agreed decisions and checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-4-Customer-Verification)
