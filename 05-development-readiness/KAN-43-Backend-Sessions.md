@@ -1,5 +1,7 @@
 # KAN-43 · Backend authentication and session checks
 
+[KAN-41 · Workspace selection and cross-store access](KAN-41-Workspace-Authorisation.md)
+
 28 December 2026 · [Jira KAN-43](https://enterprisesystems-2026.atlassian.net/browse/KAN-43) · [API review](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/9) · [Session acceptance plan](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-40-Authentication)
 
 **Done · Backend only.** [PR #9](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/9) merged into dev and [API promotion](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/10) published the same files on main. KAN-40 retains its three points. The backend was tested on disposable MySQL and then on local pms_dev. Frontend work, workspace activation and production deployment remain separate.
