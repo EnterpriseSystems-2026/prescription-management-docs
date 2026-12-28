@@ -4,7 +4,7 @@
 
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
 
-**27 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 28 Done, 16 In Refinement, 1 In Review and 50 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 31 points in Sprint 1 and 36 in Sprint 2.
+**28 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 29 Done, 16 In Refinement, 1 In Review and 49 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
 
 Seven store stories and three access stories form the [refined forecast](../01-project-management/Refined-backlog.md). Use preconfigured staff accounts for four roles. Defer the administrator dashboard and repeat entitlements. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
@@ -114,25 +114,25 @@ Assume two weeks per sprint starting Monday 28 December 2026. The confirmed dead
 
 | Sprint | Planned UK dates | Stories | Foundation | Design Done | Jira total | Remaining |
 |---|---|---:|---:|---:|---:|---:|
-| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 20 | 16 | 6 | 42 | **31** |
+| KAN Sprint 1 | 28 Dec 2026–10 Jan 2027 | 20 | 16 | 6 | 42 | **29** |
 | KAN Sprint 2 | 11–24 Jan 2027 | 18 | 18 | 8 | 44 | **36** |
-| **Total** | | **38** | **34** | **14** | **86** | **67** |
+| **Total** | | **38** | **34** | **14** | **86** | **65** |
 
-[KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) adds KAN-84–91 in Sprint 1 and KAN-92–95 in Sprint 2. KAN-87 and KAN-89 completed five of the 16 Sprint 1 foundation points. The 14 design points closed before the first sprint and are excluded from velocity. All 47 subtasks remain unestimated. Jira shows Sprint 1 active from 27 December at 15:46 UTC, one day before the planned window. Sprint 2 remains planned. The team has no measured velocity.
+[KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) adds KAN-84–91 in Sprint 1 and KAN-92–95 in Sprint 2. KAN-86, KAN-87 and KAN-89 completed seven of the 16 Sprint 1 foundation points. The 14 design points closed before the first sprint and are excluded from velocity. All 47 subtasks remain unestimated. Jira shows Sprint 1 active from 27 December at 15:46 UTC, one day before the planned window. Sprint 2 remains planned. The team has no measured velocity.
 
 The 27 December milestone records design closure. Bars show allocation windows. Dependencies govern the actual order. Sprint bars show the original planned windows. The release target and handover buffer remain provisional.
 
 ```mermaid
 gantt
-    title COMP70047 – 67 points remaining
+    title COMP70047 – 65 points remaining
     dateFormat YYYY-MM-DD
     axisFormat %d %b
     tickInterval 1week
     todayMarker off
     section Before Sprint 1
     Design closed (14 pts) :done, milestone, design, 2026-12-27, 0d
-    section Sprint 1 (31 pts)
-    Setup and integration (11 pts) :t1, 2026-12-28, 14d
+    section Sprint 1 (29 pts)
+    Setup and integration (9 pts) :t1, 2026-12-28, 14d
     Access, customer, stock and ID (20 pts) :s1, 2026-12-28, 14d
     Review and retrospective :milestone, r1, 2027-01-10, 0d
     section Sprint 2 (36 pts)
@@ -156,11 +156,11 @@ gantt
 | [KAN-14](https://enterprisesystems-2026.atlassian.net/browse/KAN-14) Reporting | — | [KAN-10](https://enterprisesystems-2026.atlassian.net/browse/KAN-10) Investigate prescriptions (5) |
 | [KAN-15](https://enterprisesystems-2026.atlassian.net/browse/KAN-15) System analysis and design (Done) | KAN-16–19, KAN-21 and KAN-22 (6) | KAN-20, KAN-23–27 and KAN-30 (8) |
 | [KAN-39](https://enterprisesystems-2026.atlassian.net/browse/KAN-39) Staff access and audit | KAN-40 Authentication (3), KAN-41 Authorisation (5) | KAN-42 Audit review (3) |
-| [KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) Technical foundation | KAN-84–91 (11 remaining, KAN-87 and KAN-89 done) | KAN-92–95 (18) |
+| [KAN-83](https://enterprisesystems-2026.atlassian.net/browse/KAN-83) Technical foundation | KAN-84–91 (9 remaining, KAN-86, KAN-87 and KAN-89 done) | KAN-92–95 (18) |
 | **Jira total** | **42 points** | **44 points** |
 | Design already Done | 6 | 8 |
-| KAN-87 and KAN-89 setup and provider checks Done | 5 | 0 |
-| **Remaining** | **31 points** | **36 points** |
+| KAN-86, KAN-87 and KAN-89 foundation Done | 7 | 0 |
+| **Remaining** | **29 points** | **36 points** |
 
 The plan keeps the ID check in the first sprint to balance the workload and prepare for confirmation. Use synthetic fixtures for the first review. Verify confirmation-dependent scenarios in Sprint 2, including repeat submissions, updated history and failed checks. Track unfinished checks explicitly. Equal points do not guarantee equal effort. Review availability before starting either sprint.
 
