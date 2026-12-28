@@ -1,5 +1,7 @@
 # KAN-37 · API contract and database conventions
 
+[KAN-41 · Workspace selection and cross-store access](../../05-development-readiness/KAN-41-Workspace-Authorisation.md)
+
 [KAN-40 · Staff sign-in, database mappings and acceptance tests](../../05-development-readiness/KAN-40-Authentication.md)
 
 [Backlog trace](../../01-project-management/Refined-backlog.md) · KAN-40–42 deliver the KAN-36 session, permission and audit design. KAN-8 AC6–8 cover confirmation after a mismatch, history after retry and the ID gate.

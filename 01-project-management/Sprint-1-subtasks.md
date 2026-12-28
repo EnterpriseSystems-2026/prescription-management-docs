@@ -57,6 +57,8 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 ## KAN-41 · Role and store authorisation
 
+[KAN-41 · Workspace selection and cross-store access](../05-development-readiness/KAN-41-Workspace-Authorisation.md)
+
 | Delivery task | Review evidence |
 |---|---|
 | [Backend · Enforce role and store policies](https://enterprisesystems-2026.atlassian.net/browse/KAN-47) | Show denied elevation, ungranted totals, administrator supply and unmatched clinical reads with policy fixtures. |
