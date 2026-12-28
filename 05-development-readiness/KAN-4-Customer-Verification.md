@@ -1,6 +1,6 @@
 # KAN-4 · Verify a registered customer
 
-[KAN-51 · Customer verification and encounter tests](KAN-51-Customer-Verification.md)
+[KAN-51 · Live pms_dev results and disposable encounter tests](KAN-51-Customer-Verification.md)
 
 [KAN-53 · Local pms_dev installation and disposable MySQL checks](KAN-53-Customer-Persistence.md)
 
