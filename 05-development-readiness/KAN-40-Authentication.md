@@ -48,7 +48,7 @@ Use InnoDB, UTC DATETIME(6), explicit foreign keys and the existing ID conventio
 
 Commit the new session, protected ticket and success event together before issuing a cookie. On failure roll back and return 503 auditUnavailable or unavailable as appropriate. Record denials separately from rolled-back work. If evidence storage fails, deny access, alert and reconcile missing evidence. Never undo revocation to preserve an audit insert. If revocation cannot be verified, withhold protected output and keep the client locked.
 
-The runtime writer needs INSERT only on audit_events. Replace broad schema CRUD grants with table-specific permissions before claiming this control. Verify effective grants separately from migration privileges. Reserve reads for an authorised audit reader. Exclude credentials, tokens, cookies, request bodies, patient data and raw login identifiers from events, errors and diagnostic logs.
+The runtime writer needs INSERT only on audit_events. KAN-45 verified this on local pms_dev with table-specific permissions. Repeat verification for each new environment. Reserve reads for an authorised audit reader. Exclude credentials, tokens, cookies, request bodies, patient data and raw login identifiers from events, errors and diagnostic logs.
 
 ## Planned acceptance checks
 
