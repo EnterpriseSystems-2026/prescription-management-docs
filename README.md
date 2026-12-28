@@ -1,5 +1,7 @@
 # Prescription Management System
 
+[KAN-4 · Customer verification, persistence and planned checks](05-development-readiness/KAN-4-Customer-Verification.md)
+
 [KAN-41 · Workspace selection and cross-store access](05-development-readiness/KAN-41-Workspace-Authorisation.md)
 
 [KAN-40 · Staff sign-in, database mappings and acceptance tests](05-development-readiness/KAN-40-Authentication.md)

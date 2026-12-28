@@ -1,5 +1,7 @@
 # Development readiness · KAN-38
 
+[KAN-4 · Customer verification, persistence and planned checks](KAN-4-Customer-Verification.md)
+
 [KAN-47 · Live workspace checks on pms_dev and four-role policy tests](KAN-47-Workspace-Authorisation.md)
 
 [KAN-49 · Grant integrity and database evidence](KAN-49-Grant-Integrity.md)
