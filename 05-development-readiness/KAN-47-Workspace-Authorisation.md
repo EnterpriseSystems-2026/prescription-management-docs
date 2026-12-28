@@ -2,7 +2,26 @@
 
 [Backend subtask](https://enterprisesystems-2026.atlassian.net/browse/KAN-47) · [API review](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/13) · [US13 scope and cases](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-41-Workspace-Authorisation) · [Test source](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/2117628ecd667baebccb327105ad4805ed9cef58/tests/PrescriptionManagement.Api.Tests/WorkspaceTests.cs)
 
-**Done · Sprint 1 · 28 December 2026.** [API #13](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/13) merged into dev and [API promotion](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/14) merged into main. [Docs #85](https://github.com/EnterpriseSystems-2026/prescription-management-docs/pull/85) records the review. The source branch was `feature/KAN-47-workspace-authorisation`. KAN-41 retains its five points. All verification below used a test host and disposable local MySQL. No frontend, live pms_dev upgrade or deployment.
+**Done · Sprint 1 · 28 December 2026.** [API #13](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/13) merged into dev and [API promotion](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/14) merged into main. [Docs #85](https://github.com/EnterpriseSystems-2026/prescription-management-docs/pull/85) records the review. The source branch was `feature/KAN-47-workspace-authorisation`. KAN-41 retains its five points. The live session checks and isolated policy tests have separate evidence below.
+
+## Live workspace checks on pms_dev
+
+On 28 December 2026 the local host still served the sign-in build. After verifying zero active sessions, we rebuilt [API main at 9e323ce](https://github.com/EnterpriseSystems-2026/prescription-management-api/commit/9e323ce9a6e263279bddbbf8b54c3a87b023e6eb) in Release and restarted https://localhost:7100. The workspace PUT appeared in OpenAPI. The host used the existing restricted MySQL account. We changed no grants, schema or staff records.
+
+Each synthetic account signed in with a separate cookie jar and started at version 1 with no active selection. For every write we obtained fresh antiforgery proof and supplied the configured Origin. Each PUT used the current context version except for the deliberate stale request. A subsequent GET verified the active IDs and version after every attempt.
+
+| Account | Successful selection (HTTP 200) | Rejected selection and audit correlation prefix |
+| --- | --- | --- |
+| S001 Counter | A at v2 | Manager B (361d1c2a) and organisation (efa1d9c3) |
+| S002 Inventory | A at v2 | Manager B (13fd47c3) and Counter A (9960eebe) |
+| S006 Manager | A at v2, A+B at v3, B at v4 | B with stale v2 (5c79489e), then B plus a foreign Counter A grant (3045fc57) |
+| S009 System Administrator | Organisation only at v2 | Counter A (354f89ff) and organisation plus Manager B (bee69121) |
+
+Seven invalid requests returned 403 accessDenied. The stale request returned 409 staleContext and left A+B at v3. Every rejection preserved the prior cookie, workspace and version. Each success rotated the Secure, HttpOnly cookie. Six attempts to reuse replaced cookies returned 401. The absolute deadline matched within MySQL microsecond precision. Four logouts returned 204.
+
+**Audit reconciliation.** From 17:58:55 to 17:58:57 UTC (end exclusive), the database recorded four successful logins, six selection changes, eight denied selections, fourteen successful reads and four logout revocations. Two earlier S001 checks ended after correcting the client's problem JSON decoding and timestamp comparison. Both logged out and their records remain separate from the complete run. Zero sessions remained unrevoked.
+
+**Coverage boundary.** Only the manager has grants in both stores. Attempts by Counter and Inventory to select B used another user's Manager grant. The running API verifies grant ownership and switching. It has no report, inventory, supply or clinical routes yet. Verify actual cross-store rows, totals and writes in those stories. The fixture results below cover policy decisions only.
 
 ## Selection and session recovery
 
