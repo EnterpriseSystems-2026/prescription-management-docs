@@ -1,5 +1,7 @@
 # Development readiness · KAN-38
 
+[KAN-41 · Workspace selection and cross-store access](KAN-41-Workspace-Authorisation.md)
+
 [KAN-43 · Backend session checks and handover](KAN-43-Backend-Sessions.md)
 
 [KAN-45 · Session mappings and disposable MySQL results](KAN-45-Session-Persistence.md)

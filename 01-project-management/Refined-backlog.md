@@ -1,5 +1,7 @@
 # KAN-39 · Refined two-sprint backlog
 
+[KAN-41 · Workspace selection and cross-store access](../05-development-readiness/KAN-41-Workspace-Authorisation.md)
+
 [KAN-40 · Staff sign-in, database mappings and acceptance tests](../05-development-readiness/KAN-40-Authentication.md)
 
 [KAN-85 · Independent development tools](../05-development-readiness/KAN-85-Setup.md)
