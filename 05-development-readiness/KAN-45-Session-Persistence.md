@@ -2,7 +2,9 @@
 
 28 December 2026 · [KAN-45](https://enterprisesystems-2026.atlassian.net/browse/KAN-45) · [API PR #7](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/7) · [Reproduction guide](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/e644d6b7efa59fa8a423c501e3dc50487e406ff2/README.md) · [Integration tests](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/e644d6b7efa59fa8a423c501e3dc50487e406ff2/tests/PrescriptionManagement.Api.Tests/SessionPersistenceTests.cs)
 
-**In progress on feature/KAN-45-session-mappings.** The API has an initial EF Core migration and snapshot on this branch. The running host still performs no database work. Sprint 1 points remain on US12. This evidence covers the persistence part of N01 and N05.
+**Done · Database subtask only.** [API PR #7](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/7) merged into dev and [PR #8](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/8) promoted dev to main. The published revision `d3bf3e06af` matches the tested files. [Docs PR #73](https://github.com/EnterpriseSystems-2026/prescription-management-docs/pull/73) records the evidence. The host still performs no database work. US12 retains all three points until integrated acceptance.
+
+The merge review repeated the locked build, drift check, seven offline tests and both database tests on each of two fresh targets. All passed. Eight prohibited operations failed as expected and cleanup was verified. No separate teammate sign-off is recorded.
 
 ## What changed
 
