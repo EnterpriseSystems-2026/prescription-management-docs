@@ -1,8 +1,10 @@
 # KAN-41 · Workspace selection and cross-store access
 
+[KAN-49 · Grant integrity and database evidence](KAN-49-Grant-Integrity.md)
+
 [Sprint 1 story](https://enterprisesystems-2026.atlassian.net/browse/KAN-41) · US13 · N01 and N05 · 5 points including all four subtasks
 
-**Refinement only.** Authentication establishes who signed in. Selecting a workspace determines the role and stores for this session. The server must check both on every protected call. The current KAN-43 host blocks business paths and rejects active scopes. The behaviour below is planned and has not been tested.
+**Workspace design.** Authentication establishes who signed in. Selecting a workspace determines the role and stores for this session. The server must check both on every protected call. The current KAN-43 host blocks business paths and rejects active scopes. KAN-49 persistence evidence is linked above. KAN-47 integration and end-to-end acceptance remain planned.
 
 [Access design](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/access/README.md) · [OpenAPI](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/03-system-design/contracts/openapi.yaml) · [Synthetic fixtures](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/05-development-readiness/Synthetic-test-data.md) · [KAN-43 evidence](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-43-Backend-Sessions)
 

@@ -1,5 +1,7 @@
 # Development readiness · KAN-38
 
+[KAN-49 · Grant integrity and database evidence](KAN-49-Grant-Integrity.md)
+
 [KAN-41 · Workspace selection and cross-store access](KAN-41-Workspace-Authorisation.md)
 
 [KAN-43 · Backend session checks and handover](KAN-43-Backend-Sessions.md)
@@ -16,7 +18,7 @@
 
 [KAN-83 · Environment audit, task estimates and three-person plan](Foundation-audit.md)
 
-**28 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 31 Done, 16 In Refinement, 1 In Review and 47 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
+**28 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 31 Done, 16 In Refinement, 1 In Review, 1 In Progress and 46 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
 
 [Planning task](https://enterprisesystems-2026.atlassian.net/browse/KAN-38) · [Wiki handover](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Development-readiness) · [Scrum and release plan](../01-project-management/Scrum-and-release-plan.md)
 
