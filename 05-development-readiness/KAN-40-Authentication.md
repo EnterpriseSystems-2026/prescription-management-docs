@@ -1,5 +1,7 @@
 # Staff sign-in at a shared counter
 
+[KAN-43 · Backend session checks and handover](KAN-43-Backend-Sessions.md)
+
 [KAN-45 · Session mappings and disposable MySQL results](KAN-45-Session-Persistence.md)
 
 [Sprint 1 story KAN-40](https://enterprisesystems-2026.atlassian.net/browse/KAN-40) · US12 · N01 and N05 · 3 points including all four subtasks

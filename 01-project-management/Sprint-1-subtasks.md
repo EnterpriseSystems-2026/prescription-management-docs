@@ -1,5 +1,7 @@
 # Sprint 1 delivery subtasks
 
+[KAN-43 · Backend session checks and handover](../05-development-readiness/KAN-43-Backend-Sessions.md)
+
 [KAN-45 · Session mappings and disposable MySQL results](../05-development-readiness/KAN-45-Session-Persistence.md)
 
 [KAN-85 · Independent development tools](../05-development-readiness/KAN-85-Setup.md)
