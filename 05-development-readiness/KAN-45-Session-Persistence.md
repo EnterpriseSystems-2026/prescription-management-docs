@@ -23,8 +23,17 @@ Migration `20261228081102_SessionPersistence` creates staff, stores, staff_assig
 | T06–T08 persistence | At 15 minutes idle and eight hours absolute the synthetic query excluded the session. One microsecond earlier it was live. A stale activity write after revocation raised a concurrency exception. |
 | T09–T10 persistence | Duplicate event failure rolled back the session insert. Cleanup left zero sessions and selections and two events including a null actor. Runtime audit SELECT, UPDATE, DELETE and staff ALTER each failed with 1142 on both schemas. |
 
-The local runner `%LOCALAPPDATA%\EnterpriseSystems-2026\MySQL84\KAN45-local.ps1` runs from the API root in PowerShell 7 after a Debug build. It uses workstation-only provisioning credentials outside Git. Verify the local server and review the runner before reuse. Each test run generates new names and temporary accounts. Cleanup verified both schemas and all four users absent. No migration or permission change was applied to pms_dev.
+The local runner `%LOCALAPPDATA%\EnterpriseSystems-2026\MySQL84\KAN45-local.ps1` runs from the API root in PowerShell 7 after a Debug build. It uses workstation-only provisioning credentials outside Git. Verify the local server and review the runner before reuse. Each test run generates new names and temporary accounts. Cleanup verified both schemas and all four users absent. The isolated test run did not touch pms_dev.
+
+## Local development installation · 28 December 2026
+
+Verified the local server UUID and empty pms_dev on MySQL 8.4.13. Regenerated the EF script from the released API and compared it with the tested script after normalising line endings. Removed schema-wide runtime CRUD and closed two idle connections without active InnoDB transactions. The separate pms_migrate account applied `20261228081102_SessionPersistence` once over CA-verified TLS. No host startup migration was enabled.
+
+- Eight InnoDB tables including one EF history row, nine foreign keys, seven checks and nine unique constraints. All seven application tables remained empty.
+- A fresh pms_dev connection negotiated TLS 1.3. Verified the [permission matrix](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-87-Local-MySQL), reference reads and zero-row session operations. A synthetic audit insert affected one row and was rolled back.
+- Nine probes returned MySQL 1142 as expected. These covered audit read, update and delete, history read, writes to four reference tables and updates to selection links. Schema administration is absent from SHOW GRANTS.
+- Reconnect Workbench before use. Do not run the disposable suite here. For the next migration, check the history with the migration account, review only the pending SQL, back up populated data and reassess permissions for new tables.
 
 ## Remaining boundaries
 
-The disposable runtime had table-level fixture privileges and only INSERT on audit_events. Replace broad development grants before enabling runtime persistence. KAN-49 still needs overlapping grant intervals, current scope and revocation rules. KAN-43 has not started. Account enablement, protected tickets, cookie handling, real idle enforcement, error redaction, two-tab logout and integrated audit outage behaviour remain unverified. These tests do not accept KAN-40.
+The disposable runtime had table-level fixture privileges and only INSERT on audit_events. Development now has narrower reference-table access than the fixture account. KAN-49 still needs overlapping grant intervals, current scope and revocation rules. KAN-43 has not started. Account enablement, protected tickets, cookie handling, real idle enforcement, error redaction, two-tab logout and integrated audit outage behaviour remain unverified. These tests do not accept KAN-40.

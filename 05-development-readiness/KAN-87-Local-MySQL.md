@@ -8,7 +8,7 @@ The backend workstation now uses local MySQL. The student subscription was disab
 
 1. After restarting Windows, run **PMS MySQL - Start** from Start. The server runs on demand.
 2. Launch **MySQL Workbench - PMS**. Open **PMS Local - pms_dev** once. Check for **Connected** and look for **pms_dev** under **Schemas**.
-3. The database is empty by design. Leave application tables to future API-owned EF Core migrations. **PMS MySQL - Open** provides command-line access.
+3. Reconnect and refresh Schemas after a permission change. KAN-45 installed seven application tables. The runtime account cannot read EF migration history. **PMS MySQL - Open** provides command-line access.
 4. Close sessions before running **PMS MySQL - Stop**. For connection failures check server startup, port ownership and CA location before changing client settings.
 
 ## Verified settings
@@ -19,12 +19,12 @@ The backend workstation now uses local MySQL. The student subscription was disab
 | Endpoint | Classic MySQL on 127.0.0.1 port 3306 only. X Protocol off. |
 | Profile | Database and username both pms_dev. SSL required for this account. VERIFY_CA checks the local certificate chain without hostname validation. |
 | Storage | InnoDB, utf8mb4, utf8mb4_0900_ai_ci, UTC (+00:00). |
-| Grants | SELECT, INSERT, UPDATE and DELETE on pms_dev only. No schema administration. |
-| Evidence | Workbench connected after reopening. Server metadata confirmed pms_dev and TLS 1.3. A setup probe inserted one row and rolled back to zero. The probe table was removed. Server restart passed. Final table count was zero. |
+| Grants | Table-level runtime grants only. See the matrix below. |
+| Evidence | Workbench connected after reopening. Server metadata confirmed pms_dev and TLS 1.3. A setup probe inserted one row and rolled back to zero. The probe table was removed. Server restart passed. Initial setup ended with zero tables before KAN-45. |
 
 ## Reproduce safely
 
-Install the signed tools and initialise a separate local data directory. Apply the loopback and storage settings above. Create an empty database and a restricted local user with the listed grants. Use unique credentials. Create a classic TCP profile with the local CA and save the restricted password in Windows Credential Manager. Verify grants, encryption and restart. The shortcuts above are specific to this workstation.
+Install the signed tools and initialise a separate local data directory. Apply the loopback and storage settings above. Create an empty database. Apply the reviewed EF migration with the migration identity before granting the runtime account table access. Use unique credentials. Create a classic TCP profile with the local CA and save the restricted password in Windows Credential Manager. Verify grants, encryption and restart. The shortcuts above are specific to this workstation.
 
 The public CA here is `%LOCALAPPDATA%\EnterpriseSystems-2026\MySQL84\data\ca.pem`. Keep the data directory, credentials, private keys and connection secrets out of Git and screenshots. Never expose the database to the LAN.
 
@@ -32,12 +32,20 @@ The public CA here is `%LOCALAPPDATA%\EnterpriseSystems-2026\MySQL84\data\ca.pem
 
 **Passed on 27 December 2026.** Both identities require SSL and connect from loopback. The migration login negotiated TLS 1.3 with CA verification. Its Windows-encrypted credential is separate from the runtime credential and stored outside Git. Workbench remains on the restricted account.
 
-| Identity | Permanent scope | Granted privileges |
-|---|---|---|
-| pms_dev | pms_dev only | SELECT, INSERT, UPDATE, DELETE |
-| pms_migrate | pms_dev only | The four data privileges plus CREATE, ALTER, INDEX and REFERENCES |
+## Current permissions after KAN-45
 
-Both grants escape the underscore in the schema name. Neither login has DROP or GRANT OPTION. ALTER can still remove columns, so keep the migration identity out of runtime settings. Review destructive migration requirements separately under KAN-89.
+[Local migration evidence](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-45-Session-Persistence) · Both accounts require TLS on loopback. The development schema has no application data at installation.
+
+| Identity | Scope | Granted privileges |
+|---|---|---|
+| pms_dev | staff, stores, staff_assignments, organisation_grants | SELECT |
+| pms_dev | staff_sessions | SELECT, INSERT, UPDATE, DELETE |
+| pms_dev | session_assignments | SELECT, INSERT, DELETE |
+| pms_dev | audit_events | INSERT only |
+| pms_dev | EF history, schema changes and future tables | None |
+| pms_migrate | pms_dev only | SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX and REFERENCES |
+
+The migration grant escapes the underscore at schema level. Runtime has no schema-wide grant. Neither login has DROP or GRANT OPTION. ALTER can still remove columns, so keep the migration identity out of runtime settings. Review destructive migration requirements separately under KAN-89.
 
 ### Rehearsal evidence
 
