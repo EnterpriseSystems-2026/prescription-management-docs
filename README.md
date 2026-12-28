@@ -1,5 +1,7 @@
 # Prescription Management System
 
+[KAN-40 · Staff sign-in, database mappings and acceptance tests](05-development-readiness/KAN-40-Authentication.md)
+
 [KAN-86 · API foundation and test results](05-development-readiness/KAN-86-API-Foundation.md)
 
 **Development database** · [KAN-87 local MySQL and Workbench](05-development-readiness/KAN-87-Local-MySQL.md) · [Deferred Azure hosting](05-development-readiness/KAN-87-Azure-Review.md) · [KAN-89 EF Core migration results](05-development-readiness/KAN-89-EF-MySQL.md)
