@@ -1,6 +1,6 @@
 # KAN-4 · Verify a registered customer
 
-[KAN-53 · Customer persistence and disposable MySQL checks](KAN-53-Customer-Persistence.md)
+[KAN-53 · Local pms_dev installation and disposable MySQL checks](KAN-53-Customer-Persistence.md)
 
 **Sprint 1 · US01 · R01 · 3 points · In Refinement**
 
