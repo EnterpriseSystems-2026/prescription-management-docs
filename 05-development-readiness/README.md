@@ -1,5 +1,7 @@
 # Development readiness · KAN-38
 
+[KAN-45 · Session mappings and disposable MySQL results](KAN-45-Session-Persistence.md)
+
 [KAN-40 · Staff sign-in, database mappings and acceptance tests](KAN-40-Authentication.md)
 
 [KAN-86 · API foundation and test results](KAN-86-API-Foundation.md)
@@ -10,7 +12,7 @@
 
 [KAN-83 · Environment audit, task estimates and three-person plan](Foundation-audit.md)
 
-**28 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 29 Done, 16 In Refinement, 1 In Review and 49 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
+**28 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 29 Done, 16 In Refinement, 1 In Review, 1 In Progress and 48 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
 
 [Planning task](https://enterprisesystems-2026.atlassian.net/browse/KAN-38) · [Wiki handover](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Development-readiness) · [Scrum and release plan](../01-project-management/Scrum-and-release-plan.md)
 

@@ -1,5 +1,7 @@
 # Sprint 1 delivery subtasks
 
+[KAN-45 · Session mappings and disposable MySQL results](../05-development-readiness/KAN-45-Session-Persistence.md)
+
 [KAN-85 · Independent development tools](../05-development-readiness/KAN-85-Setup.md)
 
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)

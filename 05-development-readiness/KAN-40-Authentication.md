@@ -1,5 +1,7 @@
 # Staff sign-in at a shared counter
 
+[KAN-45 · Session mappings and disposable MySQL results](KAN-45-Session-Persistence.md)
+
 [Sprint 1 story KAN-40](https://enterprisesystems-2026.atlassian.net/browse/KAN-40) · US12 · N01 and N05 · 3 points including all four subtasks
 
 **Refinement only.** A staff member who leaves the counter must be able to end access for every tab in that browser session. The next person must authenticate and select their own workspace. The tests below are planned. No implementation, migration or test result is implied.
