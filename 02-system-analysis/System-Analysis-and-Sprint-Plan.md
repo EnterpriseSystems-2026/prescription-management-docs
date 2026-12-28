@@ -4,7 +4,7 @@
 
 [KAN-83 · Environment audit, task estimates and three-person plan](../05-development-readiness/Foundation-audit.md)
 
-**28 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 30 Done, 16 In Refinement, 1 In Review and 48 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
+**28 December 2026** · [Jira status and sprint forecast](../01-project-management/Refined-backlog.md) · 31 Done, 16 In Refinement, 1 In Review and 47 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
 
 Seven store stories and three access stories form the [refined forecast](../01-project-management/Refined-backlog.md). Use preconfigured staff accounts for four roles. Defer the administrator dashboard and repeat entitlements. [Decision record](../03-system-design/Decisions.md) · [Mermaid atlas](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-atlas)
 
