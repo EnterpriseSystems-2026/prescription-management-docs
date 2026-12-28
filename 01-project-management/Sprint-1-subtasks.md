@@ -1,5 +1,7 @@
 # Sprint 1 delivery subtasks
 
+[KAN-47 · Workspace API and four-role policy checks](../05-development-readiness/KAN-47-Workspace-Authorisation.md)
+
 [KAN-49 · Grant integrity and database evidence](../05-development-readiness/KAN-49-Grant-Integrity.md)
 
 [KAN-43 · Backend session checks and handover](../05-development-readiness/KAN-43-Backend-Sessions.md)
@@ -63,7 +65,7 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 | Delivery task | Review evidence |
 |---|---|
-| [Backend · Enforce role and store policies](https://enterprisesystems-2026.atlassian.net/browse/KAN-47) | Show denied elevation, ungranted totals, administrator supply and unmatched clinical reads with policy fixtures. |
+| [Backend · Done · Enforce role and store policies](https://enterprisesystems-2026.atlassian.net/browse/KAN-47) | Show denied elevation, ungranted totals, administrator supply and unmatched clinical reads with policy fixtures. |
 | [Frontend · Constrain workspace selection and clear stale views](https://enterprisesystems-2026.atlassian.net/browse/KAN-48) | Demonstrate a late store A response after switching to B and a revoked grant. |
 | [Database · Constrain active grants and assignments](https://enterprisesystems-2026.atlassian.net/browse/KAN-49) | Check duplicate, expired and revoked assignments and an organisation-only session. |
 | [Testing · Verify the four-role access matrix](https://enterprisesystems-2026.atlassian.net/browse/KAN-50) | Record allow and deny pairs, event references and withheld output for AC1–4. |
