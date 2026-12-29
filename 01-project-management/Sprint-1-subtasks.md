@@ -87,6 +87,10 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 ## KAN-6 · Store stock availability
 
+[KAN-6 · Stock availability, batch mapping and ST01–11](../05-development-readiness/KAN-6-Stock-Availability.md)
+
+Confirm D1–D4 and the KAN-41 handoff before development. Plan KAN-57 before KAN-55. KAN-58 retains independent acceptance.
+
 | Delivery task | Review evidence |
 |---|---|
 | [Backend · Calculate scoped availability and batch detail](https://enterprisesystems-2026.atlassian.net/browse/KAN-55) | Verify A totals 15 physical and 10 usable, B totals 24 usable and a forged store is denied. |

@@ -1,5 +1,7 @@
 # Prescription Management System
 
+[KAN-6 · Stock availability, batch mapping and ST01–11](05-development-readiness/KAN-6-Stock-Availability.md)
+
 [KAN-59 · Live HTTPS results on pms_dev and disposable MySQL tests](05-development-readiness/KAN-59-Medication-History.md)
 
 [KAN-61 · Local pms_dev medications and disposable MySQL checks](05-development-readiness/KAN-61-Medication-Persistence.md)
