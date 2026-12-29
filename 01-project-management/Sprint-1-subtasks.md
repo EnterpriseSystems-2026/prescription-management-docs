@@ -96,15 +96,17 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 ## KAN-5 · Customer history
 
+[KAN-61 · Medication history mappings and disposable MySQL checks](../05-development-readiness/KAN-61-Medication-Persistence.md)
+
 [KAN-5 · Medication history decisions and MH01–24](../05-development-readiness/KAN-5-Medication-History.md)
 
-KAN-4 remains a dependency. Resolve the KAN-4 handoff before KAN-61, then implement KAN-59. KAN-61 owns the four shared tables, KAN-57 adds batches and KAN-69 adds movements. KAN-62 covers independent acceptance.
+The backend-only KAN-4 handoff permits KAN-61. KAN-59 remains To Do. Retain the story dependency for integrated acceptance. KAN-61 owns the four shared tables, KAN-57 adds batches and KAN-69 adds movements. KAN-62 covers independent acceptance.
 
 | Delivery task | Review evidence |
 |---|---|
 | [Backend · Return matched history and derived age](https://enterprisesystems-2026.atlassian.net/browse/KAN-59) | Verify birthday boundaries and rejected reads after loss of authority. |
 | [Frontend · Present verified details and allergy states](https://enterprisesystems-2026.atlassian.net/browse/KAN-60) | Demonstrate the two same-name records and verify no old details remain after denial. |
-| [Database · Prepare isolated completed and refused histories](https://enterprisesystems-2026.atlassian.net/browse/KAN-61) | Verify joins preserve one row per completed line and exclude refusals and other customers. |
+| [Database · Done · Prepare isolated completed and refused histories](https://enterprisesystems-2026.atlassian.net/browse/KAN-61) | C001 reconciled two prior records and two completed lines. The refused line and C002 completion were excluded. |
 | [Testing · Verify history isolation and birthday boundaries](https://enterprisesystems-2026.atlassian.net/browse/KAN-62) | Record AC1–4 using fixtures. Live confirmation and retry remain KAN-8 AC7. |
 
 ## KAN-7 · Product ID checks
