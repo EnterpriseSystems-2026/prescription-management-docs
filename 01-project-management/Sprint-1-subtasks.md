@@ -96,11 +96,13 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 ## KAN-5 · Customer history
 
+[KAN-59 · Verified medication history and MySQL test results](../05-development-readiness/KAN-59-Medication-History.md)
+
 [KAN-61 · Local pms_dev medications and disposable MySQL checks](../05-development-readiness/KAN-61-Medication-Persistence.md)
 
 [KAN-5 · Medication history decisions and MH01–24](../05-development-readiness/KAN-5-Medication-History.md)
 
-The backend-only KAN-4 handoff permits KAN-61. KAN-59 remains To Do. Retain the story dependency for integrated acceptance. KAN-61 owns the four shared tables, KAN-57 adds batches and KAN-69 adds movements. KAN-62 covers independent acceptance.
+KAN-61 is Done. KAN-59 is In Progress under the KAN-4 backend handoff. Retain the story dependency for integrated acceptance. KAN-61 owns the four shared tables, KAN-57 adds batches and KAN-69 adds movements. KAN-62 covers independent acceptance.
 
 | Delivery task | Review evidence |
 |---|---|

@@ -6,7 +6,7 @@
 
 A Counter staff member reviewing C001 must see only the verified person’s profile and medication history, even if C002 has the same name. A history entry means that a prior medicine was recorded or a local supply completed. It does not establish that the customer took the medicine.
 
-**Handoff on 29 December 2026.** KAN-53 and KAN-51 provide the database and verified encounter. [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) remains open for KAN-52 and KAN-54. The agreed backend-only handoff allows KAN-61 to proceed on the verified KAN-51 and KAN-53 baseline. Keep the dependency for integrated acceptance. KAN-59 is still To Do. Agree the contract examples, independent reviewer and demonstration target. Sequence KAN-61 before KAN-59. Their estimates are included in the parent. KAN-60 owns display and clearance, KAN-62 owns independent evidence and KAN-91 precedes integrated acceptance.
+**Handoff on 29 December 2026.** KAN-53 and KAN-51 provide the database and verified encounter. [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) remains open for KAN-52 and KAN-54. KAN-61 is Done. KAN-59 is In Progress under the backend-only handoff. [KAN-59 · Verified medication history and MySQL test results](KAN-59-Medication-History.md). Keep the KAN-4 dependency for integrated acceptance. Both subtask estimates are included in the parent. KAN-60 owns display and clearance, KAN-62 owns independent evidence and KAN-91 precedes integrated acceptance.
 
 ## KAN-5 · Four agreed decisions · 28 December 2026
 

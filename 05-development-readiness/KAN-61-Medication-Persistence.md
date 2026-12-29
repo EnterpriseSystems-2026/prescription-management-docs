@@ -6,7 +6,7 @@
 
 [API PR #19](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/19) · [Database PR #7](https://github.com/EnterpriseSystems-2026/prescription-management-db/pull/7)
 
-The agreed backend-only handoff uses KAN-51 and KAN-53 as the baseline. KAN-4 remains open for KAN-52 and KAN-54. KAN-5 remains in refinement at three points. No estimate or sprint dates changed. KAN-59 remains To Do.
+The agreed backend-only handoff uses KAN-51 and KAN-53 as the baseline. KAN-4 remains open for KAN-52 and KAN-54. KAN-5 remains in refinement at three points. No estimate or sprint dates changed. KAN-59 is In Progress. [KAN-59 · Verified medication history and MySQL test results](KAN-59-Medication-History.md).
 
 ## Review and release
 
@@ -45,7 +45,7 @@ The [merged migration](https://github.com/EnterpriseSystems-2026/prescription-ma
 | C002, C003, C004 | No prior rows. Existing registration and review dates preserved. |
 | Request items and completions | Both empty. Partial supplies without movements remain disposable only. |
 
-Three existing drafts, six verification events and 115 audit events were preserved. No live sessions or bound encounters remained. The local server returned to its previous stopped state. This is a database check only. KAN-59 and frontend work remain unstarted.
+Three existing drafts, six verification events and 115 audit events were preserved. No live sessions or bound encounters remained. The local server returned to its previous stopped state. This is a database check only. These figures predate the KAN-59 API tests.
 
 ## Evidence from disposable MySQL 8.4
 
