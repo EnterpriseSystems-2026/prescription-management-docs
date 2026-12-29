@@ -6,7 +6,7 @@
 
 [API PR #19](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/19) · [Database PR #7](https://github.com/EnterpriseSystems-2026/prescription-management-db/pull/7)
 
-The agreed backend-only handoff uses KAN-51 and KAN-53 as the baseline. KAN-4 remains open for KAN-52 and KAN-54. KAN-5 remains in refinement at three points. No estimate or sprint dates changed. KAN-59 is In Progress. [KAN-59 · Verified medication history and MySQL test results](KAN-59-Medication-History.md).
+The agreed backend-only handoff uses KAN-51 and KAN-53 as the baseline. KAN-4 remains open for KAN-52 and KAN-54. KAN-5 remains in refinement at three points. No estimate or sprint dates changed. KAN-59 is Done. [KAN-59 · Verified medication history and MySQL test results](KAN-59-Medication-History.md).
 
 ## Review and release
 

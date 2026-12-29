@@ -6,7 +6,7 @@
 
 A Counter staff member reviewing C001 must see only the verified person’s profile and medication history, even if C002 has the same name. A history entry means that a prior medicine was recorded or a local supply completed. It does not establish that the customer took the medicine.
 
-**Handoff on 29 December 2026.** KAN-53 and KAN-51 provide the database and verified encounter. [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) remains open for KAN-52 and KAN-54. KAN-61 is Done. KAN-59 is In Progress under the backend-only handoff. [KAN-59 · Verified medication history and MySQL test results](KAN-59-Medication-History.md). Keep the KAN-4 dependency for integrated acceptance. Both subtask estimates are included in the parent. KAN-60 owns display and clearance, KAN-62 owns independent evidence and KAN-91 precedes integrated acceptance.
+**Handoff on 29 December 2026.** KAN-53 and KAN-51 provide the database and verified encounter. [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) remains open for KAN-52 and KAN-54. KAN-61 is Done. KAN-59 is Done under the backend-only handoff. [KAN-59 · Verified medication history and MySQL test results](KAN-59-Medication-History.md). Keep the KAN-4 dependency for integrated acceptance. Both subtask estimates are included in the parent. KAN-60 owns display and clearance, KAN-62 owns independent evidence and KAN-91 precedes integrated acceptance.
 
 ## KAN-5 · Four agreed decisions · 28 December 2026
 
@@ -30,7 +30,7 @@ Use HTTPS, a protected session cookie, X-Context-Version and X-Request-Id. Both 
 | GET under /api/v1 | Responsibility |
 | --- | --- |
 | `/customers/{customerId}` | Existing KAN-51 profile. Name, address, birth date, derived age at the active store’s business date, allergy and condition sections. Reuse it. |
-| `/customers/{customerId}/medication-history` | Planned getHistory. Return 200 with exactly reviewedAt, status and entries. Each entry has source (prior or completed), reference, medicineName and takenOn (ISO date or null). |
+| `/customers/{customerId}/medication-history` | Implemented getHistory. Return 200 with exactly reviewedAt, status and entries. Each entry has source (prior or completed), reference, medicineName and takenOn (ISO date or null). |
 
 **Expected example for C001 before local completions** (from the design contract)
 
@@ -63,7 +63,7 @@ On denial return no partial history. KAN-60 must clear prior clinical data on a 
 
 ## KAN-61 · Database mappings delivered
 
-[Disposable persistence evidence](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-61-Medication-Persistence). The mappings reached main through dev. The local pms_dev installation includes five catalogue entries and two C001 priors. No local completions were seeded. The full HTTP and acceptance cases below remain planned.
+[Disposable persistence evidence](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-61-Medication-Persistence). The mappings reached main through dev. The local pms_dev installation includes five catalogue entries and two C001 priors. No local completions were seeded. The KAN-59 HTTP tests passed on disposable MySQL. Independent acceptance remains with KAN-62.
 
 Reuse customers, prescription_requests, staff_assignments, stores, verifications and session_encounters. The following mappings are agreed for KAN-61. Use exact binary parent-compatible ID columns, nonblank Unicode medicine names up to 150 characters, DATE for calendar dates and UTC DATETIME(6) for instants.
 
@@ -104,7 +104,7 @@ Use fresh disposable MySQL schemas and synthetic fixtures. Record actor, assignm
 | MH17–20 | Check newest first (17), equal dates ordered by source and reference (18), null dates last (19) and identical repeated reads of unchanged data (20). |
 | MH21–24 | Return all 100 entries (21), then all 1,000 with timings (22). Keep distinct supplies of the same medicine (23). After revocation return no data (24). |
 
-Run PT01–07 with 0, 2, 10, 50, 100, 500 and 1,000 synthetic entries per customer. Record warm-up, sample size, hardware, API p95, SQL duration, payload bytes, memory and query count. Compare ordered keys to the fixture manifest. Require no gaps, duplicates, foreign rows or per-entry query growth. Proposed local p95 targets are under 500 ms at 100 and under one second at 1,000. These are evaluation targets, not measured results.
+Run PT01–07 with 0, 2, 10, 50, 100, 500 and 1,000 synthetic entries per customer. Record warm-up, sample size, hardware, API p95, SQL duration, payload bytes, memory and query count. Compare ordered keys to the fixture manifest. Require no gaps, duplicates, foreign rows or per-entry query growth. Proposed local p95 targets are under 500 ms at 100 and under one second at 1,000. The KAN-59 evidence page reports the measured results against these targets.
 
 **Completion boundary.** KAN-5 tests existing synthetic completions. KAN-8 AC7 must later show that live confirmation and replay add exactly one history entry. A passing KAN-51 profile test cannot establish that the new history route works.
 

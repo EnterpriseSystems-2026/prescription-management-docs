@@ -1,6 +1,6 @@
 # KAN-59 · Read a verified customer’s medication history
 
-**29 December 2026 · Sprint 1 plan · US02 / R02 · In Progress**
+**29 December 2026 · Sprint 1 plan · US02 / R02 · Done**
 
 [Backend task](https://enterprisesystems-2026.atlassian.net/browse/KAN-59) · [Four decisions and acceptance cases](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/05-development-readiness/KAN-5-Medication-History.md) · [API pull request](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/21) · [Executable checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/10c1b4cf88406256fdc67e2cc1134d24e9fb2e3d/tests/PrescriptionManagement.Api.Tests/HistoryApiTests.cs)
 
@@ -53,6 +53,12 @@ With the runtime account, EXPLAIN ANALYZE used the customer/date index and custo
 
 Debug and Release builds passed with warnings treated as errors. All 20 offline tests and nine ordered integration tests passed. EF reported no pending changes. Changed files passed formatting. The repository-wide check still flags existing whitespace in Admission.cs at line 69. Disposable schemas and users were removed after checking for live sessions and bound encounters.
 
+## Review and release · 29 December 2026
+
+The review checked R02 and US02 against the OpenAPI contract, shared encounter guard, customer filters on both SQL branches, ordering and audit transaction. No blocking issue was found. [API #21](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/21) merged into dev and [API #22](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/22) promoted the same tree to main. [Docs #109](https://github.com/EnterpriseSystems-2026/prescription-management-docs/pull/109) contains the evidence and backlog update.
+
+Both Debug and Release passed 20 offline tests each. The nine MySQL tests ran separately in README order on a new disposable schema. The review run returned all entries, with p95 of 181.1 ms at 100 and 206.1 ms at 1,000. The reader count stayed at 15. EF found no pending model changes. No running API check against pms_dev or browser test was performed.
+
 ## Handoff
 
-KAN-59 stays In Progress pending review. KAN-5 remains In Refinement at three points. The backend handoff leaves KAN-4 open for integrated acceptance. KAN-60 owns the frontend and KAN-62 owns independent checks. No sprint change, local pms_dev write or deployment was part of this run.
+KAN-59 is Done. KAN-5 remains In Refinement at three points. The backend handoff leaves KAN-4 open for integrated acceptance. KAN-60 owns the frontend and KAN-62 owns independent checks. No sprint change, local pms_dev write or deployment was part of this run.

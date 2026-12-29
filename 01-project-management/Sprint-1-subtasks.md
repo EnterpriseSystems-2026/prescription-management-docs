@@ -102,7 +102,7 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 [KAN-5 · Medication history decisions and MH01–24](../05-development-readiness/KAN-5-Medication-History.md)
 
-KAN-61 is Done. KAN-59 is In Progress under the KAN-4 backend handoff. Retain the story dependency for integrated acceptance. KAN-61 owns the four shared tables, KAN-57 adds batches and KAN-69 adds movements. KAN-62 covers independent acceptance.
+KAN-61 is Done. KAN-59 is Done under the KAN-4 backend handoff. Retain the story dependency for integrated acceptance. KAN-61 owns the four shared tables, KAN-57 adds batches and KAN-69 adds movements. KAN-62 covers independent acceptance.
 
 | Delivery task | Review evidence |
 |---|---|
