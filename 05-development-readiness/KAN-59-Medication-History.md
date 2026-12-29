@@ -62,3 +62,39 @@ Both Debug and Release passed 20 offline tests each. The nine MySQL tests ran se
 ## Handoff
 
 KAN-59 is Done. KAN-5 remains In Refinement at three points. The backend handoff leaves KAN-4 open for integrated acceptance. KAN-60 owns the frontend and KAN-62 owns independent checks. No sprint change, local pms_dev write or deployment was part of this run.
+
+## Live HTTPS checks on pms_dev · 29 December 2026
+
+**Passed for the available synthetic fixtures.** The [merged API at 75539eb](https://github.com/EnterpriseSystems-2026/prescription-management-api/commit/75539eb21835ab8b34d7338176c8e754798857ee) ran in Release over HTTPS with the restricted runtime account. Readiness returned 200 and OpenAPI listed the history route. The API and MySQL were stopped before and after the run.
+
+### Reproduce
+
+Build from the API root with `dotnet build src/PrescriptionManagement.Api -c Release --no-restore -warnaserror`. Start local MySQL and the configured host at `https://localhost:7100`. Use a separate cookie session for each synthetic staff account. Obtain fresh CSRF proof before writes. Choose the staff member’s workspace and use its current context version.
+
+Reuse the existing revision-one drafts at A. Recheck each through `POST /api/v1/prescriptions/{requestId}/verifications` with customerMatch and the synthetic identity answers. Send the matching request ID and context version on each history GET. Rechecking creates verification and audit evidence. Keep credentials, cookie values and request IDs out of reports.
+
+| Live check | Observed |
+| --- | --- |
+| Access | Anonymous and signed-out requests returned 401. S002 Inventory, S006 Manager and S009 Administrator each returned 403. S001 Counter without a current match returned 403. |
+| C001 | Two consecutive reads returned the same four-field entries in order. H02 was Sample item M102 dated 2026-12-04 and H01 was Sample item M103 dated 2026-10-21. Both sources were prior. The separate profile returned age 26 and recorded allergy and condition sections. |
+| Customer isolation | Substituting either C002 or missing C999 on the C001 request returned 404. After a fresh match, same-name C002 had unknown history with no review timestamp. C004 had reviewedEmpty history with a review timestamp. Both entry lists were empty. Each new match denied the preceding request with 403. |
+| Headers and workspace | Omitting either required header returned 400. Reselecting A made the old context stale (409). The new context had no binding (403). History responses carried no-store. Checked problems had five fields and contained no tested clinical details. |
+| Audit | Five HistoryRead successes belonged to S001. Twelve HistoryRead denials included all three other roles. No tested fixture names, birth dates, prior keys or medicine labels appeared in the checked action, outcome, reason, target or scope fields. Failures before the operation do not necessarily create a HistoryRead event. |
+
+**Client correction.** An initial omission test returned 200 because PowerShell retained the previous context header. The repeat cleared the client headers before each call and compared the actual outgoing history headers with the intended set. The first authorised read remains in the audit totals alongside the four successful repeat-run reads.
+
+### Database reconciliation
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Revision-one drafts at A | 3 | 3 |
+| Verification events | 6 | 10 |
+| Encounter rows / bound | 3 / 0 | 5 / 0 |
+| Staff sessions / live | 17 / 0 | 22 / 0 |
+| Audit events | 115 | 157 |
+| Prior rows / catalogue rows | 2 / 5 | 2 / 5 |
+| Request items / completions | 0 / 0 | 0 / 0 |
+
+All five logouts returned 204. The four new successful checks were two for C001 and one each for C002 and C004. All four customer identity versions remained 1. The synthetic history review timestamps for C001 and C004 are dated 15 January 2027, after the run date. They are fixture values. No data was backdated.
+
+S001 has one store grant and the local database has no completed lines. Cross-store reads, snapshot dates, injected audit failures and high-volume response tests remain covered by disposable MySQL. Browser and independent acceptance remain open.
