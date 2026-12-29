@@ -1,6 +1,6 @@
 # Development readiness · KAN-38
 
-[KAN-59 · Verified medication history and MySQL test results](KAN-59-Medication-History.md)
+[KAN-59 · Live HTTPS results on pms_dev and disposable MySQL tests](KAN-59-Medication-History.md)
 
 [KAN-61 · Local pms_dev medications and disposable MySQL checks](KAN-61-Medication-Persistence.md)
 
