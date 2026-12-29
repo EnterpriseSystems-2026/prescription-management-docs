@@ -109,7 +109,7 @@ A shortage leaves the request uncompleted. Staff may cancel or revise it. A time
 
 - **BR1 · Customer verification.** Registration and a successful match are separate conditions. The API matches the ID, supplied name and date of birth before any full profile or shared history read. A product ID prompt is an additional check.
 - **BR2 · Check validity.** Bind the check to the request, customer, store and item details. Clear prior approval if any of those details or the quantity changes. Recheck the current product rule at confirmation.
-- **BR3 · Available units.** Sum eligible batch quantities for one store and medicine. For the example, exclude batches with an expiry date earlier than the store business date. Confirm treatment of the expiry day. Choose the earliest eligible expiry first, then batch ID for ties.
+- **BR3 · Available units.** Sum eligible batch quantities for one store and medicine. Include positive balances through the expiry day in the store’s local calendar. Derive physical and usable totals at read time. Choose the earliest eligible expiry first, then batch ID for ties.
 - **BR4 · One effect per request.** No deduction during lookup or verification. On confirmation, either all required units and the completion are recorded together or neither changes. A different request competing for the last unit must independently pass availability checks.
 - **BR5 · Warning.** Show the current warning on inventory lookup and after confirmation. A balance below ten is a warning. Insufficient usable quantity blocks completion. A balance of nine still permits an eligible request for one unit.
 - **BR6 · Reporting.** Use completion time in the store’s local calendar, with both selected dates included. Filter by customer and medicine IDs. Count each completed reference once. Exclude drafts, refusals and cancellations from completed totals.
@@ -342,7 +342,7 @@ Use the [existing sprint plan](System-Analysis-and-Sprint-Plan.md) for the propo
 | Before committing scope | Project lead to confirm the current case, rubric, required models, technology restrictions and submission rules with the lecturer. | Reconcile R01–R06, backlog, hosting and deliverables against the current brief. |
 | Before ERD approval | Backend lead checks one completion per request and distinct counts. | Keep issued records, repeats and partial supply outside the prototype. |
 | Before personal data screens | Frontend lead checks the server match precedes display and permissions are current. | Clear the profile on failure, revocation or a store switch. |
-| Before inventory design | Chamara to confirm threshold scope, expiry-day treatment, batch selection and whether the warning must be a pop-up. | Revise BR3 and BR5, inventory totals and US03, US05 and US06. |
+| Before inventory display | Scope, expiry and ordering agreed under KAN-6. Confirm only the presentation of the warning. | Revise BR3 and BR5, inventory totals and US03, US05 and US06. |
 | Before sprint commitments | Project lead to ask whether registration, record editing, receipts, multiple items or additional fraud controls are essential. | Promote relevant US08–US11 items and revise estimates alongside the team. |
 | Before report acceptance | Project lead and manager representative to confirm date basis, statuses, store visibility and the meaning of stock item. | Revise BR6 and the expected report sets if reporting uses issue dates, individual batches or all attempts. |
 

@@ -12,7 +12,7 @@ These three pages follow [US03 and R03](../../../02-system-analysis/Business-Req
 
 ![Store A returns three M101 batches. StockPolicy checks each expiry and the screen shows 15 physical and 10 usable units.](KAN-32-Availability-Batches.png)
 
-Use the [opening inventory](../../../02-system-analysis/Business-Requirements-and-User-Stories.md#inventory-walkthrough) on 15 January 2027. The API checks the staff member’s active inventory assignment for A. It retrieves the medicine display name **M101 · Sample item 101** and the batches belonging to A and M101 together.
+Use the [opening inventory](../../../02-system-analysis/Business-Requirements-and-User-Stories.md#inventory-walkthrough) on 15 January 2027. The API checks the staff member’s active inventory assignment for A. It retrieves the medicine display name **M101 · Sample item M101** and the batches belonging to A and M101 together.
 
 | Batch | Expiry | Physical | Usable | Reason |
 | --- | --- | ---: | ---: | --- |
@@ -51,8 +51,14 @@ The all-expired example establishes a valid zero. A failed read or unknown medic
 
 The [assignment guide](../../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies the working pharmacy case in Assignment.docx images 7–8. R03 requires quantities and expiry by store. The Bizagi lecture examples in images 3, 6–10 and 12–13 inform the handoffs and decisions in [KAN-16](../../to-be/README.md). This UML view explains the order of access checks, retrieval and calculation.
 
-Inventory inspection changes no data. [KAN-33](../verification/README.md) covers the separate counter decision. [KAN-31](../confirmation/README.md) rechecks stock before committing a deduction. The warning uses the proposed below-ten rule from US06.
+Inventory inspection changes no data. [KAN-33](../verification/README.md) covers the separate counter decision. [KAN-31](../confirmation/README.md) rechecks stock before committing a deduction. The warning uses the agreed below-ten rule from US06.
 
-**Open for team review.** BR3 provisionally counts stock on its expiry date. Confirm that boundary, store business date and staff permissions against the current brief. Ask a reviewer to reconcile A, try B with each assignment and explain when zero is valid. Record their feedback and decision on KAN-32 with KAN-6 before acceptance.
+**Agreed BR3.** Include the expiry date at the authorised store. Ask a reviewer to reconcile A, try B with each assignment and explain when zero is valid. Record their feedback and decision on KAN-32 with KAN-6 before acceptance.
 
 To revise, open the raw draw.io file from your device and export the Batches, Stores and Exceptions pages to the corresponding PNG files.
+
+## KAN-6 · Agreed stock design · 29 December 2026
+
+[Decisions and test plan](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-6-Stock-Availability). Each batch belongs to one store and one medicine. Derive physical units from all balances and usable units from positive balances through expiry day. Use one store-local date per operation. Warn below ten usable units. Recheck at confirmation and freeze the historical balance separately.
+
+All four roles may read the summary within scope without an encounter. Inventory and Manager may inspect authorised batches, and Administrator may inspect any store. Counter has summary access only. Return one store and medicine per lookup, with every authorised batch ordered by expiry then batch ID. A known medicine with no batches returns outOfStock and an empty list. Unknown medicine returns 404.
