@@ -52,3 +52,9 @@ Edit the shared file in draw.io and export Match, Reject and History to their co
 [Four agreed decisions and checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-4-Customer-Verification) · The success path submits all three fields together. Clear the prior binding before applying the shared staff limit. A sixth attempt returns 429 and Retry-After without reading customer data. A mismatch returns 403 matchFailed. When a newer attempt fails, a delayed older success must never restore the old customer.
 
 [Race diagram](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/Mermaid-KAN-28#04-concurrent-lookups)
+
+## KAN-5 · Medication history
+
+Reauthorise each GET. Combine external prior IDs with committed item IDs across stores for this customer only. Return frozen supply names and supplying-store dates. Sort all entries by date descending (null last), source ascending and reference ascending using ordinal ties. No paging or silent cap.
+
+[Agreed decisions and test plan](../../../05-development-readiness/KAN-5-Medication-History.md)

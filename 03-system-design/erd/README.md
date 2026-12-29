@@ -87,3 +87,9 @@ Download the raw draw.io file and open it from your device. Keep all three page 
 ![Session encounter, parent references and nullable binding](KAN-21-ERD-Encounter.png)
 
 [Field constraints](Data-dictionary.md#03--sessionencounter) · [Four agreed decisions and checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-4-Customer-Verification)
+
+## KAN-5 · Medication history
+
+PriorMedication carries external facts only. Use (prior, prior_id) and (completed, item_id) independently of the batch count. RequestItem.medicine_name_snapshot is null for uncompleted lines. KAN-69 freezes the nonblank name and usable_after with the UTC completion. KAN-61 fixtures lacking movements are confined to disposable schemas.
+
+[Agreed decisions and test plan](../../05-development-readiness/KAN-5-Medication-History.md)

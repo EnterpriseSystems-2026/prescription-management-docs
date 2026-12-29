@@ -67,3 +67,9 @@ Assignment.docx images 7–8 describe the case and inventory, history and ID rul
 Confirm whether a batch is usable on its expiry date, and who corrects an interrupted handover. The current model assumes a completed store request counts once. A receipt cannot prove physical handover. Record the team's actual feedback and resulting decision on KAN-24 before acceptance.
 
 To edit, download the raw draw.io file and open it from your device. Export both pages alongside the source after changes.
+
+## KAN-5 · Medication history
+
+PriorMedication retains its original name and optional date. Medicine.displayName is current. RequestItem.medicineNameSnapshot retains the name at completion. SupplyConfirmation freezes both name and usable balance atomically. A rename changes only subsequent supplies.
+
+[Agreed decisions and test plan](../../05-development-readiness/KAN-5-Medication-History.md)

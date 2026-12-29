@@ -96,3 +96,10 @@ Reset only a disposable test environment. Use separate inventory, reporting and 
 | Switch or revoke a grant during review | Deny stale requests and preserve the historical actor. Manager totals never reveal an ungranted store. |
 
 These are proposed acceptance checks. They have not been run against a database.
+
+## KAN-5 · Four agreed decisions · 28 December 2026
+
+1. **Source identity.** Project external prior records and committed local lines for the verified customer across stores. Key each result by (source, reference). Use prior with prior_id or completed with item_id. Keep source_ref internal and unique per external source line. Never copy completions into prior_medications. Keep repeated legitimate supplies. Exclude uncompleted requests and never multiply a line by its batch allocations.
+2. **Ownership.** KAN-61 maps prior_medications, medicines, request_items and completions in the API’s existing EF history. KAN-57 adds stock_batches. KAN-69 adds stock_movements and owns atomic confirmation. New KAN-61 runtime access is SELECT only. Until movements exist, keep partial completion fixtures exclusively in disposable schemas, outside pms_dev.
+3. **Historical facts.** For prior entries retain medicine_name and nullable taken_on (DATE). At successful confirmation freeze the current catalogue name in request_items.medicine_name_snapshot alongside usable_after. Retain medicine_id. A later rename cannot alter earlier lines. Store completions.completed_at in UTC DATETIME(6). Derive takenOn at the original supplying store, independent of the reader’s store. Assume stable store time zones. No extra date column.
+4. **Complete history.** For this prototype return all authorised entries without pagination or truncation. Sort known takenOn dates descending, then unknown dates last. Break ties within each date or the undated group by source then reference, both ordinal ascending. Test through 1,000 entries. Reassess cursor pagination before unbounded deployment.

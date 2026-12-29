@@ -96,9 +96,9 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 ## KAN-5 · Customer history
 
-[KAN-5 · Medication history refinement and MH01–09](../05-development-readiness/KAN-5-Medication-History.md)
+[KAN-5 · Medication history decisions and MH01–24](../05-development-readiness/KAN-5-Medication-History.md)
 
-KAN-4 remains a dependency. Resolve the handoff and schema ownership before KAN-61, then implement KAN-59. KAN-62 covers independent acceptance.
+KAN-4 remains a dependency. Resolve the KAN-4 handoff before KAN-61, then implement KAN-59. KAN-61 owns the four shared tables, KAN-57 adds batches and KAN-69 adds movements. KAN-62 covers independent acceptance.
 
 | Delivery task | Review evidence |
 |---|---|
