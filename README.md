@@ -1,5 +1,7 @@
 # Prescription Management System
 
+[KAN-7 · Product ID verification, four proposals and ID01–18](05-development-readiness/KAN-7-Product-ID-Verification.md)
+
 [KAN-55 · Stock availability and inventory API tests](05-development-readiness/KAN-55-Stock-Reads.md)
 
 [KAN-57 · Local stock batches and disposable MySQL evidence](05-development-readiness/KAN-57-Stock-Persistence.md)
