@@ -10,7 +10,7 @@ Inventory staff must explain why Store A can supply only ten of the fifteen unit
 
 KAN-47 and KAN-49 provide the workspace guard and grant integrity. KAN-61 provides the catalogue. Jira still shows KAN-41 blocking KAN-6. The backend-only handoff was agreed on 29 December 2026. [KAN-57 · Local stock batches and disposable MySQL evidence](KAN-57-Stock-Persistence.md). Keep the integrated dependency. KAN-7 needs KAN-4 and KAN-6. KAN-91 precedes integrated acceptance.
 
-All four choices are agreed for the academic prototype. KAN-57 is Done. KAN-55 is Done for the backend. [KAN-55 · Stock availability and inventory API tests](KAN-55-Stock-Reads.md). Both share the parent estimate. KAN-56 owns display and stale-response handling. KAN-58 owns independent evidence. See KAN-57 for persistence coverage of ST01–05 and ST08–11. The API checks used disposable MySQL. Browser and independent acceptance remain open.
+All four choices are agreed for the academic prototype. KAN-57 is Done. KAN-55 is Done. The local HTTPS run verified all eight batches and all four roles on 29 December 2026. [KAN-55 · Stock availability and inventory API tests](KAN-55-Stock-Reads.md). Both share the parent estimate. KAN-56 owns display and stale-response handling. KAN-58 owns independent evidence. See KAN-57 for persistence coverage of ST01–05 and ST08–11. The API checks covered disposable MySQL and local pms_dev. Browser and independent acceptance remain open.
 
 ## Four agreed decisions · 29 December 2026
 
