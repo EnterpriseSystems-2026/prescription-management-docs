@@ -445,10 +445,14 @@ paths:
         - Inventory
       operationId: getAvailability
       summary: Inspect usable units and warning
-      description: Scope to the selected store. No batch details. Zero stock is a valid result. Unknown medicine
-        returns 404. Return text below ten even when no usable units remain. Require a current context
-        version.
+      description: >-
+        One authorised store and medicine per request. No customer encounter required. Validate the session,
+        role and context before lookup. Compute usable units from positive balances through expiry day
+        on one store-local business date. Return the summary only. No physical balance or lots. Warn below
+        ten usable units, including zero. Unknown medicine returns 404. No reservation or stock change.
+        Audit before release. No client clock override.
       x-jira:
+        - KAN-55
         - KAN-6
         - KAN-7
         - KAN-9
@@ -504,10 +508,16 @@ paths:
         - Inventory
       operationId: getInventory
       summary: Inspect batches and expiry
-      description: Authorise before reading. Include expired batches in physical units only. Distinguish
-        expiredOnly from outOfStock and unknownMedicine. Exclude customer fields. Require a current context
-        version.
+      description: >-
+        Inventory and Manager may inspect authorised stores. Administrator may inspect any store.
+        Deny Counter. Validate the session and current workspace before reading one store and medicine.
+        No customer encounter or clinical fields. Return every matching batch without pagination,
+        ordered by expiry then batch ID ascending. Derive the summary and physical total from the same
+        snapshot. Known medicine with no local rows returns 200 outOfStock with an empty array.
+        Unknown medicine returns 404. Audit before release. No reservation or stock change.
       x-jira:
+        - KAN-55
+        - KAN-57
         - KAN-6
         - KAN-9
         - KAN-36
@@ -1997,6 +2007,10 @@ components:
               entries:
                 minItems: 1
     Availability:
+      description: >-
+        Positive usable units mean available. With zero usable units, positive physical stock means
+        expiredOnly and zero physical stock means outOfStock. Below ten, identify store, medicine
+        and usable count in warningText. Otherwise return null.
       type: object
       additionalProperties: false
       required:
@@ -2081,7 +2095,27 @@ components:
               availability:
                 const: available
     Batches:
+      description: >-
+        One row per store-owned batch. Lot code is unique within this store and medicine.
+        physicalUnits sums all onHand values, including expired stock. Each batch contributes its
+        onHand if expiresOn is on or after summary.businessDate, otherwise zero. The sum of these
+        contributions equals summary.usableUnits. Never persist the current totals.
       type: object
+      allOf:
+        - if:
+            properties:
+              physicalUnits: { const: 0 }
+          then:
+            properties:
+              summary:
+                properties:
+                  availability: { const: outOfStock }
+          else:
+            properties:
+              batches: { minItems: 1 }
+              summary:
+                properties:
+                  availability: { enum: [available, expiredOnly] }
       additionalProperties: false
       required:
         - summary

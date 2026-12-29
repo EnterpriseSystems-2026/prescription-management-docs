@@ -57,7 +57,7 @@ Require both the expected details revision and a valid current state. State chan
 
 - Distinguish unknown, reviewedEmpty and recorded independently for each section. A denied or failed read means none of these. Clear previous data when a lookup starts. Ignore late responses after a switch. A verified Counter encounter may see the selected customer's legitimate history across stores. The new completed line appears once.
 - Inventory staff see their active store. Managers select only explicitly granted stores. Administrators can inspect inventory, limited reports and audit across stores. A Counter receives availability without batch details. No role may combine grants from different workspaces.
-- Use the store business date and the [provisional expiry rule](Database-conventions.md#stock-and-confirmation). Return zero with expiredOnly when all remaining units expired, outOfStock when none remain, and 404 for unknown medicine. At 0 or 9 include warning text, store, item and remaining count. At 10 and 11 clear the warning.
+- Use the store business date and the [agreed expiry rule](Database-conventions.md#stock-and-confirmation). Return zero with expiredOnly when all remaining units expired, outOfStock when none remain, and 404 for unknown medicine. At 0 or 9 include warning text, store, item and remaining count. At 10 and 11 clear the warning.
 - For reports omit a filter to include all permitted values. Repeat storeId to select multiple stores. Return effective filters. Reject the whole request if any store is denied. Order by completion time descending, receipt reference then medicine ID ascending. Compute distinct prescriptions and matching units before pagination. Use one consistent read per response. Page numbers start at 1. Default size is 25, maximum 100. An empty page beyond the end retains full totals.
 - Audit reads require a bounded UTC interval, start inclusive and end exclusive. Order by event time then event ID descending. Audit the read before releasing the page. The review event belongs to a subsequent snapshot. Use no-store for all responses.
 
@@ -102,7 +102,7 @@ Use the independent reporting dataset with both stores granted. P04 is refused. 
 | 15 January, C001, M101 | P01 | 1 | 1 |
 | 15 January, C001, M102 | None | 0 | 0 |
 
-**Review before implementation.** Frontend and backend leads should agree the status codes, one-line limit and examples, then record any changes on KAN-37. Use a new major path for breaking changes after adoption. Confirm the current brief, expiry day, identity settings and demonstration target. No provider, live API or database has been tested by validating this description.
+**Review before implementation.** Frontend and backend leads should agree the status codes, one-line limit and examples, then record any changes on KAN-37. Use a new major path for breaking changes after adoption. Confirm the current brief, identity settings and demonstration target. No provider, live API or database has been tested by validating this description.
 
 ## Customer verification decisions
 
@@ -113,3 +113,9 @@ Use the independent reporting dataset with both stores granted. P04 is refused. 
 getHistory returns the full authorised collection. Prior references use prior_id and completed references use item_id. Each completed entry carries the frozen name and supplying-store date. Sort dated entries newest first, place null dates last and resolve ties by ordinal source then reference. MH10–24 and PT01–07 are planned checks.
 
 [Agreed decisions and test plan](../../05-development-readiness/KAN-5-Medication-History.md)
+
+## KAN-6 · Agreed stock design · 29 December 2026
+
+[Decisions and test plan](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-6-Stock-Availability). Each batch belongs to one store and one medicine. Derive physical units from all balances and usable units from positive balances through expiry day. Use one store-local date per operation. Warn below ten usable units. Recheck at confirmation and freeze the historical balance separately.
+
+All four roles may read the summary within scope without an encounter. Inventory and Manager may inspect authorised batches, and Administrator may inspect any store. Counter has summary access only. Return one store and medicine per lookup, with every authorised batch ordered by expiry then batch ID. A known medicine with no batches returns outOfStock and an empty list. Unknown medicine returns 404.

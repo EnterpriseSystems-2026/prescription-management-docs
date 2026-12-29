@@ -170,9 +170,9 @@ One batch of one medicine held at one store.
 | batch_id | PK | ID | Internal reference for the store-specific batch. |
 | store_id | FK | ID | Store.store_id |
 | medicine_id | FK | ID | Medicine.medicine_id |
-| lot_code | — | Text | Batch label, unique with store and medicine in this model. |
-| expires_on | — | Date | Use the store business date to determine eligibility. |
-| on_hand | — | Int | Non-negative physical units including any expired stock. |
+| lot_code | — | Text | Nonblank label, 1–64 characters. Unique with store and medicine. |
+| expires_on | — | Date | DATE. Include positive units through this local calendar date. |
+| on_hand | — | Int | Non-negative physical balance including expired units. Only persisted current quantity. |
 
 ### StockMovement
 
@@ -204,3 +204,11 @@ A staff session owns zero or one session_encounters row. Create it on first auth
 The last five fields must be all null or all populated. Index child FKs and restrict historical deletes. A foreign key alone cannot prove that evidence belongs to the same request, revision and checking assignment. Check these relationships, active registration and version equality under lock. Do not copy customer answers into this row. A failed initial match has no request and creates no verification row.
 
 For customers.identity_version use a server-controlled positive BIGINT with default 1. Every permitted writer increments once within the same transaction for changes to full_name, birth_date or registration. Rollback leaves the value unchanged. Never increment for contact or clinical updates. A later reversal is another change. A mismatch requires fresh verification.
+
+## KAN-6 · Agreed stock design · 29 December 2026
+
+[Decisions and test plan](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-6-Stock-Availability). Each batch belongs to one store and one medicine. Derive physical units from all balances and usable units from positive balances through expiry day. Use one store-local date per operation. Warn below ten usable units. Recheck at confirmation and freeze the historical balance separately.
+
+All four roles may read the summary within scope without an encounter. Inventory and Manager may inspect authorised batches, and Administrator may inspect any store. Counter has summary access only. Return one store and medicine per lookup, with every authorised batch ordered by expiry then batch ID. A known medicine with no batches returns outOfStock and an empty list. Unknown medicine returns 404.
+
+StockBatch uses required FKs with restricted parent deletion and case-sensitive identifiers. Index (store_id, medicine_id, expires_on, batch_id). No stored current totals or warning flags. Physical above zero with no usable units means expiredOnly. A positive usable balance means available.
