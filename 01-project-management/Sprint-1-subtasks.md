@@ -91,7 +91,7 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 [KAN-57 · Local stock batches and disposable MySQL evidence](../05-development-readiness/KAN-57-Stock-Persistence.md)
 
-D1–D4 and the KAN-41 backend-only handoff are agreed. KAN-57 is Done. KAN-55 is Done for the backend. [KAN-55 · Stock availability and inventory API tests](../05-development-readiness/KAN-55-Stock-Reads.md). KAN-58 retains independent acceptance.
+D1–D4 and the KAN-41 backend-only handoff are agreed. KAN-57 is Done. KAN-55 is Done. The local HTTPS run verified all eight batches and all four roles on 29 December 2026. [KAN-55 · Stock availability and inventory API tests](../05-development-readiness/KAN-55-Stock-Reads.md). KAN-58 retains independent acceptance.
 
 | Delivery task | Review evidence |
 |---|---|
