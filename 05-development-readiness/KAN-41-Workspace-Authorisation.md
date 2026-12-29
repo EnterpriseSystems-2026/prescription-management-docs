@@ -80,4 +80,4 @@ The access review follows [OWASP authorisation guidance](https://cheatsheetserie
 
 ## Backend handoff · 29 December 2026
 
-KAN-47 and KAN-49 permit KAN-6 backend work. [KAN-57 · Stock batch mappings and disposable MySQL evidence](KAN-57-Stock-Persistence.md). Keep the integrated dependency open for KAN-48 and KAN-50. No change to the parent status or points.
+KAN-47 and KAN-49 permit KAN-6 backend work. [KAN-57 · Local stock batches and disposable MySQL evidence](KAN-57-Stock-Persistence.md). Keep the integrated dependency open for KAN-48 and KAN-50. No change to the parent status or points.
