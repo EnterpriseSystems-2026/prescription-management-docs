@@ -10,7 +10,7 @@
 
 [OpenAPI 3.1 YAML](openapi.yaml) · [Database conventions](Database-conventions.md) · [Jira design task](https://enterprisesystems-2026.atlassian.net/browse/KAN-37) · [Wiki walkthrough](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/API-and-database)
 
-**Draft 1 for peer review.** The Next.js and .NET teams can compare payloads and failure behaviour against the same file. Import the YAML as an [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0.html) description in a local viewer. The relative server is a design prefix. Nothing here calls a deployed service or creates a database.
+**Draft 2 for peer review.** The Next.js and .NET teams can compare payloads and failure behaviour against the same file. Import the YAML as an [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0.html) description in a local viewer. The relative server is a design prefix. Nothing here calls a deployed service or creates a database.
 
 ## Reading the contract
 
@@ -30,11 +30,11 @@ The [staff design](../access/README.md) defines one active role per session. Pub
 | `GET /stores/{storeId}/availability` | Inspect usable units and warning | counter, inventory, manager, administrator | KAN-6, KAN-7, KAN-9, KAN-36 |
 | `GET /stores/{storeId}/inventory` | Inspect batches and expiry | inventory, manager, administrator | KAN-6, KAN-9, KAN-36 |
 | `POST /prescriptions` | Match the customer and open a draft | counter | KAN-4, KAN-5, KAN-36 |
-| `GET /prescriptions/{requestId}` | Check status and recover the receipt | counter | KAN-8, KAN-9, KAN-36 |
-| `PATCH /prescriptions/{requestId}` | Select or replace the whole line | counter | KAN-6, KAN-7, KAN-8 |
-| `POST /prescriptions/{requestId}/verifications` | Recheck customer or record product evidence | counter | KAN-4, KAN-7, KAN-8 |
+| `GET /prescriptions/{requestId}` | Recover verification status or the original receipt | counter | KAN-7, KAN-63, KAN-8, KAN-9, KAN-36 |
+| `PATCH /prescriptions/{requestId}` | Select or replace the whole line | counter | KAN-6, KAN-7, KAN-63, KAN-65, KAN-8 |
+| `POST /prescriptions/{requestId}/verifications` | Recheck customer or record product evidence | counter | KAN-4, KAN-7, KAN-63, KAN-65, KAN-8 |
 | `POST /prescriptions/{requestId}/confirm` | Confirm once or recover the same receipt | counter | KAN-7, KAN-8, KAN-9, KAN-36 |
-| `POST /prescriptions/{requestId}/cancel` | Cancel an open request | counter | KAN-4, KAN-7, KAN-8 |
+| `POST /prescriptions/{requestId}/cancel` | Cancel an open request | counter | KAN-4, KAN-7, KAN-63, KAN-8 |
 | `GET /reports/prescriptions` | Reconcile completed prescriptions | manager, administrator | KAN-10, KAN-36 |
 | `GET /audit-events` | Review a bounded audit page | administrator | KAN-36 |
 
@@ -119,3 +119,9 @@ getHistory returns the full authorised collection. Prior references use prior_id
 [Decisions and test plan](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-6-Stock-Availability). Each batch belongs to one store and one medicine. Derive physical units from all balances and usable units from positive balances through expiry day. Use one store-local date per operation. Warn below ten usable units. Recheck at confirmation and freeze the historical balance separately.
 
 All four roles may read the summary within scope without an encounter. Inventory and Manager may inspect authorised batches, and Administrator may inspect any store. Counter has summary access only. Return one store and medicine per lookup, with every authorised batch ordered by expiry then batch ID. A known medicine with no batches returns outOfStock and an empty list. Unknown medicine returns 404.
+
+## KAN-7 · Product ID verification
+
+Draft 2 adds the KAN-7 Counter status projection and safe cancellation. After a lost reply use GET on the same request at the original store. A noncompleted response contains only requestId, revision, state and productOutcome. For example, a committed refusal can return {"requestId":"R102","revision":2,"state":"refused","productOutcome":"unavailable"}. Only a completed request returns the full Request with its frozen receipt under KAN-8. Pending or unknown outcomes block retry, handover, cancellation and replacement. Reconcile the authoritative writer before offering a manual retry. Never derive failure from silence.
+
+[KAN-7 decisions and planned checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-7-Product-ID-Verification)

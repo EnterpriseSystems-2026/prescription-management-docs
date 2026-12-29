@@ -86,3 +86,9 @@ At commit freeze each item’s medicine name and usable balance with the receipt
 [Agreed decisions and test plan](../../../05-development-readiness/KAN-5-Medication-History.md)
 
 [KAN-6 decisions](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-6-Stock-Availability). A lookup reserves nothing. If midnight passes, use the confirmation date when rechecking locked balances. Preserve the committed usable_after for retries.
+
+## KAN-7 · Product ID verification
+
+At confirmation recheck the current grant, encounter, registration, identity version, revision, rule, applicable product decision and stock. A conflicting DOB flag returns 409 ruleChanged. Resolve any outstanding save before restarting. KAN-7 recovers verification status only. KAN-8 owns atomic supply and repeated retrieval of the original receipt.
+
+[KAN-7 decisions and planned checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-7-Product-ID-Verification)

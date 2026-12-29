@@ -41,7 +41,7 @@ Try confirming revision 2 from a stale tab, then try submitting an old decision.
 
 ## KAN-33 review against stock availability
 
-The three pages cover the KAN-7 decision paths. M102 bypasses the additional DOB prompt only. An unanswered M101 prompt keeps confirmation blocked. Fail and Unavailable both end the attempt. A pass is valid only for the request and revision checked.
+Four pages cover the KAN-7 decisions and recovery. M102 bypasses the additional DOB prompt only. An unanswered M101 prompt keeps confirmation blocked. Fail and Unavailable both end the attempt. A pass is valid only for the request and revision checked.
 
 The opening example assumes enough usable stock. The [KAN-32 batch calculation](../availability/README.md) shows why a request for eleven M101 at A fails even with fifteen units on the shelf. Keep that request in Draft for correction. An inventory lookup cannot approve a customer, and a passed ID check cannot reserve stock. Recheck availability at confirmation. The existing diagrams preserve these boundaries.
 
@@ -58,3 +58,13 @@ To edit, open the raw draw.io file from your device. Export the Prompt, Decision
 ## Current customer evidence
 
 [Four agreed decisions and checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-4-Customer-Verification) · Recheck the encounter, live assignment, revision and customer identity version under lock. A customer recheck shares the five-attempt rolling minute with initial matching. Product DOB evidence is separate. A terminal outcome clears processing authority while preserving the audit trail.
+
+## 04 · Verification recovery
+
+![Status check distinguishes an unresolved writer, a committed decision and a confirmed rollback.](KAN-33-Verification-Recovery.png)
+
+On first selection bind a server-revalidated match to revision 2. A current identical edit changes nothing. For a new product decision lock the request and require pendingId and the expected revision. Save the event, state, binding and required audit together. A competing pass or failure cannot overwrite the winner.
+
+A changed identity or conflicting medicine rule blocks progress. Check the original request before cancellation. GET returns a minimal authorised result even after a refusal clears the binding. A timeout is inconclusive. Hold new actions on savePending or outcomeUnknown. Only confirmed rollback with no writer outstanding permits revalidation. Never reopen a committed refusal.
+
+[KAN-7 decisions and planned checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-7-Product-ID-Verification)

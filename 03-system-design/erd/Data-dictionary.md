@@ -8,7 +8,7 @@ Operational assignments and organisation grants have different scopes. Reject an
 
 [Model and rules](README.md) · [Editable ERD](KAN-21-ERD.drawio)
 
-Every field is required unless its type ends in **?**. **PK** identifies a row, **FK** points to one parent and **UQ** is a unique alternate identifier. Repeated PK marks in StockMovement form one composite key. A parent may have zero or more children except that Request has at most one Completion. The [integrity rules](README.md#integrity-rules) tighten these limits at confirmation.
+Every field is required unless its type ends in **?**. **PK** identifies a row, **FK** points to one parent and **UQ** is a unique alternate identifier. Repeated PK marks in StockMovement form one composite key. A parent may have zero or more children except that Request has at most one RequestItem and at most one Completion. The [integrity rules](README.md#integrity-rules) tighten these limits at confirmation.
 
 **ID** is an opaque identifier. **Text** is non-blank Unicode text. **Code** is a controlled value, **Int** a whole number and **Bool** true or false. **Date** is a calendar day. **Time** is an instant recorded in UTC and displayed in the store time zone. KAN-37 proposes physical types and sizes for review.
 
@@ -113,7 +113,7 @@ One attempt by a matched customer. Unmatched lookups do not create a request.
 
 ### Verification
 
-One decision for a specific revision. Preserve earlier outcomes.
+Append one event per check. Preserve prior outcomes. Allow repeated customer checks but only one accepted productDob per pending revision under the request lock. A product pass never binds the encounter. For first selection audit the source and derived customerMatch event references separately from manual input. Keep raw answers, images, document numbers and copied DOB out of evidence and logs.
 
 | Field | Key | Type | Meaning or parent |
 | --- | --- | --- | --- |
@@ -138,18 +138,18 @@ One committed supply. Reuse the request key to limit the request to one completi
 
 ### RequestItem
 
-One medicine and quantity on a request.
+At most one current medicine and positive quantity per request. The UQ below is the agreed KAN-65 target. The deployed pair key still permits different medicines on the same request.
 
 | Field | Key | Type | Meaning or parent |
 | --- | --- | --- | --- |
 | item_id | PK | ID | Stable line identifier returned as the completed history reference. |
-| request_id | FK | ID | Request.request_id |
+| request_id | FK UQ | ID | Request.request_id, unique across current items |
 | medicine_id | FK | ID | Medicine.medicine_id |
 | units | — | Int | Strictly positive whole units. No partial supply in the draft. |
 | medicine_name_snapshot | — | Text? | Nullable VARCHAR(150). Null until completion. Freeze the nonblank catalogue display name with the balance and never rewrite it after a rename. |
 | usable_after | — | Int? | Store and medicine usable balance immediately after this line commits. Required and non-negative for completed lines, absent otherwise. Freeze with the receipt. |
 
-**Receipt reconstruction.** The single line per medicine rule allows the original opening quantity to be derived as usable_after plus units. The snapshot belongs to the original transaction. Never sum it across lines or substitute it for current availability. The [receipt example](../Readiness-review.md#receipt-recovery) explains the trade-off.
+**Receipt reconstruction.** The single line per request rule allows the original opening quantity to be derived as usable_after plus units. The snapshot belongs to the original transaction. Never sum it across lines or substitute it for current availability. The [receipt example](../Readiness-review.md#receipt-recovery) explains the trade-off.
 
 ### Medicine
 
@@ -212,3 +212,5 @@ For customers.identity_version use a server-controlled positive BIGINT with defa
 All four roles may read the summary within scope without an encounter. Inventory and Manager may inspect authorised batches, and Administrator may inspect any store. Counter has summary access only. Return one store and medicine per lookup, with every authorised batch ordered by expiry then batch ID. A known medicine with no batches returns outOfStock and an empty list. Unknown medicine returns 404.
 
 StockBatch uses required FKs with restricted parent deletion and case-sensitive identifiers. Index (store_id, medicine_id, expires_on, batch_id). No stored current totals or warning flags. Physical above zero with no usable units means expiredOnly. A positive usable balance means available.
+
+[KAN-7 decisions and planned checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-7-Product-ID-Verification)
