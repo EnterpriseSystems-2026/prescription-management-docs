@@ -28,7 +28,7 @@ Read the number beside an entity as the number of its rows allowed for one row a
 
 1. **Open and verify.** Require an active registration, confirmed identity and authorised counter assignment. The opening assignment fixes the store. Start a new request for a different customer or store. Increment the revision for item or quantity edits. Use only the latest applicable checks for that revision. Recheck the current medicine rule. A failed or missing required DOB check blocks supply.
 2. **Protect history.** Retain referenced customers, products, assignments, checks and batches. End access without deleting historical rows. Verification records outcomes without ID images. The revision number invalidates stale checks but does not reconstruct every previous line value. Confirm whether full edit history is required.
-3. **Allocate stock.** A draft can have no lines. The first demonstration requires one positive line at confirmation. Allow each medicine at most once per request. Recheck usable stock at the opening store for that medicine. Exclude expired batches, then allocate by earliest expiry and batch ID. Confirm whether stock expiring today remains usable.
+3. **Allocate stock.** A draft can have no lines. The first demonstration requires one positive line at confirmation. Allow at most one item per request. Recheck usable stock at the opening store for that medicine. Exclude expired batches, then allocate by earliest expiry and batch ID. Include expiry day.
 4. **Complete once.** Only a completed request has a Completion row. Its key is the request key. Freeze completed lines. Each completed line has one or more movements whose positive units sum to the line units. All other lines have none. Each item and batch pair occurs once. The batch must match both store and medicine.
 5. **Handle failures.** The [API](../architecture/README.md#kan-19-review) must save the state, receipt, movements and balances in one transaction. Recheck stock under concurrency control. A second request cannot spend the same units. A failed write leaves all balances unchanged. A retry of a committed request returns the original receipt. Foreign keys alone cannot enforce these rules.
 
@@ -95,3 +95,9 @@ PriorMedication carries external facts only. Use (prior, prior_id) and (complete
 [Agreed decisions and test plan](../../05-development-readiness/KAN-5-Medication-History.md)
 
 [KAN-6 decisions](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-6-Stock-Availability). Use a unique store, medicine and lot combination. Physical stock includes expired balances. Store only batch balances and derive totals for the store’s local date.
+
+## KAN-7 · Product ID verification
+
+A request may start empty. The release allows one current item and many allocations from eligible batches. The unique request key is a design target for KAN-65. Check existing rows before replacing the pair key. Verification history remains one-to-many because edits and fresh customer checks can create additional events.
+
+[KAN-7 decisions and planned checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-7-Product-ID-Verification)

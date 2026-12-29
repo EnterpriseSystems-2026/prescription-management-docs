@@ -18,11 +18,11 @@ Read a multiplicity beside a class as the number of its instances for one instan
 | Staff, Assignment and Store | Staff needs an active assignment for the action and store. Evaluate the start inclusively and the end exclusively. Store determines the local business date. End an assignment without rewriting past receipts. |
 | Request, Verification and Completion | The opening, checking and confirming assignments may identify different staff, but they must refer to the same store and permit each action at the time. Check current access separately on later recovery. |
 
-The filled diamond denotes exclusive ownership. A history entry belongs to one customer. A request owns its lines and verification events. These ownership rules give no permission to delete audit history. A receipt retains a separate identity and remains traceable after a staff assignment ends.
+The filled diamond denotes exclusive ownership. A history entry belongs to one customer. A request owns its optional line and verification events. These ownership rules give no permission to delete audit history. A receipt retains a separate identity and remains traceable after a staff assignment ends.
 
 ## 02 · Supply rules
 
-![Request owns checks and lines. Each line relates to its stock movements. SupplyConfirmation uses StockPolicy and returns the single completion for the request.](KAN-24-Domain-Supply.png)
+![Request owns checks and at most one line. Each line relates to its stock movements. SupplyConfirmation uses StockPolicy and returns the single completion for the request.](KAN-24-Domain-Supply.png)
 
 | Class or service | Invariant |
 | --- | --- |
@@ -75,3 +75,9 @@ PriorMedication retains its original name and optional date. Medicine.displayNam
 [Agreed decisions and test plan](../../05-development-readiness/KAN-5-Medication-History.md)
 
 [KAN-6 decisions](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-6-Stock-Availability). StockPolicy.totals uses one store-local date for all rows. Sum onHand for physical stock and usableOn(day) for usable stock. Include expiry day. Apply isLow to the usable total.
+
+## KAN-7 · Product ID verification
+
+Request owns zero or one RequestItem and retains its Verification events. reviseLine checks the expected revision and ignores an identical current line. A real amendment invalidates earlier checks. Verification applies only to the matching revision, customer identity and authorised assignment. A product decision also requires pendingId. Status reconciliation is a service responsibility, not a new request state.
+
+[KAN-7 decisions and planned checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-7-Product-ID-Verification)
