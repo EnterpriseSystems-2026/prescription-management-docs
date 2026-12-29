@@ -1,5 +1,7 @@
 # Development readiness · KAN-38
 
+[KAN-55 · Stock availability and inventory API tests](KAN-55-Stock-Reads.md)
+
 [KAN-57 · Local stock batches and disposable MySQL evidence](KAN-57-Stock-Persistence.md)
 
 [KAN-6 · Stock availability, batch mapping and ST01–11](KAN-6-Stock-Availability.md)

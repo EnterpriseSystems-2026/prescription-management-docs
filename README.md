@@ -1,5 +1,7 @@
 # Prescription Management System
 
+[KAN-55 · Stock availability and inventory API tests](05-development-readiness/KAN-55-Stock-Reads.md)
+
 [KAN-57 · Local stock batches and disposable MySQL evidence](05-development-readiness/KAN-57-Stock-Persistence.md)
 
 [KAN-6 · Stock availability, batch mapping and ST01–11](05-development-readiness/KAN-6-Stock-Availability.md)
