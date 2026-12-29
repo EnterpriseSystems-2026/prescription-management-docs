@@ -58,3 +58,9 @@ Edit the shared file in draw.io and export Match, Reject and History to their co
 Reauthorise each GET. Combine external prior IDs with committed item IDs across stores for this customer only. Return frozen supply names and supplying-store dates. Sort all entries by date descending (null last), source ascending and reference ascending using ordinal ties. No paging or silent cap.
 
 [Agreed decisions and test plan](../../../05-development-readiness/KAN-5-Medication-History.md)
+
+## KAN-7 · Product ID verification
+
+The opening match is manual. For the first valid selection only, recheck its current binding, assignment, generation, registration and identity version under lock. Bind a new server-derived customerMatch at revision 2 with a trace to the source. No manual attempt is consumed. Later edits clear the binding and require fresh answers. Never inherit a product decision.
+
+[KAN-7 decisions and planned checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-7-Product-ID-Verification)

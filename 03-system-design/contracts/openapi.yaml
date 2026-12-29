@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Drugs 4U staff API
-  version: 1.0.0-draft.1
+  version: 1.0.0-draft.2
   description: KAN-37 design contract. Synthetic classroom examples only. No live server. Authentication and
     authorisation follow KAN-36. See README.md for cross-field invariants, retry and error guidance.
 servers:
@@ -662,11 +662,17 @@ paths:
       tags:
         - Supply
       operationId: getRequest
-      summary: Check status and recover the receipt
-      description: Require current counter authority at the original store. Return an existing frozen receipt
-        without a new supply. If the writer is unresolved return savePending. A timeout is never evidence of
-        rollback. Require a current context version.
+      summary: Recover verification status or the original completed receipt
+      description: >-
+        Current Counter authority at the original store and current context required. KAN-7 returns
+        only VerificationStatus for a noncompleted request, including after refusal clears the binding.
+        Reconcile under the request lock. Use 409 savePending while unresolved and 503 outcomeUnknown
+        if commit cannot be established. An unchanged row alone cannot prove rollback. Block retry,
+        cancellation and replacement while uncertain. KAN-8 returns the original completed Request
+        with frozen receipt after reauthorisation. A receipt cannot establish physical handover.
       x-jira:
+        - KAN-63
+        - KAN-7
         - KAN-8
         - KAN-9
         - KAN-36
@@ -674,7 +680,7 @@ paths:
         - counter
       responses:
         "200":
-          description: Check status and recover the receipt
+          description: Recover verification status or the original completed receipt
           headers:
             Cache-Control:
               description: Do not cache protected or session data.
@@ -685,7 +691,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Request"
+                oneOf:
+                  - $ref: "#/components/schemas/VerificationStatus"
+                  - allOf:
+                      - $ref: "#/components/schemas/Request"
+                      - properties:
+                          state: { const: completed }
               example:
                 requestId: R101
                 customerId: C001
@@ -730,11 +741,17 @@ paths:
         - Supply
       operationId: editRequest
       summary: Select or replace the whole line
-      description: One line in this release. Check quantity and availability before saving. First selection
-        advances to revision two with a current match rechecked. Subsequent changes return to draft and
-        require customerMatch at the new revision. Reject an edit of a closed request. Require a current
-        context version.
+      description: >-
+        Require current Counter encounter, context and expected revision. Lock the request and reject
+        stale or closed writes before treating an identical current line as a no-op. Validate stock.
+        First selection revalidates the original match, registration and identity version. Commit one
+        line, revision-two server customerMatch, binding and audit together. Later item or quantity
+        edits increment revision once, clear the binding and require fresh answers in draft.
+        Changed identity or a conflicting rule blocks processing. Resolve outstanding writes before
+        cancelling and restarting. No reservation or deduction.
       x-jira:
+        - KAN-63
+        - KAN-65
         - KAN-6
         - KAN-7
         - KAN-8
@@ -825,13 +842,18 @@ paths:
         - Supply
       operationId: verifyRequest
       summary: Recheck customer or record product evidence
-      description: Customer rechecks share the initial match limit and require the latest lookup generation.
-        Compare normalised name and exact birth date for the request customer. Bind the current identity version.
-        Re-evaluate the current rule.
-        Only a flagged line in pendingId accepts productDob. A fail or unavailable outcome closes as
-        refused. Never accept document images or client-declared customer passes. Require a current context
-        version.
+      description: >-
+        Counter only. Require current context, original store and expected revision. Customer rematches
+        use fresh answers and the latest generation within the shared five-per-minute staff limit.
+        Re-evaluate the saved line after a match. Under READ COMMITTED lock the request and check
+        the current binding, registration, identity version and DOB rule before productDob.
+        Accept one decision only in pendingId. Pass enters ready. Fail or unavailable commits refused
+        and clears the binding. Silence stays pending. Commit event, state, binding and audit together.
+        Reject competing decisions without overwriting evidence. Never accept raw documents.
+        Use 409 ruleChanged for a conflicting flag. Reconcile unknown outcomes by status read.
       x-jira:
+        - KAN-63
+        - KAN-65
         - KAN-4
         - KAN-7
         - KAN-8
@@ -997,9 +1019,12 @@ paths:
         - Supply
       operationId: cancelRequest
       summary: Cancel an open request
-      description: Require current store authority, revision and a known outcome. Never cancel a completed,
-        refused or unresolved attempt. No deduction. Require a current context version.
+      description: >-
+        Lock the request. Require current Counter authority at the original store, current context,
+        expected revision and a known outcome. Never cancel a completed, refused or unresolved
+        attempt. Clear the binding on cancellation. No stock deduction.
       x-jira:
+        - KAN-63
         - KAN-4
         - KAN-7
         - KAN-8
@@ -2224,6 +2249,29 @@ components:
         birthDate:
           type: string
           format: date
+    VerificationStatus:
+      description: >-
+        Current revision after reconciliation. Return only the applicable productDob outcome.
+        Null means no applicable outcome. Suppress customer, document and staff details.
+      type: object
+      additionalProperties: false
+      required: [requestId, revision, state, productOutcome]
+      properties:
+        requestId:
+          $ref: "#/components/schemas/Identifier"
+        revision: { type: integer, minimum: 1, maximum: 2147483647 }
+        state: { type: string, enum: [draft, pendingId, ready, refused, cancelled] }
+        productOutcome: { enum: [pass, fail, unavailable, null] }
+      allOf:
+        - if: { properties: { state: { enum: [draft, pendingId, cancelled] } } }
+          then: { properties: { productOutcome: { type: "null" } } }
+        - if: { properties: { state: { const: ready } } }
+          then: { properties: { productOutcome: { enum: [pass, null] } } }
+        - if: { properties: { state: { const: refused } } }
+          then: { properties: { productOutcome: { enum: [fail, unavailable] } } }
+      examples:
+        - { requestId: R101, revision: 2, state: ready, productOutcome: pass }
+        - { requestId: R102, revision: 2, state: refused, productOutcome: unavailable }
     ProductDecision:
       type: object
       additionalProperties: false

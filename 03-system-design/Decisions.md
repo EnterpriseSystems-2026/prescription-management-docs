@@ -80,3 +80,16 @@ All four rules apply on the server. Product ID evidence remains separate. A fail
 [Decisions and test plan](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-6-Stock-Availability). Each batch belongs to one store and one medicine. Derive physical units from all balances and usable units from positive balances through expiry day. Use one store-local date per operation. Warn below ten usable units. Recheck at confirmation and freeze the historical balance separately.
 
 All four roles may read the summary within scope without an encounter. Inventory and Manager may inspect authorised batches, and Administrator may inspect any store. Counter has summary access only. Return one store and medicine per lookup, with every authorised batch ordered by expiry then batch ID. A known medicine with no batches returns outOfStock and an empty list. Unknown medicine returns 404.
+
+## KAN-7 · Agreed verification rules · 29 December 2026
+
+**Design target only.** [Decision record and ID01–22](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-7-Product-ID-Verification). KAN-65 owns the integrity review and KAN-63 owns the Counter operations. The design does not change the deployed schema or runtime permissions.
+
+| Decision | Rule |
+| --- | --- |
+| D1 · One line | A request owns zero or one current item. Require one positive line for supply. Enforce UNIQUE(request_id) after checking for conflicts. A current identical submission is a no-op after authority, state and revision checks. Advance once on genuine item or quantity change. US10 remains deferred. |
+| D2 · Evidence | On first selection revalidate the revision-one match against the same live session, context, assignment, customer, registration and identity version. Commit the revision-two customerMatch, line, new binding and audit together. Link the event to its source and label server revalidation separately from fresh staff input. This consumes no manual lookup attempt. Only Counter Staff can record productDob. Keep the structured outcome, never a document number, image or copied DOB. |
+| D3 · Invalidation | After later edits keep old evidence, clear the binding and require fresh customer answers at the new revision. Apply the current DOB rule again. Identity mismatch or a conflicting flag blocks processing. Reconcile outstanding writes, cancel the open request safely and restart with a fresh match. Changed customer or store needs a separate request. Inactive registration blocks supply. Stock changes alone require a new availability check. |
+| D4 · Concurrency | Combine expectedRevision and current state with short READ COMMITTED transactions and a request row lock. One accepted product decision per pending revision. Commit state, event, encounter changes and audit atomically. Never wait for human input under lock. Reconcile uncertain writes before retry, cancellation or replacement. Sprint 1 covers minimal status and cancellation. KAN-8 owns confirmation, stock deduction and receipt recovery. |
+
+The current DOB flag governs the check. No rule version is added. An intervening flag change that reverses between reads cannot be detected. No new business state, blanket evidence uniqueness constraint or separate idempotency table is planned.

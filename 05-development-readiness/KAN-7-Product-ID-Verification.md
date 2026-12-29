@@ -4,7 +4,7 @@
 
 **Sprint 1 · US04 · R05 · 3 points shared across subtasks · 29 December 2026**
 
-Refinement only. All ID01–18 checks below are planned and unrun. KAN-4 and KAN-6 have verified backend components. Both Jira dependencies remain open. Confirm a backend-only handoff before implementation. KAN-64 owns the prompt and KAN-66 owns independent acceptance. Direct confirmation bypass belongs to KAN-8 AC8 in Sprint 2.
+Refinement only. All ID01–22 checks below are planned and unrun. KAN-4 and KAN-6 have verified backend components. Both Jira dependencies remain open. Confirm a backend-only handoff before implementation. KAN-64 owns the prompt and KAN-66 owns independent acceptance. Direct confirmation bypass belongs to KAN-8 AC8 in Sprint 2.
 
 ## What the check means
 
@@ -22,14 +22,31 @@ The [assignment guide](https://github.com/EnterpriseSystems-2026/prescription-ma
 
 Ready means eligible for later review. No KAN-7 path reserves or deducts stock, issues a receipt, creates a completion or adds medication history.
 
-## Four decisions for team approval
+## KAN-7 · Agreed verification rules · 29 December 2026
 
-These recommendations address implementation choices within the published contract. They have not been approved.
+**Design target only.** See [KAN-33](https://github.com/EnterpriseSystems-2026/prescription-management-docs/tree/main/03-system-design/sequences/verification) for the four sequence views. KAN-65 owns the integrity review and KAN-63 owns the Counter operations. The design does not change the deployed schema or runtime permissions.
 
-1. **D1 · One current line and edits.** Let KAN-63 own the missing PATCH. Prefer a unique request_id for the one-line release after checking existing data and KAN-8 compatibility. The current pair key permits two different medicines. A service-only alternative needs a locked parent and a cardinality check on every writer. Reject ambiguous existing rows without deleting them. Treat an identical repeat at the current revision as a no-op after authority checks. Reject a stale expectedRevision even if its payload matches.
-2. **D2 · Evidence and revision two.** Keep the existing append-only verification events. On first selection, validate the active revision-one customer evidence and unchanged identity under lock. Record a server-derived customerMatch event for revision two and rebind the slot atomically. Distinguish this revalidation from fresh staff input in the audit. A bare revision change would break the evidence binding. If policy requires fresh answers instead, revise the first-selection contract before implementation. Keep productDob separate and store only the staff decision and existing metadata.
-3. **D3 · Invalidation and rule changes.** Clear the encounter binding on genuine later edits, preserve the lookup generation discipline and require fresh customer answers at the new revision. Never copy a product pass. If the live rule changes while pending, reject the obsolete decision with 409 ruleChanged. Define the permitted rematch or restart route before accepting another decision. Do not silently convert a pending check to a pass.
-4. **D4 · Competing decisions and recovery.** Serialize writers on the request and allow only one pending-to-outcome transition per revision. Use the current state as well as revision because a decision need not increment revision. Reject a second decision without appending another outcome. Prefer a transaction guard over a blanket unique key on verification type, which would prevent repeat customer checks. Agree how staff recover a lost response before enabling retries. The existing status and receipt GET is assigned to KAN-8. Do not claim that recovery route is available in Sprint 1.
+| Decision | Rule |
+| --- | --- |
+| D1 · One line | A request owns zero or one current item. Require one positive line for supply. Enforce UNIQUE(request_id) after checking for conflicts. A current identical submission is a no-op after authority, state and revision checks. Advance once on genuine item or quantity change. US10 remains deferred. |
+| D2 · Evidence | On first selection revalidate the revision-one match against the same live session, context, assignment, customer, registration and identity version. Commit the revision-two customerMatch, line, new binding and audit together. Link the event to its source and label server revalidation separately from fresh staff input. This consumes no manual lookup attempt. Only Counter Staff can record productDob. Keep the structured outcome, never a document number, image or copied DOB. |
+| D3 · Invalidation | After later edits keep old evidence, clear the binding and require fresh customer answers at the new revision. Apply the current DOB rule again. Identity mismatch or a conflicting flag blocks processing. Reconcile outstanding writes, cancel the open request safely and restart with a fresh match. Changed customer or store needs a separate request. Inactive registration blocks supply. Stock changes alone require a new availability check. |
+| D4 · Concurrency | Combine expectedRevision and current state with short READ COMMITTED transactions and a request row lock. One accepted product decision per pending revision. Commit state, event, encounter changes and audit atomically. Never wait for human input under lock. Reconcile uncertain writes before retry, cancellation or replacement. Sprint 1 covers minimal status and cancellation. KAN-8 owns confirmation, stock deduction and receipt recovery. |
+
+The current DOB flag governs the check. No rule version is added. An intervening flag change that reverses between reads cannot be detected. No new business state, blanket evidence uniqueness constraint or separate idempotency table is planned.
+
+### Implementation boundaries
+
+- D1 requires a preflight group count by request. Stop on conflicts without deleting rows. Keep item_id stable and validate dependencies before replacing the current pair index. The current schema still permits different medicines per request.
+- D2 binds the new slot to a passing customerMatch for that revision and assignment. Revalidate the source under lock. Distinguish the originating manual match from the derived event through the audit link. No extra evidence table. Staff only record pass, fail or unavailable for the separate product check.
+- D3 covers changes to registered name, birth date or registration. Reversing a change advances identity_version again. Unrelated contact or clinical updates do not increment it. Logout, role switch and revocation remove processing authority. A change of customer or store starts a separate matched request. Never reopen a terminal request.
+- D4 checks state even when revision is unchanged. One valid product decision wins. A competing write must recheck authority and state after waiting. Preserve the winner and audit the denial. Use consistent lock ordering, bounded waits and no human interaction inside the transaction.
+
+### Status and cancellation in Sprint 1
+
+GET /api/v1/prescriptions/{requestId} checks current Counter authority at the original store even if refusal cleared the encounter. For noncompleted requests return only requestId, revision, state and productOutcome. No fresh processing authority is granted. POST /api/v1/prescriptions/{requestId}/cancel requires CSRF, expected revision, current scope and an open request with a known outcome. Clear its binding without stock changes. KAN-8 retains completion and frozen receipt recovery.
+
+Reconcile against the authoritative writer under a bounded request lock. A rolled-back operation requires positive evidence of failure and no outstanding writer. An unchanged row, missing response or denied read is insufficient. Return 409 savePending while pending or 503 outcomeUnknown when commit is uncertain. Block automatic resubmission, cancellation, replacement and handover until reconciled. Escalate by request and correlation reference. Before release prove that delayed writers cannot cross the recovery boundary. Reassess durable operation tracking if that cannot be demonstrated.
 
 ## KAN-63 · Backend and contract
 
@@ -68,7 +85,7 @@ Return requestId, customerId, storeId, revision, state, line and next. Include r
 | Existing data | Reuse and integrity check |
 | --- | --- |
 | prescription_requests | Resolve store via opened_by assignment. Reuse state constraint, positive revision and EF concurrency token. Guard against overflow and concurrent same-revision decisions. |
-| request_items | Reuse item_id, request_id, medicine_id and positive units. The unique pair (request_id, medicine_id) does not enforce one line. Keep usable_after and medicine_name_snapshot null until completion. Resolve D1 before changing the key. |
+| request_items | Reuse item_id, request_id, medicine_id and positive units. The unique pair (request_id, medicine_id) does not enforce one line. Keep usable_after and medicine_name_snapshot null until completion. Target a unique request_id under D1. |
 | medicines and stock_batches | Read current dob_check and eligible quantities. Keep both read-only for this workflow. |
 | verifications | Reuse event_id, request_id, revision, check_type, checked_by assignment, checked_at and outcome. Preserve pass, fail and unavailable. Inspect the request/revision/type/time/event index. Foreign keys alone do not prove a valid pending state. |
 | session_encounters and customers | The composite evidence reference binds verification, request, revision and assignment. Validate customerMatch type, pass, context, generation and identity_version in the service. Never bind the slot to productDob. |
@@ -76,9 +93,9 @@ Return requestId, customerId, storeId, revision, state, line and next. Include r
 
 The [database runbook](https://github.com/EnterpriseSystems-2026/prescription-management-db/blob/main/README.md) records SELECT-only access to request_items. Inspect effective grants first. Plan only the required insert columns and updates to medicine_id and units, plus narrowly scoped request state, revision and timestamp changes where missing. Preserve insert-only evidence and audit writes, existing encounter rights and read-only stock. Test forbidden deletes, snapshot writes, ownership changes and event rewrites using the runtime login.
 
-Check for multi-line requests before any proposed unique key migration. Stop on conflicts and report counts. Keep any justified EF migration and snapshot in the API repository. Use a disposable MySQL 8.4 database for fresh installation, upgrade, repeat application, constraint checks and rollback rehearsal. If no schema change is needed, document the enforced invariant and prove it under concurrency. No migration, grant change or seed is authorised by this plan.
+Check for multi-line requests before adding the unique request key. Stop on conflicts and report counts. Keep the planned unique-key EF migration and snapshot in the API repository. Use a disposable MySQL 8.4 database for fresh installation, upgrade, repeat application, constraint checks and rollback rehearsal. Prove the new key and competing updates under concurrency. No migration, grant change or seed has been applied.
 
-## Planned verification matrix · ID01–18
+## Planned verification matrix · ID01–22
 
 Use fictional C001, authorised Counter S001 at A, separate fresh requests for terminal branches and the fixed 15 January 2027 store date in disposable tests. A/M101 has 10 usable units, A/M102 has 12, A/M104 is expired-only and A/M105 has zero. Compare stock at both A and B before and after. Record HTTP status, state, next, revision, line, encounter, evidence count and audit result. Never record actual ID data.
 
@@ -102,5 +119,9 @@ Use fictional C001, authorised Counter S001 at A, separate fresh requests for te
 | ID16 · Customer | Exhaust the shared customer limit during rematches and deliver a late earlier result | 429 on the excess lookup, no restored binding and no product event. |
 | ID17 · Audit | Compare request, assignment, time and revision against each outcome and safe audit reference | No raw evidence, answers, tokens or clinical payload in diagnostics. No-store on success and errors. |
 | ID18 · Deployment | Rehearse current-schema upgrade and least-privilege access, then compare all original rows and migration history | No unintended data changes. Verify repeatability, clean up owned test resources and document any migration decision. |
+| ID19 · D1–D2 | Repeat a current identical line, then replay an older revision | No new revision or evidence on the current no-op. The stale replay fails. Verify the first selection audit links manual and derived events without consuming a manual attempt. |
+| ID20 · D3 | Change DOB, reverse it, deactivate registration and separately change contact data | Both DOB changes invalidate the binding. Block inactive customers. Contact changes alone preserve identity validity. Cancel safely and rematch after identity changes. |
+| ID21 · D4 | Race pass against pass, pass against fail and an edit against verification on independent connections | One accepted decision per revision. An edit that follows a pass must invalidate it. No stale writer changes a newer revision. Check rollback on deadlock and lock timeout. |
+| ID22 · D4 | Lose replies after pass and refusal. Hold an outstanding writer while attempting status, retry and cancel | Return minimum authorised status after resolution. Deny other roles and foreign stores. Pending blocks new actions. A proven rollback permits manual revalidation. No duplicate effects. |
 
-**Exit criteria.** Resolve D1–D4 and the backend handoff, then review KAN-65 before KAN-63. KAN-66 independently checks AC1–3 with KAN-64. Carry missing, failed, unavailable and stale evidence bypass attempts to KAN-8 AC8. A passing backend suite alone cannot demonstrate the visible prompt required by R05.
+**Exit criteria.** D1–D4 are agreed. Confirm the backend handoff, then review KAN-65 before KAN-63. KAN-66 independently checks AC1–3 with KAN-64. Carry missing, failed, unavailable and stale evidence bypass attempts to KAN-8 AC8. A passing backend suite alone cannot demonstrate the visible prompt required by R05.

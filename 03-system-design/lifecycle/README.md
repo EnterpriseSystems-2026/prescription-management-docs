@@ -25,7 +25,7 @@ Read each label as **event [condition] / effect**. The filled circle marks entry
 | Ready | Shortage or confirmed rollback | No completion or partial movement. Ready remains the last saved state. Recheck availability before retrying. Editing returns to Draft. |
 | Completed | Authorised retry of the same request | Retrieve the original receipt. No state transition, duplicate history or new movement. |
 
-**Rule change while Ready.** If a previously unflagged medicine now requires DOB evidence, reject confirmation. With no outstanding save, cancel the old request and open a new matched draft under the current rule. Do not silently mark the old check as passed. This proposed route uses the existing cancellation exit. A changed customer or store also needs a fresh request. Resolve any uncertain save first.
+**Rule change while Ready.** If a previously unflagged medicine now requires DOB evidence, reject confirmation. With no outstanding save, cancel the old request and open a new matched draft under the current rule. Do not silently mark the old check as passed. This agreed route uses the existing cancellation exit. A changed customer or store also needs a fresh request. Resolve any uncertain save first.
 
 **Guards at confirmation.** Ready is an earlier eligibility decision. It reserves no stock. Reject a stale revision, expired assignment or newly required check even on direct submission. A rejected stale call cannot overwrite a newer revision. Refused and Cancelled cannot be reopened. A correction after completion needs an agreed process.
 
@@ -71,3 +71,9 @@ Assignment.docx images 7–8 supply the working registration, ID, inventory and 
 The [KAN-33 sequence](../sequences/verification/README.md) preserves Pending ID until a decision and ties each outcome to the current revision. An old pass cannot authorise an edited request. Ask the frontend lead to walk through the first three cases with screens 03, 04, 05, 08 and 09. Record actual feedback and the resulting decision before acceptance.
 
 To edit, download the raw draw.io file and open it from your device. Export both tabs under the existing PNG names after changes.
+
+## KAN-7 · Product ID verification
+
+The first selection revalidates the initial match and binds revision 2. An amendment from Pending ID or Ready creates a fresh Draft revision and clears the binding. If customer identity changes or the live flag conflicts with saved eligibility, stop. Reconcile first, cancel the open attempt safely, then match afresh. A change of stock alone requires an availability check. See [verification recovery](../sequences/verification/README.md#04--verification-recovery) for the Sprint 1 status path.
+
+[KAN-7 decisions and planned checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-7-Product-ID-Verification)
