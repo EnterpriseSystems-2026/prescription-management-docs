@@ -89,7 +89,9 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 [KAN-6 · Stock availability, batch mapping and ST01–11](../05-development-readiness/KAN-6-Stock-Availability.md)
 
-D1–D4 are agreed. Confirm the KAN-41 handoff before development. Plan KAN-57 before KAN-55. KAN-58 retains independent acceptance.
+[KAN-57 · Stock batch mappings and disposable MySQL evidence](../05-development-readiness/KAN-57-Stock-Persistence.md)
+
+D1–D4 and the KAN-41 backend-only handoff are agreed. KAN-57 is In Progress. KAN-55 remains To Do. KAN-58 retains independent acceptance.
 
 | Delivery task | Review evidence |
 |---|---|

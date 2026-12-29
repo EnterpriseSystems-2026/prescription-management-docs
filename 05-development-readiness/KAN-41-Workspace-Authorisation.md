@@ -77,3 +77,7 @@ Use the existing Problem shape with correlationId. Test each error with other pr
 **Handoff.** KAN-40 remains the Jira dependency. KAN-43 and KAN-45 supply the backend baseline. KAN-47 reuses the KAN-49 grant checks. KAN-48 owns W2/W3 client behaviour and KAN-50 independently verifies the four-role matrix. Keep S005 overrides separate from the baseline. Record revision, fixture, UTC boundary, redacted response, before/after rows and event references. Use policy fixtures for unavailable routes and repeat on each real endpoint in its owning story. No partial story points or browser acceptance are claimed.
 
 The access review follows [OWASP authorisation guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html). The role matrix and test cases are project decisions.
+
+## Backend handoff · 29 December 2026
+
+KAN-47 and KAN-49 permit KAN-6 backend work. [KAN-57 · Stock batch mappings and disposable MySQL evidence](KAN-57-Stock-Persistence.md). Keep the integrated dependency open for KAN-48 and KAN-50. No change to the parent status or points.

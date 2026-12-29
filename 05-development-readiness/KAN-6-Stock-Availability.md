@@ -8,9 +8,9 @@ Inventory staff must explain why Store A can supply only ten of the fifteen unit
 
 ## Scope and readiness
 
-KAN-47 and KAN-49 provide the workspace guard and grant integrity. KAN-61 provides the catalogue. Jira still shows KAN-41 blocking KAN-6. Seek agreement for a backend-only handoff before implementation if KAN-41 remains open. Keep the integrated dependency. KAN-7 needs KAN-4 and KAN-6. KAN-91 precedes integrated acceptance.
+KAN-47 and KAN-49 provide the workspace guard and grant integrity. KAN-61 provides the catalogue. Jira still shows KAN-41 blocking KAN-6. The backend-only handoff was agreed on 29 December 2026. [KAN-57 · Stock batch mappings and disposable MySQL evidence](KAN-57-Stock-Persistence.md). Keep the integrated dependency. KAN-7 needs KAN-4 and KAN-6. KAN-91 precedes integrated acceptance.
 
-All four choices are agreed for the academic prototype. After the KAN-41 handoff, take KAN-57 before KAN-55. Both subtasks remain To Do and share the parent estimate. KAN-56 owns display and stale-response handling. KAN-58 owns independent evidence. No migration, endpoint, data load, browser work or sprint change is part of this refinement.
+All four choices are agreed for the academic prototype. KAN-57 is In Progress. KAN-55 remains To Do. Both share the parent estimate. KAN-56 owns display and stale-response handling. KAN-58 owns independent evidence. See KAN-57 for persistence coverage of ST01–05 and ST08–11. The complete HTTP and browser scenarios remain unrun.
 
 ## Four agreed decisions · 29 December 2026
 
@@ -73,7 +73,7 @@ Return available when usable units are positive, expiredOnly when physical units
 
 Use the existing problem schema and safe correlation reference. Do not include balances, batch rows or warning fields in errors.
 
-## Test plan · All cases unrun
+## Test plan · Database evidence recorded separately
 
 Freeze time at 15 January 2027, 09:12:43 UTC with Europe/London stores unless specified. Use KAN-61’s actual catalogue label Sample item M101 and dobCheck true. The earlier KAN-32 illustration uses a shortened label. Keep the stored label authoritative.
 
