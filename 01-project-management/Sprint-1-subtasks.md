@@ -96,7 +96,7 @@ Each row links the story and its four delivery subtasks. The detailed checks bel
 
 ## KAN-5 · Customer history
 
-[KAN-61 · Medication history mappings and disposable MySQL checks](../05-development-readiness/KAN-61-Medication-Persistence.md)
+[KAN-61 · Local pms_dev medications and disposable MySQL checks](../05-development-readiness/KAN-61-Medication-Persistence.md)
 
 [KAN-5 · Medication history decisions and MH01–24](../05-development-readiness/KAN-5-Medication-History.md)
 
