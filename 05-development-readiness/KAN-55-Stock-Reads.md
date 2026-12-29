@@ -6,7 +6,7 @@
 
 [API #25](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/25) merged to dev. [API #26](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/26) promoted the same contents to main at cedc39f. [Docs #121](https://github.com/EnterpriseSystems-2026/prescription-management-docs/pull/121) tracks this review.
 
-The review checked store authorisation before product disclosure, summary and lot separation, expiry and warning boundaries, and the audit commit before release. No blocking findings. The Release build, 24 offline tests, formatting of changed C# files and EF model check passed again. The two disposable runs below cover the same API revision, 4bc03cc. The next backend check is a running API smoke test with synthetic pms_dev data.
+The review checked store authorisation before product disclosure, summary and lot separation, expiry and warning boundaries, and the audit commit before release. No blocking findings. The Release build, 24 offline tests, formatting of changed C# files and EF model check passed again. The two disposable runs below cover the same API revision, 4bc03cc. The later live run is recorded below.
 
 US03 / R03 covers the store balance. The response supplies the threshold signal for R06. KAN-56 owns the display and KAN-58 owns independent acceptance. The KAN-41 backend handoff permits these checks while integrated acceptance stays open. KAN-55 shares the three points on KAN-6.
 
@@ -51,4 +51,54 @@ The baseline EXPLAIN for the A/M101 batch lookup selected the store, medicine, e
 
 Run `dotnet build -c Release --no-restore -warnaserror` and `dotnet test -c Release --no-build` after the locked restore. Debug and Release each passed 24 offline tests. Eleven database tests skip by design without the disposable environment. Run each filter in the [API README](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/4bc03ccad1033e909243f74d1bd24da40d36c931/README.md) in order on a fresh owned schema using Release throughout. The final command is `dotnet test -c Release --no-build --filter FullyQualifiedName~StockHttpRoundTrip --logger "console;verbosity=detailed"`.
 
-All 11 integration tests passed on each of two disposable databases. The second migration account lacked DROP. Both runs verified cleanup. EF reported no pending model changes. See [policy assertions](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/4bc03ccad1033e909243f74d1bd24da40d36c931/tests/PrescriptionManagement.Api.Tests/StockPolicyTests.cs) and [HTTP checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/4bc03ccad1033e909243f74d1bd24da40d36c931/tests/PrescriptionManagement.Api.Tests/StockApiTests.cs). No running-server check against pms_dev, frontend work, sprint start or deployment was included.
+All 11 integration tests passed on each of two disposable databases. The second migration account lacked DROP. Both runs verified cleanup. EF reported no pending model changes. See [policy assertions](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/4bc03ccad1033e909243f74d1bd24da40d36c931/tests/PrescriptionManagement.Api.Tests/StockPolicyTests.cs) and [HTTP checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/4bc03ccad1033e909243f74d1bd24da40d36c931/tests/PrescriptionManagement.Api.Tests/StockApiTests.cs). These disposable measurements are separate from the local HTTPS checks below.
+
+## Live API verification · 29 December 2026
+
+**Passed on local pms_dev.** The merged [API at cedc39f](https://github.com/EnterpriseSystems-2026/prescription-management-api/commit/cedc39ffdaec17dbbb21178e0aec1af0be4c753b) ran in Release on the local HTTPS endpoint with the restricted runtime account and MySQL 8.4.13. All 78 stock requests in the complete run returned the expected status and no-store. No encounter was needed.
+
+### Reconcile the date before comparing balances
+
+Both stores used Europe/London. Independent SQL summed on_hand and counted it as usable through expires_on inclusive. All eight batches were in date on 29 December. The fixed 15 January 2027 example excludes A0 (5 units) and A4 (3 units), which expire on 14 January. This explains the eight-unit difference without a change to stock. Neither the clock nor the records were adjusted.
+
+| Store / product | Batches in API order | Physical | Usable on 29 Dec | Usable on 15 Jan (SQL) | Live result |
+| --- | --- | ---: | ---: | ---: | --- |
+| A / M101 | A0, A1, A2 | 15 | 15 | 10 | available |
+| A / M102 | A3 | 12 | 12 | 12 | available |
+| A / M104 | A4 | 3 | 3 | 0 | available, warning |
+| A / M105 | A5 | 0 | 0 | 0 | outOfStock, warning |
+| B / M101 | B1 | 24 | 24 | 24 | available |
+| B / M102 | B2 | 14 | 14 | 14 | available |
+| **Total** | **8 batches** | **68** | **68** | **60** | |
+
+M103 at both stores and M104 and M105 at B had empty arrays, zero units and a warning. A/M105 retained its zero-balance lot. M999 returned 404 on both routes at A. The expiredOnly case remains covered by the disposable suite.
+
+### Repeat the checks
+
+1. Build the merged API in Release and start the local HTTPS host using the protected runtime configuration. Query the catalogue, both stores and batches independently. Use the actual store date and sort each product's lots by expiry and batch ID.
+2. Use separate cookie sessions for the four synthetic accounts. Refresh CSRF proof before login, workspace changes and logout. Set X-Context-Version from the latest selection. Clear client headers between requests so omissions are genuine.
+3. Call availability for M101–M105 at each permitted store. Where permitted, call inventory for the same IDs. Compare all nine summary fields against the catalogue, date and totals. Check the nested summary, physical total, ordered IDs, lot codes, dates and both quantities per row.
+4. Repeat the refusal checks below. Confirm no stock fields in problems, log out, and compare audits, live sessions and table checksums.
+
+| Account | Verified scope | Successful reads |
+| --- | --- | ---: |
+| S001 Counter | A summaries only. Inventory at A and reads at B denied. | 5 |
+| S002 Inventory | Both views at A. B denied for known and unknown IDs. | 10 |
+| S006 Manager | A to B to A. Old version refused. A denied while B alone was selected. M101 matched after returning. | 22 |
+| S009 System Administrator | Both views for each store separately. Unknown store denied. | 20 |
+
+**HTTP totals.** 31 summaries and 26 inventories returned 200. The 21 refusals had distinct correlation IDs and five-field problems. Five malformed requests returned 400 (missing version, missing or duplicate medicine, extra store or date), one anonymous request returned 401, twelve scope or role refusals returned 403, two unknown medicine lookups returned 404 and one stale version returned 409.
+
+### Persisted evidence and cleanup
+
+The complete run added 86 audit events. These covered 57 successful reads, 15 refused lookups, four logins, six selections and four logouts. The five invalid requests and one anonymous request stopped before the workspace audit. All four final logouts returned 204.
+
+| Checkpoint | Sessions, cumulative | Live | Audit events | Batches |
+| --- | ---: | ---: | ---: | ---: |
+| Before local checks | 22 | 0 | 157 | 8 |
+| After preliminary client checks | 24 | 0 | 186 | 8 |
+| After complete run | 28 | 0 | 272 | 8 |
+
+Preliminary checks identified two client issues. The client needed UTF-8 decoding for problem bodies and explicit header clearing for the missing-version test. Both preliminary sessions were logged out. Their audit records remain separate from the 78-request result.
+
+All 16 compared table checksums matched before and after, including stock, medicines, prescriptions and grants. Session, session assignment, encounter and audit tables were excluded from checksum comparison. No active session, live assignment link or bound encounter remained. The API and MySQL returned to their initial stopped state. KAN-56 and KAN-58 remain open.
