@@ -8,16 +8,12 @@ A Counter staff member reviewing C001 must see only the verified person’s prof
 
 **Readiness on 28 December 2026.** KAN-53 and KAN-51 provide the database and verified encounter. [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) remains a blocking story with KAN-52 and KAN-54 open. Keep the dependency. Before implementation, record the lead’s decision on a backend-only handoff or wait for KAN-4 acceptance. Agree the contract examples, independent reviewer and demonstration target. Sequence KAN-61 before KAN-59. Their estimates are included in the parent. KAN-60 owns display and clearance, KAN-62 owns independent evidence and KAN-91 precedes integrated acceptance.
 
-## Agreed scope and proposed choices
+## KAN-5 · Four agreed decisions · 28 December 2026
 
-| Topic | Existing agreement | Recommendation for review |
-| --- | --- | --- |
-| Sources | Combine external PriorMedication and committed local RequestItem records. Exclude refusals. | Project both at read time. For the API reference use prior_id for prior and item_id for completed, unique within source. Keep import source_ref internal. Set fixture prior IDs to H01 and H02. |
-| Schema ownership | One EF migration history in the API. Confirmation and replay belong to KAN-8 AC7. | KAN-61 introduces the smallest complete Medicine, RequestItem and Completion mappings needed for controlled fixtures. Agree ownership with KAN-57 and KAN-8 first. Reuse existing mappings if those land first. No stock, confirmation or import writer here. |
-| Cross-store access | Only a Counter with a current verified encounter may read this customer’s shared A and B history. No override for other roles. | Recheck the current assignment at the serving store. Select past lines by verified customer across stores. Return no store, staff, batch or receipt details. |
-| Dates and retrieval | History has an entries array and nullable calendar dates. No paging fields are defined. | Use the supplying store’s business date for completed_at, retain prior taken_on as given and leave missing dates null. Sort newest date first, undated last, then source and reference ascending using ordinal comparison. Return the complete small synthetic history. Measure large fixtures before adding cursor paging by contract revision. Never silently truncate. |
-
-**Name stability to resolve with KAN-8.** A mutable catalogue name could rewrite an earlier supply. Prefer freezing the display name on completion. This would require an explicit dictionary and migration decision. Until agreed, keep fixture catalogue names fixed and include a rename case in design review.
+1. **Source identity.** Project external prior records and committed local lines for the verified customer across stores. Key each result by (source, reference). Use prior with prior_id or completed with item_id. Keep source_ref internal and unique per external source line. Never copy completions into prior_medications. Keep repeated legitimate supplies. Exclude uncompleted requests and never multiply a line by its batch allocations.
+2. **Ownership.** KAN-61 maps prior_medications, medicines, request_items and completions in the API’s existing EF history. KAN-57 adds stock_batches. KAN-69 adds stock_movements and owns atomic confirmation. New KAN-61 runtime access is SELECT only. Until movements exist, keep partial completion fixtures exclusively in disposable schemas, outside pms_dev.
+3. **Historical facts.** For prior entries retain medicine_name and nullable taken_on (DATE). At successful confirmation freeze the current catalogue name in request_items.medicine_name_snapshot alongside usable_after. Retain medicine_id. A later rename cannot alter earlier lines. Store completions.completed_at in UTC DATETIME(6). Derive takenOn at the original supplying store, independent of the reader’s store. Assume stable store time zones. No extra date column.
+4. **Complete history.** For this prototype return all authorised entries without pagination or truncation. Sort known takenOn dates descending, then unknown dates last. Break ties within each date or the undated group by source then reference, both ordinal ascending. Test through 1,000 entries. Reassess cursor pagination before unbounded deployment.
 
 ## KAN-59 · Backend and security
 
@@ -67,13 +63,13 @@ On denial return no partial history. KAN-60 must clear prior clinical data on a 
 
 ## KAN-61 · Database mapping plan
 
-Reuse customers, prescription_requests, staff_assignments, stores, verifications and session_encounters. The following physical names are proposed against the logical ERD. Use exact binary parent-compatible ID columns, nonblank Unicode medicine names up to 150 characters, DATE for calendar dates and UTC DATETIME(6) for instants.
+Reuse customers, prescription_requests, staff_assignments, stores, verifications and session_encounters. The following mappings are agreed for KAN-61. Use exact binary parent-compatible ID columns, nonblank Unicode medicine names up to 150 characters, DATE for calendar dates and UTC DATETIME(6) for instants.
 
 | Table | Keys, integrity and read path |
 | --- | --- |
 | prior_medications | prior_id PK, customer_id FK, medicine_name, unique source_ref identifying the external source and line, nullable taken_on. Index (customer_id, taken_on, prior_id). Reject duplicate imports. Never copy a local completion into this table. |
 | medicines | medicine_id PK, display_name and required dob_check flag. Share a single catalogue with stock and product checks. External history does not require catalogue membership. |
-| request_items | item_id PK, request_id and medicine_id FKs, unique (request_id, medicine_id), units greater than zero. usable_after is null before completion and nonnegative on completion. Enforce the cross-table state invariant in the write transaction and reconcile it separately. |
+| request_items | item_id PK, request_id and medicine_id FKs, unique (request_id, medicine_id), units greater than zero. usable_after and medicine_name_snapshot (VARCHAR(150)) are null before completion. Completed lines require a nonnegative balance and a nonblank frozen name. Enforce the cross-table state invariant in the write transaction and reconcile it separately. |
 | completions | request_id PK and FK, unique receipt_ref, confirmed_by FK to assignment, completed_at in UTC. A confirming assignment belongs to the opening store. Join completed requests to their completion and items. Index (completed_at, request_id). |
 
 Check the existing request index against (customer_id, state, request_id) and inspect both query plans on representative data before adding indexes. Only rows with completed state and a committed completion qualify. Exclude draft, pending, ready, refused and cancelled states. Report orphaned or inconsistent completion evidence during reconciliation. Never convert a missing line or invalid snapshot into a valid supply.
@@ -94,7 +90,19 @@ Use fresh disposable MySQL schemas and synthetic fixtures. Record actor, assignm
 | MH06 · AC4 | Fail a new lookup, change identity version, revoke the grant, switch workspace, expire the session or change revision. Try each independently. | Old evidence cannot read history. Verify status, redaction and no-store. KAN-60 must later demonstrate clearing and late-response handling. |
 | MH07 · Contract | Omit each header, substitute a different and a missing customer ID, then inject an audit failure. | Match the refusal table, conceal existence and return no clinical payload. Confirm normal audit rows and no partial success during outage. |
 | MH08 · Integrity | Attempt duplicate source, duplicate completion, duplicate line per medicine, invalid FK and nonpositive quantity. Repeat a medicine in two distinct valid requests. | Reject invalid rows. Preserve both legitimate entries. Verify no multiplied results from repeated evidence or split allocations when available. |
-| MH09 · Retrieval | Test equal dates, an undated prior and a UTC completion near local midnight. Check ordering and query plans against a larger fixture. | Stable order under the agreed date rule, no missing or duplicate entries. Capture row counts, response size and timings before deciding a paging threshold. |
+| MH09 · Retrieval | Test equal dates, an undated prior and a UTC completion near local midnight. Check ordering and query plans against a larger fixture. | Stable order under the agreed date rule, no missing or duplicate entries. Capture row counts, response size and timings for the scaling review. |
+
+### Additional planned checks · MH10–24
+
+| Cases | Expected evidence |
+| --- | --- |
+| MH10–12 | Rename the catalogue after completion. The old line retains the original name (10), a new supply captures the new name (11), and an undated prior stays null (12). |
+| MH13–14 | At 23:30 UTC on 10 July 2027 a Europe/London supply is dated 11 July (13). Reading from a different zone preserves that date (14). |
+| MH15–16 | Reject a change to a committed snapshot (15). Force a failed confirmation and verify no snapshot or completion survives (16). KAN-8 owns live write tests including MH11. |
+| MH17–20 | Check newest first (17), equal dates ordered by source and reference (18), null dates last (19) and identical repeated reads of unchanged data (20). |
+| MH21–24 | Return all 100 entries (21), then all 1,000 with timings (22). Keep distinct supplies of the same medicine (23). After revocation return no data (24). |
+
+Run PT01–07 with 0, 2, 10, 50, 100, 500 and 1,000 synthetic entries per customer. Record warm-up, sample size, hardware, API p95, SQL duration, payload bytes, memory and query count. Compare ordered keys to the fixture manifest. Require no gaps, duplicates, foreign rows or per-entry query growth. Proposed local p95 targets are under 500 ms at 100 and under one second at 1,000. These are evaluation targets, not measured results.
 
 **Completion boundary.** KAN-5 tests existing synthetic completions. KAN-8 AC7 must later show that live confirmation and replay add exactly one history entry. A passing KAN-51 profile test cannot establish that the new history route works.
 

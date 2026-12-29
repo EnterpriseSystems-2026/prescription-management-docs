@@ -385,9 +385,13 @@ paths:
         - Customers
       operationId: getHistory
       summary: Read verified medication history
-      description: Check the encounter again. Combine prior records and completed lines across stores for this
-        customer only, once per source. Exclude refusals. Distinguish an absent review from a reviewed empty
-        result. Require a current context version.
+      description: >-
+        Recheck the current Counter encounter for this customer on every read. Combine external prior
+        records and committed lines across stores once per (source, reference). Exclude uncompleted
+        requests and batch duplicates. Return all entries without pagination or truncation.
+        Sort known takenOn dates descending, null last, then source and reference ordinal ascending.
+        Return unknown for no entries without a review, reviewedEmpty for a dated empty review,
+        and recorded whenever entries exist.
       x-jira:
         - KAN-5
         - KAN-36
@@ -912,7 +916,8 @@ paths:
       operationId: confirmRequest
       summary: Confirm once or recover the same receipt
       description: Require ready, current authority, revision, match and evidence. Recheck stock while locked.
-        Commit deductions, receipt, snapshot and audit together. A repeat for the completed revision returns
+        Freeze the medicine name and usable balance on each completed line. Commit these with the UTC
+        completion time, deductions, receipt and audit. A repeat for the completed revision returns
         the original receipt after reauthorisation. Reconcile by request ID after timeout. Require a current
         context version.
       x-jira:
@@ -1948,11 +1953,16 @@ components:
                   - completed
               reference:
                 $ref: "#/components/schemas/Identifier"
+                description: Stable prior_id for prior or item_id for completed. Never expose source_ref.
               medicineName:
+                description: Original external name or immutable medicine name captured at completion.
                 type: string
                 minLength: 1
                 maxLength: 150
               takenOn:
+                description: >-
+                  Prior taken_on or null if unknown. For a completion convert the UTC instant to the
+                  supplying store's local date. The date describes the record or supply, not ingestion.
                 oneOf:
                   - type: string
                     format: date

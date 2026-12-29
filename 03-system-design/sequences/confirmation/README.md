@@ -78,3 +78,9 @@ To edit, download the raw draw.io file and open it from your device. Export each
 ## Current customer evidence
 
 [Four agreed decisions and checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-4-Customer-Verification) · Recheck the encounter, live assignment, revision and customer identity version under lock. A customer recheck shares the five-attempt rolling minute with initial matching. Product DOB evidence is separate. A terminal outcome clears processing authority while preserving the audit trail.
+
+## KAN-5 · Medication history
+
+At commit freeze each item’s medicine name and usable balance with the receipt, UTC instant, stock movements and audit. Rollback leaves no snapshot. Replay preserves the original snapshot. History uses the supplying store’s calendar date and item ID, including when several batches supplied one item.
+
+[Agreed decisions and test plan](../../../05-development-readiness/KAN-5-Medication-History.md)

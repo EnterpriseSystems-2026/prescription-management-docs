@@ -58,9 +58,9 @@ One historical medicine entry from outside this system.
 | --- | --- | --- | --- |
 | prior_id | PK | ID | Stable history entry. |
 | customer_id | FK | ID | Customer.customer_id |
-| medicine_name | — | Text | Original name, even if absent from the current catalogue. |
+| medicine_name | — | Text | Original external name, even if absent from the current catalogue. Return prior_id as the prior reference. |
 | source_ref | UQ | Text | Unique source and source-line reference. Never import a local completion as history. |
-| taken_on | — | Date? | Earlier supply date, if known. |
+| taken_on | — | Date? | Earlier calendar date or null. Never infer an import date. |
 
 ### Staff
 
@@ -134,7 +134,7 @@ One committed supply. Reuse the request key to limit the request to one completi
 | request_id | PK FK | ID | Request.request_id |
 | receipt_ref | UQ | ID | Unique receipt returned again on a retry. |
 | confirmed_by | FK | ID | Assignment.assignment_id |
-| completed_at | — | Time | Commit time used for history and reporting. |
+| completed_at | — | Time | UTC DATETIME(6) commit instant. For history derive the calendar date using the opening assignment’s store time zone, assumed stable. |
 
 ### RequestItem
 
@@ -142,10 +142,11 @@ One medicine and quantity on a request.
 
 | Field | Key | Type | Meaning or parent |
 | --- | --- | --- | --- |
-| item_id | PK | ID | Stable line identifier. |
+| item_id | PK | ID | Stable line identifier returned as the completed history reference. |
 | request_id | FK | ID | Request.request_id |
 | medicine_id | FK | ID | Medicine.medicine_id |
 | units | — | Int | Strictly positive whole units. No partial supply in the draft. |
+| medicine_name_snapshot | — | Text? | Nullable VARCHAR(150). Null until completion. Freeze the nonblank catalogue display name with the balance and never rewrite it after a rename. |
 | usable_after | — | Int? | Store and medicine usable balance immediately after this line commits. Required and non-negative for completed lines, absent otherwise. Freeze with the receipt. |
 
 **Receipt reconstruction.** The single line per medicine rule allows the original opening quantity to be derived as usable_after plus units. The snapshot belongs to the original transaction. Never sum it across lines or substitute it for current availability. The [receipt example](../Readiness-review.md#receipt-recovery) explains the trade-off.
