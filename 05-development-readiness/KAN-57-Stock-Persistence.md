@@ -1,6 +1,6 @@
 # KAN-57 · Stock batch persistence
 
-**29 December 2026 · Sprint 1 plan · R03 / US03 · In Progress**
+**29 December 2026 · Sprint 1 plan · R03 / US03 · Done**
 
 [Jira](https://enterprisesystems-2026.atlassian.net/browse/KAN-57) · [API PR #23](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/23) · [Database PR #11](https://github.com/EnterpriseSystems-2026/prescription-management-db/pull/11) · [Fixture guide](https://github.com/EnterpriseSystems-2026/prescription-management-db/blob/9e024154c05d99c06dd2faadae499b626b2ce7ce/KAN-57-Stock-Fixtures.md)
 
@@ -30,6 +30,14 @@ Follow the ordered [API setup](https://github.com/EnterpriseSystems-2026/prescri
 | Privileges and cleanup | Runtime INSERT, UPDATE and DELETE failed on both targets. No live sessions or bound encounters remained. Verified removal of owned schemas and accounts. MySQL returned to its original stopped state. |
 
 Two earlier local checks stopped on empty command output during count verification. Fresh runs with the full shared fixture produced the results above. Only read-only probes were eligible for retry. No application assertion was bypassed.
+
+## Review and release · 29 December 2026
+
+Reviewed the generated MySQL migration script, EF snapshot, test order and fixture guide against R03 and US03. No blocking findings. [API #23](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/23) and [database #11](https://github.com/EnterpriseSystems-2026/prescription-management-db/pull/11) merged into dev. [API promotion](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/24) and [database promotion](https://github.com/EnterpriseSystems-2026/prescription-management-db/pull/12) delivered identical file trees to main. [Docs #117](https://github.com/EnterpriseSystems-2026/prescription-management-docs/pull/117) records the check.
+
+The review rerun passed 21 offline tests in each configuration and ten integration tests on each of two fresh MySQL schemas. The Release migration script contains one new table and three secondary indexes. The forward-only target matched all six columns of all eight [opening batches](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/main/05-development-readiness/data/fictional-cases.json) and both parent deletion rules were RESTRICT. Both targets returned A/M101 15 physical and 10 eligible and B/M101 24 physical and 24 eligible. The runtime could read the balances and all three stock write checks were denied. The temporary databases and users were removed.
+
+Merging the migration does not install it locally. The review left pms_dev untouched. No stock endpoint or browser test ran.
 
 ## Remaining scope
 
