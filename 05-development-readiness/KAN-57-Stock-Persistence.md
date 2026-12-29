@@ -41,4 +41,28 @@ Merging the migration does not install it locally. The review left pms_dev untou
 
 ## Remaining scope
 
-This evidence covers persistence and a fixed-date reconciliation only. KAN-55 still owns runtime stock calculation, role filtering and HTTP responses. KAN-56 and KAN-58 retain the frontend and independent acceptance work. KAN-69 owns movements and atomic confirmation. No pms_dev migration or sprint change occurred.
+This evidence covers persistence and a fixed-date reconciliation only. KAN-55 still owns runtime stock calculation, role filtering and HTTP responses. KAN-56 and KAN-58 retain the frontend and independent acceptance work. KAN-69 owns movements and atomic confirmation. The later local installation is recorded below. No sprint change occurred.
+
+## Installed on local pms_dev · 29 December 2026
+
+The separate migration account applied [20261229093848_StockBatches](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/c6c38323f6b58c2fac50444b2622ee1c8eacfd60/src/PrescriptionManagement.Api/Migrations/20261229093848_StockBatches.cs) to MySQL 8.4.13 using the reviewed Release script from MedicationHistory. The database has five EF migrations and 20 InnoDB tables including migration history. Both parent foreign keys restrict deletion. The table has four binary-collated text columns, two checks and a unique lot key within each store and medicine.
+
+**Recovery and preservation.** Before migration, a restricted local backup captured the 19 original tables, runtime grants and application table checksums outside Git. The dump table count, completion marker and SHA-256 digest were checked. No restore rehearsal was performed. All 18 previous application table checksums matched afterwards, preserving three drafts, ten verification events, two prior medications and 157 audit events. No live sessions or bound encounters remained.
+
+**Permissions.** The only runtime grant added was SELECT on stock_batches. The restricted runtime account read all eight rows over CA-verified TLS 1.3. MySQL denied zero-row INSERT, UPDATE and DELETE probes with error 1142. EXPLAIN selected the store, medicine, expiry and batch index for A/M101.
+
+### Opening balances at the synthetic business date
+
+The migration account inserted [eight synthetic batches](https://github.com/EnterpriseSystems-2026/prescription-management-docs/blob/a3efd58a98cf3f44d41aabc94829997786aa123e/05-development-readiness/data/fictional-cases.json) in one transaction after checking that stock_batches was empty. The restricted reader matched all 48 stored values to the source. The independent SQL check used **15 January 2027**, including expiry day. On the installation date the January expiries were still in the future. Use the fixed fixture date when reproducing these results.
+
+| Store | Medicine | Batches | Physical | Eligible |
+| --- | --- | --- | ---: | ---: |
+| A | M101 | A0, A1, A2 | 15 | 10 |
+| A | M102 | A3 | 12 | 12 |
+| A | M104 | A4 | 3 | 0 |
+| A | M105 | A5 | 0 | 0 |
+| B | M101 | B1 | 24 | 24 |
+| B | M102 | B2 | 14 | 14 |
+| **Total** | | **8** | **68** | **60** |
+
+M103 remains in the catalogue without a batch. M999 remains absent. These totals are reconciliation results only. No live quantity, warning or expiry flag was persisted. The local server returned to its original stopped state. Do not rerun the initial inserts against a populated database or import the disposable completion fixtures.
