@@ -1,5 +1,7 @@
 # Prescription Management System
 
+[KAN-61 · Medication history mappings and disposable MySQL checks](05-development-readiness/KAN-61-Medication-Persistence.md)
+
 [KAN-5 · Medication history decisions and MH01–24](05-development-readiness/KAN-5-Medication-History.md)
 
 [KAN-51 · Live pms_dev results and disposable encounter tests](05-development-readiness/KAN-51-Customer-Verification.md)
@@ -20,7 +22,7 @@
 
 [KAN-83 · Environment audit, task estimates and three-person plan](05-development-readiness/Foundation-audit.md)
 
-**28 December 2026** · [Jira status and sprint forecast](01-project-management/Refined-backlog.md) · 35 Done, 16 In Refinement, 1 In Review and 43 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
+**29 December 2026** · [Jira status and sprint forecast](01-project-management/Refined-backlog.md) · 36 Done, 16 In Refinement, 1 In Review and 42 To Do. Sprint 1 is active and Sprint 2 is planned. Remaining work totals 29 points in Sprint 1 and 36 in Sprint 2.
 
 [Planning Kanban](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) · [Scrum board](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2) · [Sprint backlog](https://enterprisesystems-2026.atlassian.net/jira/software/projects/KAN/boards/2/backlog)
 
