@@ -69,7 +69,7 @@ The four traces remain consistent with AC1–5. Retrying the winner on page 03 m
 
 The [source register](../../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies the working assignment extracts. Assignment.docx images 7–8 inform the inventory, history and ID rules. Images 12 and 18 identify BPMN, ERD and HCI deliverables. The team uses this additional UML view to explain transaction order. The Bizagi lecture examples in images 3, 6–10 and 12–13 inform the handoffs and alternatives in [KAN-16](../../to-be/README.md). The locking approach is a design proposal.
 
-Compared with [KAN-23](../../lifecycle/README.md) and [KAN-24](../../domain/README.md), the design keeps timeout uncertainty on the screen and completion in the database. The first demonstration assumes one whole-unit line and no partial supply. Confirm the expiry-day rule, handling of interrupted handover and current assessment brief with the team.
+Compared with [KAN-23](../../lifecycle/README.md) and [KAN-24](../../domain/README.md), the design keeps timeout uncertainty on the screen and completion in the database. The first demonstration assumes one whole-unit line and no partial supply. Recheck the store date under lock, including expiry day. Confirm handling of interrupted handover and current assessment brief with the team.
 
 Peer review is pending. Walk through the final-unit exercise and the failure after deduction with the KAN-8 reviewers. Record their feedback, decision and any revised page on KAN-31 before acceptance.
 
@@ -84,3 +84,5 @@ To edit, download the raw draw.io file and open it from your device. Export each
 At commit freeze each item’s medicine name and usable balance with the receipt, UTC instant, stock movements and audit. Rollback leaves no snapshot. Replay preserves the original snapshot. History uses the supplying store’s calendar date and item ID, including when several batches supplied one item.
 
 [Agreed decisions and test plan](../../../05-development-readiness/KAN-5-Medication-History.md)
+
+[KAN-6 decisions](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-6-Stock-Availability). A lookup reserves nothing. If midnight passes, use the confirmation date when rechecking locked balances. Preserve the committed usable_after for retries.

@@ -61,7 +61,7 @@ M101 requires product DOB evidence. M102 is unflagged. M103 is used in prior his
 | ID check | Leave pending, record fail or unavailable in separate runs, then try M102 | Pending cannot confirm. Negative outcome ends the attempt. M102 needs no extra check. |
 | Change and replay | Change approved quantity at revision 2, then submit the old confirmation | Revision 3 requires renewed checks. Reject stale submission. Change customer or store by opening a different matched request. |
 | Alerts | Set A1 to 5, 4, 3 or 0 with A2 at 6, 6, 6 or 0 respectively | Usable 11, 10, 9 or 0. Alert only at 9 and 0. A fresh lookup at 10 clears the warning. |
-| Boundary | Move A1 expiry to the business date | Under provisional BR3 usable remains 10. Confirm the day rule before accepting this test. |
+| Boundary | Move A1 expiry to the business date | Under agreed BR3 usable remains 10. On the following local date only A2 contributes 6. |
 | Empty or expired | Read M104, M105 and M999 at A | expiredOnly, outOfStock and unknownMedicine respectively. No invented zero for an unknown product. |
 | Lost response | Suppress the original reply, check R101, retry, then supply one more under R102 | Only two real sales. P101 remains 10 to 9. Live A is 8 and B is 24. Recovery never triggers a second handover. |
 | Last unit | Set A1 to 1 and A2 to 0. Prepare distinct eligible requests R201 and R202 for S001 and S007. | One completion and one shortage. Exactly one movement and zero usable units. |

@@ -73,3 +73,5 @@ To edit, download the raw draw.io file and open it from your device. Export both
 PriorMedication retains its original name and optional date. Medicine.displayName is current. RequestItem.medicineNameSnapshot retains the name at completion. SupplyConfirmation freezes both name and usable balance atomically. A rename changes only subsequent supplies.
 
 [Agreed decisions and test plan](../../05-development-readiness/KAN-5-Medication-History.md)
+
+[KAN-6 decisions](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-6-Stock-Availability). StockPolicy.totals uses one store-local date for all rows. Sum onHand for physical stock and usableOn(day) for usable stock. Include expiry day. Apply isLow to the usable total.

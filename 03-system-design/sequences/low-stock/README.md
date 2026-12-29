@@ -50,6 +50,8 @@ The KAN-9 walkthrough agrees with KAN-31 and KAN-32. At ten usable units A has n
 
 The [assignment guide](../../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies Assignment.docx images 7–8 as working case material. R06 gives the below-ten threshold. The Bizagi lecture examples in images 3, 6–10 and 12–13 inform the decisions and handoffs in [KAN-16](../../to-be/README.md). This UML view explains when the app receives and displays the result.
 
-The draft assumes a per-store, per-medicine usable total and an inline text warning. Confirm the threshold scope, expiry-day treatment and whether the current brief requires a pop-up. Ask the frontend reviewer to walk through all four boundary values, the receipt and both clearing cases without relying on colour. Record actual feedback and the decision on KAN-34 with KAN-9. Peer review and runtime tests remain pending.
+Use the agreed per-store, per-medicine usable total including expiry day. Confirm whether the current brief requires a pop-up. Ask the frontend reviewer to walk through all four boundary values, the receipt and both clearing cases without relying on colour. Record actual feedback and the decision on KAN-34 with KAN-9. Peer review and runtime tests remain pending.
 
 To edit, open the raw draw.io file from your device. Export Threshold, Confirmation and Refresh to the corresponding PNG files after revisions.
+
+[KAN-6 decisions](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-6-Stock-Availability). Both GET views share the same warning for 0–9 usable units. A known medicine without local rows gives zero. An unknown medicine or failed lookup carries no warning.

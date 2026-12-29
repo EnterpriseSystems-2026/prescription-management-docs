@@ -78,7 +78,7 @@ Pages 1 and 2 describe the operational model. Page 3 connects the session to the
 
 Separate history rows avoid lists in a customer field. The movement quantity depends on the complete item and batch key. Product rules belong to Medicine, while store balances belong to batches. Derive age, usable totals and warning status. Keep the physical balance alongside supply movements because the prototype starts with seeded quantities and has no complete receipt ledger. Reconcile both at confirmation.
 
-Assignment.docx images 7–8 supply the working case. Images 12 and 18 request an ERD. The [source register](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies the older material. The Bizagi lecture's participants and decision paths inform [KAN-16](../to-be/README.md), while the entity split and constraints are proposed design decisions. Issued records, repeats and partial supply are deferred. Confirm expiry-day policy and interrupted handover before approval.
+Assignment.docx images 7–8 supply the working case. Images 12 and 18 request an ERD. The [source register](../../01-project-management/COMP70047-Assignment-Guide.md#10-source-register) identifies the older material. The Bizagi lecture's participants and decision paths inform [KAN-16](../to-be/README.md), while the entity split and constraints are proposed design decisions. Issued records, repeats and partial supply are deferred. Apply inclusive expiry and confirm interrupted handover before approval.
 
 Download the raw draw.io file and open it from your device. Keep all three page exports and the dictionary aligned after edits. These walkthroughs describe expected results, with peer review and implementation tests still pending.
 
@@ -93,3 +93,5 @@ Download the raw draw.io file and open it from your device. Keep all three page 
 PriorMedication carries external facts only. Use (prior, prior_id) and (completed, item_id) independently of the batch count. RequestItem.medicine_name_snapshot is null for uncompleted lines. KAN-69 freezes the nonblank name and usable_after with the UTC completion. KAN-61 fixtures lacking movements are confined to disposable schemas.
 
 [Agreed decisions and test plan](../../05-development-readiness/KAN-5-Medication-History.md)
+
+[KAN-6 decisions](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-6-Stock-Availability). Use a unique store, medicine and lot combination. Physical stock includes expired balances. Store only batch balances and derive totals for the store’s local date.
