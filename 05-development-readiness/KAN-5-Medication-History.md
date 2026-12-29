@@ -61,9 +61,9 @@ Use customers.history_reviewed_at for reviewedAt. Any entry gives recorded, even
 
 On denial return no partial history. KAN-60 must clear prior clinical data on a failed read, lookup or context change and ignore late responses from older selections. A storage error must never appear as an empty medical record.
 
-## KAN-61 · Database mappings in review
+## KAN-61 · Database mappings delivered
 
-[Disposable persistence evidence](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-61-Medication-Persistence). The mappings are on a feature branch. The full HTTP and acceptance cases below remain planned.
+[Disposable persistence evidence](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-61-Medication-Persistence). The mappings reached main through dev. They have only been applied to disposable targets. The full HTTP and acceptance cases below remain planned.
 
 Reuse customers, prescription_requests, staff_assignments, stores, verifications and session_encounters. The following mappings are agreed for KAN-61. Use exact binary parent-compatible ID columns, nonblank Unicode medicine names up to 150 characters, DATE for calendar dates and UTC DATETIME(6) for instants.
 

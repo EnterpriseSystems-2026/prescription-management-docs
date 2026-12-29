@@ -1,12 +1,20 @@
 # KAN-61 · Medication history persistence
 
-**29 December 2026 · Sprint 1 · In Progress**
+**29 December 2026 · Sprint 1 · Done**
 
 [KAN-61](https://enterprisesystems-2026.atlassian.net/browse/KAN-61) · [KAN-5 story](https://enterprisesystems-2026.atlassian.net/browse/KAN-5) · [Migration](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/17509d90b9c489d1655efda56a4ea48bcb481fff/src/PrescriptionManagement.Api/Migrations/20261229003039_MedicationHistory.cs) · [Fixture tests](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/17509d90b9c489d1655efda56a4ea48bcb481fff/tests/PrescriptionManagement.Api.Tests/MedicationPersistenceTests.cs) · [Runbook](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/17509d90b9c489d1655efda56a4ea48bcb481fff/README.md) · [Database guide](https://github.com/EnterpriseSystems-2026/prescription-management-db/blob/ee6cbb0ab9edb7408c49d3b996dd077d947dd715/KAN-61-Medication-Fixtures.md)
 
 [API PR #19](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/19) · [Database PR #7](https://github.com/EnterpriseSystems-2026/prescription-management-db/pull/7)
 
 The agreed backend-only handoff uses KAN-51 and KAN-53 as the baseline. KAN-4 remains open for KAN-52 and KAN-54. KAN-5 remains in refinement at three points. No estimate or sprint dates changed. KAN-59 remains To Do.
+
+## Review and release
+
+[API promotion](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/20) and [database guide promotion](https://github.com/EnterpriseSystems-2026/prescription-management-db/pull/8) delivered the reviewed changes through dev to main. [Documentation review](https://github.com/EnterpriseSystems-2026/prescription-management-docs/pull/105) records the outcome. Both promoted trees matched their reviewed feature contents. No blocking issue was found for the persistence scope.
+
+The rerun passed 19 offline checks in each build and all eight ordered checks on each of two fresh MySQL targets. Each rejected all 12 runtime write attempts on the four new tables. Cleanup was verified. EF reported no pending model changes. The forward SQL includes seven checks and five restrictive foreign keys, with no table drops or alterations. The rollback test used empty tables only.
+
+The team retained 29 points in Sprint 1 and 36 in Sprint 2. KAN-61 is included in KAN-5. No development database upgrade or permission change was performed.
 
 ## What the fourth migration adds
 
