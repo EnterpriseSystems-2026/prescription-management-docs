@@ -21,7 +21,7 @@ The incremental script adds six tables and leaves the existing tables unchanged.
 
 ## Local pms_dev installation · 28 December 2026
 
-The local MySQL 8.4.13 instance now has 15 InnoDB tables and three EF migrations. The incremental SQL from [API main ac7ebe0](https://github.com/EnterpriseSystems-2026/prescription-management-api/commit/ac7ebe065d6e9241b0340001b81cbeadae5f9a40) matched the reviewed script byte for byte. The separate migration account applied 20261228222823_CustomerPersistence after StaffCredentials. No application migration runs at startup.
+At the KAN-53 baseline MySQL had 15 InnoDB tables and three EF migrations. [KAN-61](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-61-Medication-Persistence) subsequently added four tables. The incremental SQL from [API main ac7ebe0](https://github.com/EnterpriseSystems-2026/prescription-management-api/commit/ac7ebe065d6e9241b0340001b81cbeadae5f9a40) matched the reviewed script byte for byte. The separate migration account applied 20261228222823_CustomerPersistence after StaffCredentials. No application migration runs at startup.
 
 Before the change, the local operator saved a restricted logical dump of all nine existing tables, its SHA-256 digest and the runtime grants outside Git. The dump was checked for completion and table count. No restore drill was run. Checksums for the eight existing application tables matched before and after. Only migration history gained a record among the original tables. Back up the current database before any later change. Do not run the reverse migration on populated data.
 
