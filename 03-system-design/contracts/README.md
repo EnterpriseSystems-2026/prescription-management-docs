@@ -107,3 +107,9 @@ Use the independent reporting dataset with both stores granted. P04 is refused. 
 ## Customer verification decisions
 
 [Four agreed decisions and checks](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-4-Customer-Verification) · Match and customerMatch recheck share one staff limit. Refuse the sixth attempt in a rolling 60 seconds with 429 and Retry-After. Keep identity_version and lookup_generation internal. The productDob operation does not consume this allowance.
+
+## KAN-5 · Medication history
+
+getHistory returns the full authorised collection. Prior references use prior_id and completed references use item_id. Each completed entry carries the frozen name and supplying-store date. Sort dated entries newest first, place null dates last and resolve ties by ordinal source then reference. MH10–24 and PT01–07 are planned checks.
+
+[Agreed decisions and test plan](../../05-development-readiness/KAN-5-Medication-History.md)
