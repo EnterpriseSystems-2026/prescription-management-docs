@@ -14,7 +14,7 @@
 
 **Decision for planning.** Keep the two existing fortnightly windows. Start with staff access and a verified counter journey. In the second sprint, reconcile actual confirmations, reports, warnings and protected audit reads. The windows show the original plan. The team has no measured velocity.
 
-## Jira status on 28 December 2026
+## Jira status on 29 December 2026
 
 **65 points remain across ten stories and nine technical tasks.** The [planning Kanban](https://enterprisesystems-2026.atlassian.net/jira/people/712020%3Adc77a21b-ae82-4ee0-8e2f-a293c5ff804b/boards/3) tracks 95 items.
 
@@ -23,8 +23,8 @@
 | Done | 35 | [KAN-51 customer verification](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-51-Customer-Verification), [KAN-53 customer persistence](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-53-Customer-Persistence), [KAN-47 workspace authorisation](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-47-Workspace-Authorisation), [KAN-49 database grant integrity](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-49-Grant-Integrity), [KAN-43 backend sessions](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-43-Backend-Sessions), [KAN-45 session mappings](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-45-Session-Persistence), KAN-86 API foundation, KAN-89 provider test, KAN-87 database setup, KAN-1 and KAN-2 setup, KAN-15 design epic and 23 deliverables KAN-16–38 |
 | In Refinement | 16 | KAN-3 team onboarding, five business epics KAN-11–14 and KAN-39, ten stories KAN-4–10 and KAN-40–42 |
 | In Review | 1 | KAN-85 passed on one workstation. Second-machine verification remains open. |
-| In Progress | 0 | No delivery subtask currently in progress. |
-| To Do | 43 | 34 delivery subtasks, KAN-83 and eight other technical tasks |
+| In Progress | 1 | [KAN-61 medication history mappings](https://enterprisesystems-2026.atlassian.net/browse/KAN-61) |
+| To Do | 42 | 33 delivery subtasks, KAN-83 and eight other technical tasks |
 
 | Sprint | Planned UK dates | Stories | Foundation | Design Done | Jira total | Remaining |
 |---|---|---:|---:|---:|---:|---:|

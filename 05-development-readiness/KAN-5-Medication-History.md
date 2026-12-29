@@ -6,7 +6,7 @@
 
 A Counter staff member reviewing C001 must see only the verified person’s profile and medication history, even if C002 has the same name. A history entry means that a prior medicine was recorded or a local supply completed. It does not establish that the customer took the medicine.
 
-**Readiness on 28 December 2026.** KAN-53 and KAN-51 provide the database and verified encounter. [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) remains a blocking story with KAN-52 and KAN-54 open. Keep the dependency. Before implementation, record the lead’s decision on a backend-only handoff or wait for KAN-4 acceptance. Agree the contract examples, independent reviewer and demonstration target. Sequence KAN-61 before KAN-59. Their estimates are included in the parent. KAN-60 owns display and clearance, KAN-62 owns independent evidence and KAN-91 precedes integrated acceptance.
+**Handoff on 29 December 2026.** KAN-53 and KAN-51 provide the database and verified encounter. [KAN-4](https://enterprisesystems-2026.atlassian.net/browse/KAN-4) remains open for KAN-52 and KAN-54. The agreed backend-only handoff allows KAN-61 to proceed on the verified KAN-51 and KAN-53 baseline. Keep the dependency for integrated acceptance. KAN-59 is still To Do. Agree the contract examples, independent reviewer and demonstration target. Sequence KAN-61 before KAN-59. Their estimates are included in the parent. KAN-60 owns display and clearance, KAN-62 owns independent evidence and KAN-91 precedes integrated acceptance.
 
 ## KAN-5 · Four agreed decisions · 28 December 2026
 
@@ -61,7 +61,9 @@ Use customers.history_reviewed_at for reviewedAt. Any entry gives recorded, even
 
 On denial return no partial history. KAN-60 must clear prior clinical data on a failed read, lookup or context change and ignore late responses from older selections. A storage error must never appear as an empty medical record.
 
-## KAN-61 · Database mapping plan
+## KAN-61 · Database mappings in review
+
+[Disposable persistence evidence](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-61-Medication-Persistence). The mappings are on a feature branch. The full HTTP and acceptance cases below remain planned.
 
 Reuse customers, prescription_requests, staff_assignments, stores, verifications and session_encounters. The following mappings are agreed for KAN-61. Use exact binary parent-compatible ID columns, nonblank Unicode medicine names up to 150 characters, DATE for calendar dates and UTC DATETIME(6) for instants.
 
@@ -76,7 +78,7 @@ Check the existing request index against (customer_id, state, request_id) and in
 
 Keep migrations and snapshot together. Review generated MySQL 8.4 SQL for FK types, collations, uniqueness and restrictive deletes. Use the isolated fixture writer for setup. Grant the runtime only the new SELECT access needed for this read. Preserve existing audit and session rights. Prove denied writes on disposable schemas. Later write permissions require separate review. No changes to pms_dev during refinement.
 
-## KAN-62 handoff · Planned checks, all unrun for this story
+## KAN-62 handoff · Independent acceptance pending
 
 Use fresh disposable MySQL schemas and synthetic fixtures. Record actor, assignment, store, clock, fixture IDs, expected and observed response, database counts, audit reference, revision and reviewer. Keep the base and extended fixtures separate.
 
