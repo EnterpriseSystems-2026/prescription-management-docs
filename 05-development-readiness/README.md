@@ -1,5 +1,7 @@
 # Development readiness · KAN-38
 
+[KAN-7 · Product ID verification, four proposals and ID01–18](KAN-7-Product-ID-Verification.md)
+
 [KAN-55 · Stock availability and inventory API tests](KAN-55-Stock-Reads.md)
 
 [KAN-57 · Local stock batches and disposable MySQL evidence](KAN-57-Stock-Persistence.md)

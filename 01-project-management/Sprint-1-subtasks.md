@@ -119,6 +119,10 @@ KAN-61 is Done. KAN-59 is Done under the KAN-4 backend handoff. Retain the story
 
 ## KAN-7 · Product ID checks
 
+[KAN-7 · Product ID verification, four proposals and ID01–18](../05-development-readiness/KAN-7-Product-ID-Verification.md)
+
+KAN-7 remains in refinement. Confirm the KAN-4 and KAN-6 backend handoff and D1–D4 before implementation. Check KAN-65 line integrity and permissions before KAN-63 selection and product decisions. The three points remain on the story. All checks are planned.
+
 | Delivery task | Review evidence |
 |---|---|
 | [Backend · Bind verification to the current request revision](https://enterprisesystems-2026.atlassian.net/browse/KAN-63) | Show M101 pending, M102 exempt and a previous pass invalid after quantity change. |
