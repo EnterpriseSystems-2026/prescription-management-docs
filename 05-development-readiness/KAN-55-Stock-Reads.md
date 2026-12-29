@@ -2,7 +2,11 @@
 
 [Backend subtask](https://enterprisesystems-2026.atlassian.net/browse/KAN-55) · [Store stock story](https://enterprisesystems-2026.atlassian.net/browse/KAN-6) · [API review](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/25) · [Stock design](https://github.com/EnterpriseSystems-2026/prescription-management-api/wiki/KAN-6-Stock-Availability)
 
-**29 December 2026 · In Progress, awaiting review**
+**29 December 2026 · KAN-55 Done · Backend only**
+
+[API #25](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/25) merged to dev. [API #26](https://github.com/EnterpriseSystems-2026/prescription-management-api/pull/26) promoted the same contents to main at cedc39f. [Docs #121](https://github.com/EnterpriseSystems-2026/prescription-management-docs/pull/121) tracks this review.
+
+The review checked store authorisation before product disclosure, summary and lot separation, expiry and warning boundaries, and the audit commit before release. No blocking findings. The Release build, 24 offline tests, formatting of changed C# files and EF model check passed again. The two disposable runs below cover the same API revision, 4bc03cc. The next backend check is a running API smoke test with synthetic pms_dev data.
 
 US03 / R03 covers the store balance. The response supplies the threshold signal for R06. KAN-56 owns the display and KAN-58 owns independent acceptance. The KAN-41 backend handoff permits these checks while integrated acceptance stays open. KAN-55 shares the three points on KAN-6.
 
