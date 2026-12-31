@@ -50,7 +50,7 @@ Start with the team decisions and the four-role access model. The stack awaits l
 
 **COMP70047 · Enterprise Systems · MSc group project**
 
-Drugs 4U wants to replace paper prescription records across its stores. The [verified API, database and Playwright evidence](04-testing/Testing-Strategy.md#verified-automated-suites-and-ci-evidence) links the tested revisions and promotion runs. Use the [disposable seed setup](https://github.com/EnterpriseSystems-2026/prescription-management-db#disposable-synthetic-setup) for the two synthetic profiles. Frontend (KAN-88), browser journeys, second-machine reproduction and Azure verification remain open.
+Drugs 4U wants to replace paper prescription records across its stores. The [verified API, database and Playwright evidence](04-testing/Testing-Strategy.md#verified-automated-suites-and-ci-evidence) links the tested revisions and promotion runs. Use the [disposable seed setup](https://github.com/EnterpriseSystems-2026/prescription-management-db#disposable-synthetic-setup) for the two synthetic profiles. A live free-tier demo API is deployed at [https://prescription-management-api.onrender.com](https://prescription-management-api.onrender.com/health/ready) (Render Free Docker + Aiven MySQL 8.4.13 `VerifyCA`). **Next step:** build and deploy `prescription-management-web` (`KAN-88`) on Cloudflare Workers Free (reverse-proxying `/api/v1/*` to Render) and enable browser E2E journeys; second-machine reproduction and Azure verification remain open.
 
 ## Reading guide
 
