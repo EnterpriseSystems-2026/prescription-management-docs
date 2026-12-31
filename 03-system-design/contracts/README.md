@@ -72,15 +72,15 @@ Use the machine-readable code in `application/problem+json`. Show a safe action 
 
 | HTTP and sample code | Expected response by the client |
 |---|---|
-| 400 invalidRequest or 422 invalidQuantity, invalidDates, invalidInput | Correct shape, quantity or date range. Do not send a confirmation. |
+| 400 invalidRequest or 422 invalidQuantity or invalidInput | Correct shape, quantity or date range. Do not send a confirmation. |
 | 401 unauthenticated | Clear all protected views and sign in again. Use a generic failed-login message. |
 | 403 accessDenied, matchFailed or contextRevoked | No totals or profile. On revocation discard the workspace. A single forbidden action need not end a valid session. |
 | 404 unknownMedicine or notFound | Correct the item or stop. Never infer ownership of a concealed resource. |
-| 409 staleContext or staleRevision | Discard stale data and reload the session or request. Never overwrite a newer revision. |
+| 409 staleContext, staleRevision or operationResolved | Discard stale data and reload the session or request. Never overwrite a newer revision. |
 | 409 insufficientStock, notReady, ruleChanged or terminalState | Recheck available stock and required evidence or follow the terminal outcome. No partial deduction. |
 | 409 savePending or 503 outcomeUnknown | Hold supply, reconcile by request ID and escalate if unresolved. |
 | 429 rateLimited | Wait for Retry-After before another sign-in or match attempt. |
-| 503 rolledBack, unavailable or auditUnavailable | Withhold protected data. A known rollback leaves no effect. If uncertain follow recovery, never assume a rollback. |
+| 503 unavailable or auditUnavailable | Withhold protected data. A known rollback leaves no effect. If uncertain follow recovery, never assume a rollback. |
 
 ## Acceptance walkthrough
 

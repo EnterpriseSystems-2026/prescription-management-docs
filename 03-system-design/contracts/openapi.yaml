@@ -1707,13 +1707,6 @@ components:
                 status: 422
                 code: invalidQuantity
                 correlationId: C84
-            invalidDates:
-              value:
-                type: urn:drugs4u:problem:invalidDates
-                title: Unprocessable Entity
-                status: 422
-                code: invalidDates
-                correlationId: C84
             invalidInput:
               value:
                 type: urn:drugs4u:problem:invalidInput
@@ -1775,13 +1768,6 @@ components:
                 title: Service Unavailable
                 status: 503
                 code: outcomeUnknown
-                correlationId: C84
-            rolledBack:
-              value:
-                type: urn:drugs4u:problem:rolledBack
-                title: Service Unavailable
-                status: 503
-                code: rolledBack
                 correlationId: C84
             auditUnavailable:
               value:
@@ -2877,12 +2863,10 @@ components:
             - operationResolved
             - savePending
             - invalidQuantity
-            - invalidDates
             - invalidInput
             - rateLimited
             - unavailable
             - outcomeUnknown
-            - rolledBack
             - auditUnavailable
         correlationId:
           $ref: "#/components/schemas/Identifier"

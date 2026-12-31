@@ -35,3 +35,29 @@ assert schemas["ReconcileResult"]["required"] == ["operationStatus"]
 assert "operationResolved" in schemas["Problem"]["properties"]["code"]["enum"]
 assert schemas["AuditPage"]["properties"]["events"]["items"]["properties"]["targetRef"]["type"] == "null"
 print("Validated OpenAPI 3.1, 18 API method/path pairs and recovery headers")
+
+# Check explicit JSON examples against their response or input schema.
+# YAML timestamps represent JSON strings on the wire.
+import json
+from jsonschema import Draft202012Validator
+
+wire = json.loads(json.dumps(spec, default=lambda value: value.isoformat()))
+validator = Draft202012Validator(wire)
+count = 0
+for path, item in wire["paths"].items():
+    for method, operation in item.items():
+        if "operationId" not in operation:
+            continue
+        for status, message in {**operation["responses"], "input": operation.get("requestBody", {})}.items():
+            if "$ref" in message:
+                message = wire["components"]["responses"][message["$ref"].split("/")[-1]]
+            for media in message.get("content", {}).values():
+                samples = [example["value"] for example in media.get("examples", {}).values()]
+                if "example" in media:
+                    samples.append(media["example"])
+                for sample in samples:
+                    errors = list(validator.evolve(schema=media["schema"]).iter_errors(sample))
+                    if errors:
+                        raise ValueError((path, method, status, errors[0].json_path, errors[0].validator))
+                    count += 1
+print(count, "JSON examples validated across operations")
