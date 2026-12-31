@@ -617,6 +617,12 @@ paths:
                 type: string
                 format: uri-reference
               example: /api/v1/prescriptions/R101
+            X-Operation-Version:
+              description: Opaque initial operation version token (0-draft) required on subsequent Counter writes.
+              schema:
+                type: string
+                pattern: "^[0-9]+-(draft|pendingId|ready|refused|cancelled)$"
+              example: 0-draft
           content:
             application/json:
               schema:
@@ -688,6 +694,12 @@ paths:
                 type: string
                 enum:
                   - no-store
+            X-Operation-Version:
+              description: Current opaque operation version token for non-completed requests. Retain before dispatching writes.
+              schema:
+                type: string
+                pattern: "^[0-9]+-(draft|pendingId|ready|refused|cancelled)$"
+              example: 2-ready
           content:
             application/json:
               schema:
@@ -767,6 +779,12 @@ paths:
                 type: string
                 enum:
                   - no-store
+            X-Operation-Version:
+              description: Updated opaque operation version token after the line edit commits.
+              schema:
+                type: string
+                pattern: "^[0-9]+-(draft|pendingId|ready|refused|cancelled)$"
+              example: 2-pendingId
           content:
             application/json:
               schema:
@@ -826,6 +844,8 @@ paths:
         - $ref: "#/components/parameters/Context"
         - $ref: "#/components/parameters/Csrf"
         - $ref: "#/components/parameters/Request"
+        - $ref: "#/components/parameters/OperationId"
+        - $ref: "#/components/parameters/OperationVersion"
       requestBody:
         required: true
         content:
@@ -869,6 +889,12 @@ paths:
                 type: string
                 enum:
                   - no-store
+            X-Operation-Version:
+              description: Updated opaque operation version token after verification commits.
+              schema:
+                type: string
+                pattern: "^[0-9]+-(draft|pendingId|ready|refused|cancelled)$"
+              example: 4-ready
           content:
             application/json:
               schema:
@@ -918,6 +944,8 @@ paths:
         - $ref: "#/components/parameters/Context"
         - $ref: "#/components/parameters/Csrf"
         - $ref: "#/components/parameters/Request"
+        - $ref: "#/components/parameters/OperationId"
+        - $ref: "#/components/parameters/OperationVersion"
       requestBody:
         required: true
         content:
@@ -1005,6 +1033,8 @@ paths:
         - $ref: "#/components/parameters/Context"
         - $ref: "#/components/parameters/Csrf"
         - $ref: "#/components/parameters/Request"
+        - $ref: "#/components/parameters/OperationId"
+        - $ref: "#/components/parameters/OperationVersion"
       requestBody:
         required: true
         content:
@@ -1013,6 +1043,83 @@ paths:
               $ref: "#/components/schemas/Revision"
             example:
               expectedRevision: 2
+  /prescriptions/{requestId}/reconcile:
+    post:
+      tags:
+        - Supply
+      operationId: reconcileRequest
+      summary: Inspect or fence an interrupted Counter write
+      description: >-
+        Inspect an uncertain Counter write by its saved X-Operation-Id and X-Operation-Version without
+        resubmitting the decision, or explicitly fence a pending or delayed attempt. A fence preserves
+        a committed outcome; otherwise it aborts the pending reservation or invalidates the version.
+        Never send identity answers or document data to reconciliation.
+      x-jira:
+        - KAN-63
+        - KAN-65
+        - KAN-67
+      x-access:
+        - counter
+      responses:
+        "200":
+          description: Reconciliation outcome for the referenced attempt
+          headers:
+            Cache-Control:
+              description: Do not cache protected or session data.
+              schema:
+                type: string
+                enum:
+                  - no-store
+            X-Operation-Version:
+              description: Current opaque operation version token after inspection or fencing.
+              schema:
+                type: string
+                pattern: "^[0-9]+-(draft|pendingId|ready|refused|cancelled)$"
+              example: 4-ready
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReconcileResult"
+              example:
+                requestId: R101
+                revision: 2
+                state: ready
+                operationStatus: committed
+        "400":
+          $ref: "#/components/responses/Error400"
+        "401":
+          $ref: "#/components/responses/Error401"
+        "403":
+          $ref: "#/components/responses/Error403"
+        "404":
+          $ref: "#/components/responses/Error404"
+        "409":
+          $ref: "#/components/responses/Error409"
+        "422":
+          $ref: "#/components/responses/Error422"
+        "503":
+          $ref: "#/components/responses/Error503"
+      parameters:
+        - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/Csrf"
+        - $ref: "#/components/parameters/Request"
+        - $ref: "#/components/parameters/OperationId"
+        - $ref: "#/components/parameters/OperationVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Reconcile"
+            examples:
+              inspect:
+                value:
+                  expectedRevision: 2
+                  action: inspect
+              fence:
+                value:
+                  expectedRevision: 2
+                  action: fence
   /prescriptions/{requestId}/cancel:
     post:
       tags:
@@ -1040,6 +1147,12 @@ paths:
                 type: string
                 enum:
                   - no-store
+            X-Operation-Version:
+              description: Updated opaque operation version token after cancellation commits.
+              schema:
+                type: string
+                pattern: "^[0-9]+-(draft|pendingId|ready|refused|cancelled)$"
+              example: 4-cancelled
           content:
             application/json:
               schema:
@@ -1073,6 +1186,8 @@ paths:
         - $ref: "#/components/parameters/Context"
         - $ref: "#/components/parameters/Csrf"
         - $ref: "#/components/parameters/Request"
+        - $ref: "#/components/parameters/OperationId"
+        - $ref: "#/components/parameters/OperationVersion"
       requestBody:
         required: true
         content:
@@ -1193,6 +1308,12 @@ paths:
                 type: string
                 enum:
                   - no-store
+            X-Audit-Cursor:
+              description: Opaque protected cursor emitted when further pages exist. Echo on the next page with unchanged filters, pageSize, session and X-Context-Version.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 2048
           content:
             application/json:
               schema:
@@ -1227,6 +1348,7 @@ paths:
           $ref: "#/components/responses/Error503"
       parameters:
         - $ref: "#/components/parameters/Context"
+        - $ref: "#/components/parameters/AuditCursor"
         - $ref: "#/components/parameters/Start"
         - $ref: "#/components/parameters/End"
         - $ref: "#/components/parameters/Action"
@@ -1287,6 +1409,31 @@ components:
       schema:
         $ref: "#/components/schemas/Identifier"
       description: Request bound to the verified encounter and current context.
+    OperationId:
+      name: X-Operation-Id
+      in: header
+      required: true
+      schema:
+        type: string
+        pattern: "^[0-9a-f]{32}$"
+      description: Client-generated 32-digit lowercase hex GUID identifying one Counter write attempt (retained for retry or reconciliation).
+    OperationVersion:
+      name: X-Operation-Version
+      in: header
+      required: true
+      schema:
+        type: string
+        pattern: "^[0-9]+-(draft|pendingId|ready|refused|cancelled)$"
+      description: Opaque operation version token read from draft creation or GET /api/v1/prescriptions/{requestId}. Never refresh on a delayed retry.
+    AuditCursor:
+      name: X-Audit-Cursor
+      in: header
+      required: false
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 2048
+      description: Opaque protected continuation cursor from the previous audit page response. Echo with page + 1 and identical filters, pageSize, session and X-Context-Version; omit for page 1.
     Medicine:
       name: medicineId
       in: query
@@ -2298,6 +2445,52 @@ components:
       oneOf:
         - $ref: "#/components/schemas/CustomerRecheck"
         - $ref: "#/components/schemas/ProductDecision"
+    Reconcile:
+      type: object
+      additionalProperties: false
+      required:
+        - expectedRevision
+        - action
+      properties:
+        expectedRevision:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        action:
+          type: string
+          enum:
+            - inspect
+            - fence
+    ReconcileResult:
+      type: object
+      additionalProperties: false
+      required:
+        - requestId
+        - revision
+        - state
+        - operationStatus
+      properties:
+        requestId:
+          $ref: "#/components/schemas/Identifier"
+        revision:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        state:
+          type: string
+          enum:
+            - draft
+            - pendingId
+            - ready
+            - refused
+            - cancelled
+            - completed
+        operationStatus:
+          type: string
+          enum:
+            - pending
+            - committed
+            - aborted
     Receipt:
       type: object
       additionalProperties: false
