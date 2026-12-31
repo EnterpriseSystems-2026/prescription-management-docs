@@ -50,7 +50,7 @@ Start with the team decisions and the four-role access model. The stack awaits l
 
 **COMP70047 · Enterprise Systems · MSc group project**
 
-Drugs 4U wants to replace paper prescription records across its stores. This repository brings together the project plan, requirements, process models and proposed tests. The **dev** branch holds review drafts. The API host is available for local verification. Business functionality has not started.
+Drugs 4U wants to replace paper prescription records across its stores. This repository brings together the project plan, requirements, process models and verification records. As of 31 December 2026, all non-Azure backend API (`prescription-management-api` `main` `440b934`), database fixtures and CI (`prescription-management-db` `main` `ffecda2`), OpenAPI 3.1 contract (`main` `4eda4fa`), and 42-test Playwright API suite (`prescription-management-e2e` `main` `5e4bbd2`) are implemented and CI-verified; frontend (`KAN-88`), browser E2E, and Azure deployment remain pending.
 
 ## Reading guide
 
