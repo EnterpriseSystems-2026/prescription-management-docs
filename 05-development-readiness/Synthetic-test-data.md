@@ -2,7 +2,7 @@
 
 [KAN-38 handover](README.md) · [Fictional cases JSON](data/fictional-cases.json) · [1,000 lookup records CSV](data/lookup-1000.csv) · [OpenAPI](../03-system-design/contracts/openapi.yaml)
 
-These files are **input examples and expected outcomes**, not database dumps or executable seed scripts. No credentials, real patient records or runnable importers are supplied. Future controlled setup belongs in the database repository and must map these logical values through the approved schema. Never load the entire JSON into one environment as a set of transactions.
+These files are **input examples and expected outcomes**, not database dumps or executable seed scripts. No credentials, real patient records or runnable importers are supplied. Use the [disposable database setup](https://github.com/EnterpriseSystems-2026/prescription-management-db/tree/main#disposable-synthetic-setup) for separate counter and reporting runs. Its [seed generator](https://github.com/EnterpriseSystems-2026/prescription-management-db/blob/main/scripts/seed.mjs) applies the W2 grants, low-stock M102 and expiry-day M103 overrides in the counter profile. The unmodified v1 cases below remain the reference for the API fixture tool. Never load the entire JSON into one environment as a set of transactions.
 
 ## Selection and isolation
 

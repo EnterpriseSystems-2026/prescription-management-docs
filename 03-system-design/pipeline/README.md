@@ -6,7 +6,7 @@ Check Next.js, .NET 10 and MySQL 8.4 compatibility and the four-role denial case
 
 **A merge records which files reached main. A deployment check records which release actually ran and what it did.** This proposal separates those decisions so a class demonstration can proceed locally if Azure is unavailable.
 
-The team already uses GitHub pull requests. No workflow files appeared in the local origin/dev snapshots of the API, web, database, E2E or docs repositories during this review. GitHub Actions jobs, package promotion, release approvals and recovery steps below are proposals. No workflow, environment or infrastructure has been configured by this task.
+API, database and Playwright API pull requests run the checks recorded below. The [documentation workflow](../../.github/workflows/docs.yml) checks relative links and the OpenAPI contract against the API route tests. Browser checks, integrated release packages, approvals and hosted recovery remain planned.
 
 ## 01 · Integrate the change
 
@@ -31,15 +31,11 @@ The branch guide records a temporary zero minimum approval count. Request peer r
 
 ### Implemented PR CI workflows (31 December 2026)
 
-Three GitHub Actions CI workflows are now active on `dev` and `main` (leaving Web CI pending `KAN-88` and Azure deployment pending subscription access):
-
-- **API CI** ([`prescription-management-api/.github/workflows/ci.yml`](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/main/.github/workflows/ci.yml), `main` `440b934`, green run [#52973768140](https://github.com/EnterpriseSystems-2026/prescription-management-api/actions/runs/52973768140)): locked restore, `-warnaserror` Release build, OpenAPI regression across all 18 `/api/v1` operations, 30 fast unit/policy tests, and 22 ordered disposable MySQL 8.4 integration checks across 2 isolated schemas.
-- **Database CI** ([`prescription-management-db/.github/workflows/ci.yml`](https://github.com/EnterpriseSystems-2026/prescription-management-db/blob/main/.github/workflows/ci.yml), `main` `ffecda2`, green run [#52970813874](https://github.com/EnterpriseSystems-2026/prescription-management-db/actions/runs/52970813874)): validates 7 fixture docs, applies authoritative API EF migrations (21 tables + `freeze_supplied_item` trigger), runs 10 reconciliation SQL queries, and verifies `_audit` column grant isolation.
-- **Playwright API CI** ([`prescription-management-e2e/.github/workflows/playwright-api-ci.yml`](https://github.com/EnterpriseSystems-2026/prescription-management-e2e/blob/main/.github/workflows/playwright-api-ci.yml), `main` `5e4bbd2`, green run [#52981441814](https://github.com/EnterpriseSystems-2026/prescription-management-e2e/actions/runs/52981441814)): runs 42/42 Playwright API tests across 11 specs against the live HTTPS .NET 10 API and disposable MySQL 8.4 with least-privilege runtime + `_audit` reader accounts.
+See the [promotion record](../../04-testing/Testing-Strategy.md#verified-automated-suites-and-ci-evidence) for published revisions, PRs, commands and passing workflow runs. The API checks locked builds, EF drift and ordered persistence tests. Database CI verifies both [seed profiles](https://github.com/EnterpriseSystems-2026/prescription-management-db#disposable-synthetic-setup), grant boundaries and cleanup. Playwright checks the HTTPS API on synthetic fixtures. Documentation CI checks local links and contract examples. Browser and hosting evidence remains outstanding.
 
 ### KAN-8 acceptance checks
 
-Use the [confirmation sequences](../sequences/confirmation/README.md) and independent fictional data. These are expected results for future tests.
+Use the [confirmation sequences](../sequences/confirmation/README.md) and independent fictional data. The [test matrix](../../04-testing/Testing-Strategy.md#evidence-boundaries) distinguishes backend transaction evidence from pending UI acceptance.
 
 | Criterion | Pass condition |
 | --- | --- |
