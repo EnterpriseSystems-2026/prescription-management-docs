@@ -116,6 +116,8 @@ A shortage leaves the request uncompleted. Staff may cancel or revise it. A time
 
 ## 5. User stories and acceptance criteria
 
+The [verification matrix](../04-testing/Testing-Strategy.md#verified-automated-suites-and-ci-evidence) distinguishes API and database evidence from the remaining browser checks. The criteria below still cover the complete staff journey.
+
 The [refined Jira forecast](../01-project-management/Refined-backlog.md) covers US01–US07 and US12–US14. US08–US11 remain optional. Live confirmation checks from US01, US02 and US04 now belong to US05 AC6–8.
 
 ### US01 · Verify a registered customer
