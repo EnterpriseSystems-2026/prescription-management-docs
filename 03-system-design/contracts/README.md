@@ -34,11 +34,16 @@ The [staff design](../access/README.md) defines one active role per session. Pub
 | `PATCH /prescriptions/{requestId}` | Select or replace the whole line | counter | KAN-6, KAN-7, KAN-63, KAN-65, KAN-8 |
 | `POST /prescriptions/{requestId}/verifications` | Recheck customer or record product evidence | counter | KAN-4, KAN-7, KAN-63, KAN-65, KAN-8 |
 | `POST /prescriptions/{requestId}/confirm` | Confirm once or recover the same receipt | counter | KAN-7, KAN-8, KAN-9, KAN-36 |
+| `POST /prescriptions/{requestId}/reconcile` | Inspect or fence one uncertain attempt | counter | KAN-63, KAN-65, KAN-67 |
 | `POST /prescriptions/{requestId}/cancel` | Cancel an open request | counter | KAN-4, KAN-7, KAN-63, KAN-8 |
 | `GET /reports/prescriptions` | Reconcile completed prescriptions | manager, administrator | KAN-10, KAN-36 |
 | `GET /audit-events` | Review a bounded audit page | administrator | KAN-36 |
 
 ## Client walkthrough
+
+Save the `X-Operation-Version` returned on creation or a noncompleted status GET. Pair it with a fresh `X-Operation-Id` for a new edit, verification, cancellation or confirmation. Read status again before the next distinct write. For an uncertain write retain the original pair and revision for reconciliation. A successful reconciliation returns only `operationStatus` (committed or aborted). Read status for the current revision or receipt. Pending and unknown results follow the error handling below.
+
+For subsequent audit pages echo the previous `X-Audit-Cursor` with unchanged filters, context and page size, incrementing the page by one.
 
 1. **Establish authority.** Fetch an antiforgery token with cookies enabled. Submit credentials through the same origin with `X-CSRF-Token`. A successful login rotates the opaque session cookie. Refresh the token, submit a grant selection using the returned `X-Context-Version`, then refresh the token again. Include the current version on each scoped call and antiforgery proof on every mutation. Never put credentials or session handles in URLs. Suppress sensitive paths, query values, bodies and headers in diagnostics.
 2. **Open R101.** Under Counter at A, submit C001, Alex Example and 2000-01-15 to `POST /prescriptions`. A successful match opens revision 1. Use the returned request ID as `X-Request-Id` for the two C001 reads. The match happens before any full customer response. This combines lookup and verification so a client cannot retrieve the stored answers to perform its own check. An invalid match clears the previous encounter and returns no record. Never automatically repeat a timed-out draft creation. Reconcile an uncertain draft with the operator before opening another.

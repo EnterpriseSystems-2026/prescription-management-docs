@@ -779,12 +779,6 @@ paths:
                 type: string
                 enum:
                   - no-store
-            X-Operation-Version:
-              description: Updated opaque operation version token after the line edit commits.
-              schema:
-                type: string
-                pattern: "^[0-9]+-(draft|pendingId|ready|refused|cancelled)$"
-              example: 2-pendingId
           content:
             application/json:
               schema:
@@ -889,12 +883,6 @@ paths:
                 type: string
                 enum:
                   - no-store
-            X-Operation-Version:
-              description: Updated opaque operation version token after verification commits.
-              schema:
-                type: string
-                pattern: "^[0-9]+-(draft|pendingId|ready|refused|cancelled)$"
-              example: 4-ready
           content:
             application/json:
               schema:
@@ -1070,20 +1058,11 @@ paths:
                 type: string
                 enum:
                   - no-store
-            X-Operation-Version:
-              description: Current opaque operation version token after inspection or fencing.
-              schema:
-                type: string
-                pattern: "^[0-9]+-(draft|pendingId|ready|refused|cancelled)$"
-              example: 4-ready
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ReconcileResult"
               example:
-                requestId: R101
-                revision: 2
-                state: ready
                 operationStatus: committed
         "400":
           $ref: "#/components/responses/Error400"
@@ -1147,12 +1126,6 @@ paths:
                 type: string
                 enum:
                   - no-store
-            X-Operation-Version:
-              description: Updated opaque operation version token after cancellation commits.
-              schema:
-                type: string
-                pattern: "^[0-9]+-(draft|pendingId|ready|refused|cancelled)$"
-              example: 4-cancelled
           content:
             application/json:
               schema:
@@ -1548,7 +1521,7 @@ components:
             invalidRequest:
               value:
                 type: urn:drugs4u:problem:invalidRequest
-                title: Malformed request
+                title: Bad Request
                 status: 400
                 code: invalidRequest
                 correlationId: C84
@@ -1576,7 +1549,7 @@ components:
             unauthenticated:
               value:
                 type: urn:drugs4u:problem:unauthenticated
-                title: Missing, expired or invalid credentials
+                title: Unauthorized
                 status: 401
                 code: unauthenticated
                 correlationId: C84
@@ -1597,21 +1570,21 @@ components:
             accessDenied:
               value:
                 type: urn:drugs4u:problem:accessDenied
-                title: Role, store, encounter or antiforgery check denied
+                title: Forbidden
                 status: 403
                 code: accessDenied
                 correlationId: C84
             matchFailed:
               value:
                 type: urn:drugs4u:problem:matchFailed
-                title: Role, store, encounter or antiforgery check denied
+                title: Forbidden
                 status: 403
                 code: matchFailed
                 correlationId: C84
             contextRevoked:
               value:
                 type: urn:drugs4u:problem:contextRevoked
-                title: Role, store, encounter or antiforgery check denied
+                title: Forbidden
                 status: 403
                 code: contextRevoked
                 correlationId: C84
@@ -1632,14 +1605,14 @@ components:
             notFound:
               value:
                 type: urn:drugs4u:problem:notFound
-                title: Unknown or concealed resource
+                title: Not Found
                 status: 404
                 code: notFound
                 correlationId: C84
             unknownMedicine:
               value:
                 type: urn:drugs4u:problem:unknownMedicine
-                title: Unknown or concealed resource
+                title: Not Found
                 status: 404
                 code: unknownMedicine
                 correlationId: C84
@@ -1660,49 +1633,56 @@ components:
             staleRevision:
               value:
                 type: urn:drugs4u:problem:staleRevision
-                title: Resolve state before another write
+                title: Conflict
                 status: 409
                 code: staleRevision
                 correlationId: C84
             staleContext:
               value:
                 type: urn:drugs4u:problem:staleContext
-                title: Resolve state before another write
+                title: Conflict
                 status: 409
                 code: staleContext
                 correlationId: C84
             notReady:
               value:
                 type: urn:drugs4u:problem:notReady
-                title: Resolve state before another write
+                title: Conflict
                 status: 409
                 code: notReady
                 correlationId: C84
             insufficientStock:
               value:
                 type: urn:drugs4u:problem:insufficientStock
-                title: Resolve state before another write
+                title: Conflict
                 status: 409
                 code: insufficientStock
                 correlationId: C84
             ruleChanged:
               value:
                 type: urn:drugs4u:problem:ruleChanged
-                title: Resolve state before another write
+                title: Conflict
                 status: 409
                 code: ruleChanged
                 correlationId: C84
             terminalState:
               value:
                 type: urn:drugs4u:problem:terminalState
-                title: Resolve state before another write
+                title: Conflict
                 status: 409
                 code: terminalState
+                correlationId: C84
+            operationResolved:
+              value:
+                type: urn:drugs4u:problem:operationResolved
+                title: Conflict
+                status: 409
+                code: operationResolved
                 correlationId: C84
             savePending:
               value:
                 type: urn:drugs4u:problem:savePending
-                title: Resolve state before another write
+                title: Conflict
                 status: 409
                 code: savePending
                 correlationId: C84
@@ -1723,21 +1703,21 @@ components:
             invalidQuantity:
               value:
                 type: urn:drugs4u:problem:invalidQuantity
-                title: Correct the indicated input
+                title: Unprocessable Entity
                 status: 422
                 code: invalidQuantity
                 correlationId: C84
             invalidDates:
               value:
                 type: urn:drugs4u:problem:invalidDates
-                title: Correct the indicated input
+                title: Unprocessable Entity
                 status: 422
                 code: invalidDates
                 correlationId: C84
             invalidInput:
               value:
                 type: urn:drugs4u:problem:invalidInput
-                title: Correct the indicated input
+                title: Unprocessable Entity
                 status: 422
                 code: invalidInput
                 correlationId: C84
@@ -1764,7 +1744,7 @@ components:
             rateLimited:
               value:
                 type: urn:drugs4u:problem:rateLimited
-                title: Wait before retrying
+                title: Too Many Requests
                 status: 429
                 code: rateLimited
                 correlationId: C84
@@ -1785,28 +1765,28 @@ components:
             unavailable:
               value:
                 type: urn:drugs4u:problem:unavailable
-                title: Service unavailable. Reconcile an uncertain save before retrying.
+                title: Service Unavailable
                 status: 503
                 code: unavailable
                 correlationId: C84
             outcomeUnknown:
               value:
                 type: urn:drugs4u:problem:outcomeUnknown
-                title: Service unavailable. Reconcile an uncertain save before retrying.
+                title: Service Unavailable
                 status: 503
                 code: outcomeUnknown
                 correlationId: C84
             rolledBack:
               value:
                 type: urn:drugs4u:problem:rolledBack
-                title: Service unavailable. Reconcile an uncertain save before retrying.
+                title: Service Unavailable
                 status: 503
                 code: rolledBack
                 correlationId: C84
             auditUnavailable:
               value:
                 type: urn:drugs4u:problem:auditUnavailable
-                title: Service unavailable. Reconcile an uncertain save before retrying.
+                title: Service Unavailable
                 status: 503
                 code: auditUnavailable
                 correlationId: C84
@@ -2464,33 +2444,11 @@ components:
     ReconcileResult:
       type: object
       additionalProperties: false
-      required:
-        - requestId
-        - revision
-        - state
-        - operationStatus
+      required: [operationStatus]
       properties:
-        requestId:
-          $ref: "#/components/schemas/Identifier"
-        revision:
-          type: integer
-          minimum: 1
-          maximum: 2147483647
-        state:
-          type: string
-          enum:
-            - draft
-            - pendingId
-            - ready
-            - refused
-            - cancelled
-            - completed
         operationStatus:
           type: string
-          enum:
-            - pending
-            - committed
-            - aborted
+          enum: [committed, aborted]
     Receipt:
       type: object
       additionalProperties: false
@@ -2868,9 +2826,8 @@ components:
                 minLength: 1
                 maxLength: 64
               targetRef:
-                oneOf:
-                  - $ref: "#/components/schemas/Identifier"
-                  - type: "null"
+                type: "null"
+                description: Always redacted. The audit reader cannot select target_ref.
               correlationId:
                 $ref: "#/components/schemas/Identifier"
     Problem:
@@ -2917,6 +2874,7 @@ components:
             - insufficientStock
             - ruleChanged
             - terminalState
+            - operationResolved
             - savePending
             - invalidQuantity
             - invalidDates

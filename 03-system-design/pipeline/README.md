@@ -6,7 +6,7 @@ Check Next.js, .NET 10 and MySQL 8.4 compatibility and the four-role denial case
 
 **A merge records which files reached main. A deployment check records which release actually ran and what it did.** This proposal separates those decisions so a class demonstration can proceed locally if Azure is unavailable.
 
-The team already uses GitHub pull requests. No workflow files appeared in the local origin/dev snapshots of the API, web, database, E2E or docs repositories during this review. GitHub Actions jobs, package promotion, release approvals and recovery steps below are proposals. No workflow, environment or infrastructure has been configured by this task.
+API, database and Playwright API pull requests run the checks recorded below. The [documentation workflow](../../.github/workflows/docs.yml) checks relative links and the OpenAPI contract against the API route tests. Browser checks, integrated release packages, approvals and hosted recovery remain planned.
 
 ## 01 · Integrate the change
 

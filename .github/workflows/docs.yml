@@ -1,0 +1,26 @@
+name: Documentation checks
+on:
+  pull_request:
+    branches: [dev, main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: EnterpriseSystems-2026/prescription-management-api
+          ref: main
+          path: _api
+          sparse-checkout: tests/PrescriptionManagement.Api.Tests
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node scripts/check-links.mjs
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openapi-spec-validator==0.7.2 PyYAML==6.0.2
+      - run: python scripts/check-contract.py _api
