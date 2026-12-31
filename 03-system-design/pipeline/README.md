@@ -29,6 +29,14 @@ The branch guide records a temporary zero minimum approval count. Request peer r
 | E2E | Use Playwright with matching local or isolated CI services. Reset data between cases and redact failure traces. | Test revision, target versions and scenario results |
 | Docs | Open draw.io sources, inspect PNG exports, check links and trace the story criteria. | Reviewed files and PR links |
 
+### Implemented PR CI workflows (31 December 2026)
+
+Three GitHub Actions CI workflows are now active on `dev` and `main` (leaving Web CI pending `KAN-88` and Azure deployment pending subscription access):
+
+- **API CI** ([`prescription-management-api/.github/workflows/ci.yml`](https://github.com/EnterpriseSystems-2026/prescription-management-api/blob/main/.github/workflows/ci.yml), `main` `440b934`, green run [#52973768140](https://github.com/EnterpriseSystems-2026/prescription-management-api/actions/runs/52973768140)): locked restore, `-warnaserror` Release build, OpenAPI regression across all 18 `/api/v1` operations, 30 fast unit/policy tests, and 22 ordered disposable MySQL 8.4 integration checks across 2 isolated schemas.
+- **Database CI** ([`prescription-management-db/.github/workflows/ci.yml`](https://github.com/EnterpriseSystems-2026/prescription-management-db/blob/main/.github/workflows/ci.yml), `main` `ffecda2`, green run [#52970813874](https://github.com/EnterpriseSystems-2026/prescription-management-db/actions/runs/52970813874)): validates 7 fixture docs, applies authoritative API EF migrations (21 tables + `freeze_supplied_item` trigger), runs 10 reconciliation SQL queries, and verifies `_audit` column grant isolation.
+- **Playwright API CI** ([`prescription-management-e2e/.github/workflows/playwright-api-ci.yml`](https://github.com/EnterpriseSystems-2026/prescription-management-e2e/blob/main/.github/workflows/playwright-api-ci.yml), `main` `5e4bbd2`, green run [#52981441814](https://github.com/EnterpriseSystems-2026/prescription-management-e2e/actions/runs/52981441814)): runs 42/42 Playwright API tests across 11 specs against the live HTTPS .NET 10 API and disposable MySQL 8.4 with least-privilege runtime + `_audit` reader accounts.
+
 ### KAN-8 acceptance checks
 
 Use the [confirmation sequences](../sequences/confirmation/README.md) and independent fictional data. These are expected results for future tests.
