@@ -31,7 +31,16 @@ The branch guide records a temporary zero minimum approval count. Request peer r
 
 ### Implemented PR CI workflows (31 December 2026)
 
-See the [promotion record](../../04-testing/Testing-Strategy.md#verified-automated-suites-and-ci-evidence) for published revisions, PRs, commands and passing workflow runs. The API checks locked builds, EF drift and ordered persistence tests. Database CI verifies both [seed profiles](https://github.com/EnterpriseSystems-2026/prescription-management-db#disposable-synthetic-setup), grant boundaries and cleanup. Playwright checks the HTTPS API on synthetic fixtures. Documentation CI checks local links and contract examples. Browser and hosting evidence remains outstanding.
+See the [promotion record](../../04-testing/Testing-Strategy.md#verified-automated-suites-and-ci-evidence) for published revisions, PRs, commands and passing workflow runs. The API checks locked builds, EF drift and ordered persistence tests. Database CI verifies both [seed profiles](https://github.com/EnterpriseSystems-2026/prescription-management-db#disposable-synthetic-setup), grant boundaries and cleanup. Playwright checks the HTTPS API on synthetic fixtures. Documentation CI checks local links and contract examples.
+
+### Live free-tier demo deployment (31 December 2026)
+
+While Azure subscription access (`KAN-91`/`KAN-94`) remains pending, the backend API and database are deployed live on a \$0/month stack:
+
+- **Live API:** [https://prescription-management-api.onrender.com](https://prescription-management-api.onrender.com/health/ready) (Render Free Docker via `Dockerfile` + `render.yaml`, auto-deployed from `prescription-management-api` `main`, `ForwardedHeaders__Enabled=true`).
+- **Cloud Database:** Aiven for MySQL 8.4.13 (`pms_demo`, `eu-west` London) with TLS `VerifyCA` (`/etc/secrets/aiven-ca.pem`), 8 EF Core migrations (21 tables + `freeze_supplied_item` trigger), synthetic fixtures, and least-privilege `pms_r` + `pms_r_audit` accounts.
+- **Verified live:** `GET /health/ready` (`200 {"status":"ready"}`), `GET /api/v1/session/csrf` (`200` + `__Host-pms-csrf`), and live Playwright API checks (`KAN-46`, `KAN-50`, `KAN-58`).
+- **Next step (`KAN-88` Web):** Deploy `prescription-management-web` on Cloudflare Workers Free (`wrangler.jsonc` + `worker.ts` reverse-proxying `/api/v1/*` to Render with `x-operation-id`, `x-operation-version`, and `x-audit-cursor` forwarded), update `Sessions__Origin` in Render, and enable `web-chromium` browser E2E checks.
 
 ### KAN-8 acceptance checks
 
